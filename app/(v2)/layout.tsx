@@ -3,7 +3,7 @@ import "./globals.css";
 import SmoothScroll from "./components/SmoothScroll";
 import GridPointer from "./components/GridPointer";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://iron-bridge-gray.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

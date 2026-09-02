@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const BASE =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://iron-bridge-gray.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com";
 
 export default function robots(): MetadataRoute.Robots {
   return {

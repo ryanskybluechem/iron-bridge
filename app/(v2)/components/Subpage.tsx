@@ -16,7 +16,7 @@ export interface Crumb {
 
 /** Visible breadcrumb trail + matching BreadcrumbList JSON-LD. */
 function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://iron-bridge-gray.vercel.app";
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

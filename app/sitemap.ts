@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const BASE =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://iron-bridge-gray.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com";
 
 const ARTICLE_SLUGS = [
   "june-1st-projection",
@@ -16,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/team",
     "/process",
     "/case-study",
-    "/newsletter",
     "/contact",
     "/strategies",
     "/strategies/entity-compensation",

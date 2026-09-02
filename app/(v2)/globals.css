@@ -2051,11 +2051,25 @@ em.serif { font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif
   box-shadow: 0 22px 50px -24px rgba(20,22,30,0.2);
 }
 .team-portrait {
-  aspect-ratio: 16/9;
+  aspect-ratio: 4/5;
   position: relative;
   overflow: hidden;
-  display: grid;
-  place-items: center;
+}
+.team-photo {
+  object-fit: cover;
+  /* faces sit in the upper third of these frames */
+  object-position: 50% 18%;
+}
+.team-portrait--sand {
+  background: linear-gradient(150deg, #2a2622 0%, #17151a 62%, #121218 100%);
+}
+.team-group-title {
+  margin-bottom: 28px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--on-bg-dimmer);
+  font-weight: 500;
 }
 .team-portrait--copper {
   background: linear-gradient(150deg, #2f2721 0%, #17141a 62%, #12121a 100%);
@@ -2478,58 +2492,29 @@ em.serif { font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif
   line-height: 1.55;
 }
 
-.footer-newsletter {
-  display: flex; flex-direction: column;
+.footer-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
-  background: rgba(245,235,220,0.04);
-  border: 1px solid rgba(245,235,220,0.1);
+  background: rgba(245, 235, 220, 0.04);
+  border: 1px solid rgba(245, 235, 220, 0.1);
   border-radius: 18px;
-  padding: 24px;
+  padding: 26px;
 }
-.footer-newsletter-label {
+.footer-cta-k {
   font-size: 11.5px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--copper);
 }
-.footer-newsletter-blurb {
+.footer-cta-blurb {
   font-size: 14px;
   color: var(--pearl-dim);
-  line-height: 1.5;
+  line-height: 1.55;
   max-width: 44ch;
 }
-.footer-newsletter-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-  margin-top: 6px;
-}
-.footer-newsletter-row input {
-  background: rgba(10,14,26,0.5);
-  border: 1px solid rgba(245,235,220,0.12);
-  border-radius: 999px;
-  padding: 12px 16px;
-  color: var(--pearl);
-  font-size: 14px;
-  font-family: inherit;
-  outline: none;
-  transition: border-color 0.2s ease;
-}
-.footer-newsletter-row input:focus { border-color: var(--copper); }
-.footer-newsletter-row button {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--copper);
-  color: var(--ink);
-  border: none;
-  border-radius: 999px;
-  padding: 12px 20px;
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: transform 0.18s ease, background 0.2s ease;
-  font-family: inherit;
-}
-.footer-newsletter-row button:hover { background: #e08363; transform: translateY(-1px); }
+.footer-cta .btn-primary { margin-top: 6px; }
 
 .footer-grid {
   display: grid; grid-template-columns: repeat(4, 1fr);
@@ -3545,19 +3530,6 @@ em.serif { font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif
 .footer-legal a { color: inherit; }
 .footer-legal a:hover { color: var(--pearl); }
 
-/* NewsletterForm was built for the dark footer; re-key its palette when it
-   sits on a light subpage ground. */
-.sp .footer-newsletter {
-  background: var(--bg-2);
-  border-color: var(--on-bg-line);
-  max-width: 560px;
-}
-.sp .footer-newsletter-blurb { color: var(--on-bg-dim); }
-.sp .footer-newsletter-row input {
-  background: var(--bg);
-  border-color: var(--on-bg-line-strong);
-  color: var(--on-bg);
-}
 
 /* ─── Mobile nav overlay ────────────────────────────────
    Hamburger toggle + full-screen menu, active at the same
@@ -4394,3 +4366,38 @@ a.sp-card:hover .sp-card-cta { color: var(--copper); }
   flex-wrap: wrap;
 }
 .cta-contact-link { margin-top: 0; }
+
+/* ─── Contact form on the light page ground ──────────────
+   The form's base styling assumes the dark hero/CTA band
+   (pearl labels, translucent-ink inputs). On /contact it
+   sits on cream, so re-key the whole palette here.
+   ──────────────────────────────────────────────────────── */
+.sp .cta-form {
+  background: linear-gradient(180deg, var(--bg-2), var(--bg));
+  border-color: var(--on-bg-line-strong);
+  backdrop-filter: none;
+  box-shadow: 0 24px 60px -40px rgba(20, 22, 30, 0.35);
+}
+.sp .cta-form-head { border-bottom-color: var(--on-bg-line); }
+.sp .cta-form-meta { color: var(--on-bg-dimmer); }
+.sp .form-row label { color: var(--on-bg-dim); }
+.sp .form-row input,
+.sp .form-row select,
+.sp .form-row textarea {
+  background: var(--bg);
+  border-color: var(--on-bg-line-strong);
+  color: var(--on-bg);
+}
+.sp .form-row input::placeholder,
+.sp .form-row textarea::placeholder {
+  color: var(--on-bg-dimmer);
+}
+.sp .form-row select { color: var(--on-bg); }
+.sp .form-row input:focus,
+.sp .form-row select:focus,
+.sp .form-row textarea:focus {
+  background: var(--bg);
+  border-color: var(--copper);
+  box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.14);
+}
+.sp .form-fineprint { color: var(--on-bg-dimmer); }

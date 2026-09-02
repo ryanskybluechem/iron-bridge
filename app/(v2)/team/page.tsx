@@ -28,10 +28,17 @@ export default function TeamPage() {
       ]}
     >
       <SpSection>
+        <h2 className="team-group-title">Managing Partners</h2>
         <div className="sp-cards">
           <Reveal delay={0}>
             <div className="team-card">
-              <TeamPortrait initials="DY" tone="copper" />
+              <TeamPortrait
+                src="/team/david-young.jpg"
+                name="David Young, MBA"
+                role="Managing Partner"
+                tone="copper"
+                priority
+              />
               <div className="team-info">
                 <div className="team-role">Managing Partner &middot; Co-Founder</div>
                 <h3 className="team-name">David Young, MBA</h3>
@@ -60,7 +67,13 @@ export default function TeamPage() {
 
           <Reveal delay={120}>
             <div className="team-card">
-              <TeamPortrait initials="DE" tone="steel" />
+              <TeamPortrait
+                src="/team/david-edwards.jpg"
+                name="David Edwards, MBA, CPA"
+                role="Managing Partner"
+                tone="steel"
+                priority
+              />
               <div className="team-info">
                 <div className="team-role">Managing Partner &middot; Co-Founder</div>
                 <h3 className="team-name">David Edwards, MBA, CPA</h3>
@@ -82,6 +95,66 @@ export default function TeamPage() {
                     dedwards@ironbridgesolution.com
                   </a>
                 </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </SpSection>
+
+      <SpSection>
+        <h2 className="team-group-title">The team</h2>
+        <div className="sp-cards">
+          <Reveal delay={0}>
+            <div className="team-card">
+              <TeamPortrait
+                src="/team/jamie-rawley.jpg"
+                name="Jamie Rawley"
+                role="Staff Accountant"
+                tone="sand"
+              />
+              <div className="team-info">
+                <div className="team-role">Staff Accountant</div>
+                <h3 className="team-name">Jamie Rawley</h3>
+                <p className="team-bio">
+                  Jamie has spent more than 27 years keeping books and
+                  preparing taxes for individuals and small businesses, but
+                  her background runs deeper than the ledger. She spent five
+                  years in accounting and supervision at Zions Bank, 13 years
+                  training and leading teams at Smith&apos;s Food and Drug and
+                  Mrs. Fields Cookies, and 11 years in Corporate Sales at Mrs.
+                  Fields. Outside the office, Jamie is a mom of three and a
+                  committed traveler, camper, and water-sports enthusiast. If
+                  she is not at her desk, there is a good chance she is on a
+                  lake somewhere.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={120}>
+            <div className="team-card">
+              <TeamPortrait
+                src="/team/ashlynn-young.jpg"
+                name="Ashlynn Young"
+                role="Executive Assistant"
+                tone="sand"
+              />
+              <div className="team-info">
+                <div className="team-role">Executive Assistant</div>
+                <h3 className="team-name">Ashlynn Young</h3>
+                <p className="team-bio">
+                  Ashlynn has worked for Iron Bridge Solutions for three
+                  years, helping manage accounting and day-to-day operations
+                  while completing her bachelor&apos;s degree in accounting at
+                  Weber State University. She has experience across a wide
+                  range of accounting, real estate, tax, and administrative
+                  functions, including accounts payable and receivable,
+                  invoicing, QuickBooks, financial reporting and projections,
+                  scheduling, and email management. Outside the office,
+                  Ashlynn enjoys hiking, traveling, shopping, attending
+                  concerts, RZR riding, and going to the movies. She is
+                  happiest in the mountains or near a beach or lake.
+                </p>
               </div>
             </div>
           </Reveal>

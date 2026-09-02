@@ -1,5 +1,4 @@
 import Link from "next/link";
-import NewsletterForm from "./NewsletterForm";
 import Wordmark from "./Wordmark";
 
 interface Props {
@@ -25,7 +24,25 @@ export default function SiteFooter({ homeAnchorBase = false }: Props) {
               Know sooner. Pay less. Keep more.
             </p>
           </div>
-          <NewsletterForm />
+          <div className="footer-cta">
+            <div className="footer-cta-k">Talk it through</div>
+            <p className="footer-cta-blurb">
+              The first review is free. We look at where you stand and tell
+              you whether there is a meaningful planning opportunity.
+            </p>
+            <Link href="/contact" className="btn btn-primary">
+              Request a call
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                <path
+                  d="M2 7h10M8 3l4 4-4 4"
+                  stroke="currentColor"
+                  fill="none"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </Link>
+          </div>
         </div>
 
         <div className="footer-grid">
@@ -50,7 +67,6 @@ export default function SiteFooter({ homeAnchorBase = false }: Props) {
             <Link href="/process">Process</Link>
             <Link href="/contact">Contact</Link>
             <Link href="/articles">Articles</Link>
-            <Link href="/newsletter">Newsletter</Link>
           </div>
           <div>
             <div className="footer-h">Tools</div>

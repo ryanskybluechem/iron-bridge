@@ -22,16 +22,15 @@ export default function PrivacyPage() {
             We collect information you give us directly. The free-review
             form asks for your name, business email, a projected income
             range, and a short description of what is driving your tax
-            situation. The newsletter signup asks for an email address. We
-            do not collect information beyond what these two forms ask for.
+            situation. We do not collect information beyond what that form
+            asks for.
           </p>
 
           <h2>How we use it</h2>
           <p>
             We use the free-review form to respond to your inquiry and
-            discuss whether Iron Bridge Solutions can help. We use your
-            newsletter email to send the quarterly briefing you signed up
-            for. We do not use this information for any other purpose.
+            discuss whether Iron Bridge Solutions can help. We do not use
+            this information for any other purpose.
           </p>
 
           <h2>What we do not do</h2>
@@ -60,16 +59,15 @@ export default function PrivacyPage() {
 
           <h2>How long we keep it</h2>
           <p>
-            We keep free-review inquiries and newsletter subscriptions for
-            as long as they remain useful to our relationship with you, or
-            until you ask us to remove them, whichever comes first.
+            We keep free-review inquiries for as long as they remain useful
+            to our relationship with you, or until you ask us to remove
+            them, whichever comes first.
           </p>
 
           <h2>Your choices</h2>
           <p>
-            You can unsubscribe from the quarterly briefing at any time
-            using the link in that email. You can also ask us to delete
-            your contact information by emailing{" "}
+            You can ask us to delete your contact information at any time
+            by emailing{" "}
             <a href="mailto:dyoung@ironbridgesolution.com">
               dyoung@ironbridgesolution.com
             </a>

@@ -40,7 +40,7 @@ const ArrowLg = ({ size = 14 }: { size?: number }) => (
 );
 
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://iron-bridge-gray.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com";
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -540,14 +540,24 @@ export default function Page() {
 
           <div className="team-teaser">
             <Link href="/team" className="team-card team-teaser-card">
-              <TeamPortrait initials="DY" tone="copper" />
+              <TeamPortrait
+                src="/team/david-young.jpg"
+                name="David Young, MBA"
+                role="Managing Partner"
+                tone="copper"
+              />
               <div className="team-info">
                 <div className="team-role">Managing Partner · Co-Founder</div>
                 <h3 className="team-name">David Young, MBA</h3>
               </div>
             </Link>
             <Link href="/team" className="team-card team-teaser-card">
-              <TeamPortrait initials="DE" tone="steel" />
+              <TeamPortrait
+                src="/team/david-edwards.jpg"
+                name="David Edwards, MBA, CPA"
+                role="Managing Partner"
+                tone="steel"
+              />
               <div className="team-info">
                 <div className="team-role">Managing Partner · Co-Founder</div>
                 <h3 className="team-name">David Edwards, MBA, CPA</h3>

@@ -391,9 +391,33 @@ export default function HeroShader({
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       rafRef.current = requestAnimationFrame(loop);
     };
-    loop();
+
+    // Only render while the canvas is actually on screen and the tab is
+    // visible. These shaders are decorative; running them for offscreen
+    // sections costs a full-canvas fragment pass every frame and is the
+    // main source of scroll jank further down the page.
+    let running = false;
+    const start = () => {
+      if (running || document.hidden) return;
+      running = true;
+      rafRef.current = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(rafRef.current);
+    };
+    const io = new IntersectionObserver(
+      ([e]) => (e.isIntersecting ? start() : stop()),
+      { rootMargin: "200px" }
+    );
+    io.observe(canvas);
+    const onVisibility = () => (document.hidden ? stop() : start());
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      stop();
       cancelAnimationFrame(rafRef.current);
       if (usesMouse) window.removeEventListener("mousemove", onMove);
       window.removeEventListener("resize", resize);

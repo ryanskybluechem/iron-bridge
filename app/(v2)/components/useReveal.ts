@@ -19,7 +19,7 @@ export function useReveal(ref: RefObject<HTMLElement | null>) {
     const el = ref.current;
     if (!el) return;
 
-    let raf = 0;
+    let timer: ReturnType<typeof setTimeout> | null = null;
     let io: IntersectionObserver | null = null;
 
     function cleanup() {
@@ -27,8 +27,8 @@ export function useReveal(ref: RefObject<HTMLElement | null>) {
       io = null;
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
+      if (timer) clearTimeout(timer);
+      timer = null;
     }
 
     function reveal() {
@@ -37,7 +37,7 @@ export function useReveal(ref: RefObject<HTMLElement | null>) {
     }
 
     function check() {
-      raf = 0;
+      timer = null;
       const node = ref.current;
       if (!node) return;
       const r = node.getBoundingClientRect();
@@ -45,8 +45,14 @@ export function useReveal(ref: RefObject<HTMLElement | null>) {
       if (r.top < window.innerHeight * 0.92 || r.bottom < 0) reveal();
     }
 
+    // The observer handles the normal case. This is only the safety net for
+    // elements the observer skips (fast scroll, anchor jump), so it runs
+    // once after scrolling settles rather than on every frame: with dozens
+    // of reveal wrappers pending, a per-frame rect read per instance was
+    // forcing layout many times a frame.
     function onScroll() {
-      if (!raf) raf = requestAnimationFrame(check);
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(check, 120);
     }
 
     if (typeof IntersectionObserver !== "undefined") {

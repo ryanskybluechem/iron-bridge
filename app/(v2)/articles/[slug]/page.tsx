@@ -74,7 +74,7 @@ export default async function ArticlePage({
   const others = ARTICLES.filter((a) => a.slug !== slug).slice(0, 2);
 
   const base =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://iron-bridge-gray.vercel.app";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com";
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",

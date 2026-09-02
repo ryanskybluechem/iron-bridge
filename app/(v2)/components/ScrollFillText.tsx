@@ -71,18 +71,36 @@ export default function ScrollFillText({
     let raf = 0;
     let queued = false;
 
+    // Word positions only change on layout, so measure them once (and on
+    // resize) instead of calling getBoundingClientRect for every word on
+    // every scroll frame, which forced a layout per word per frame.
+    let measured: { el: HTMLSpanElement; docY: number }[] = [];
+    const measure = () => {
+      const scrollY = window.scrollY;
+      measured = Array.from(
+        root.querySelectorAll<HTMLSpanElement>(".sfw-word")
+      ).map((el) => {
+        const rect = el.getBoundingClientRect();
+        return { el, docY: rect.top + rect.height / 2 + scrollY };
+      });
+    };
+
     const update = () => {
       queued = false;
       const vh = window.innerHeight || document.documentElement.clientHeight;
       const triggerY = vh * trigger;
       const bandPx = vh * band;
-      const words = root.querySelectorAll<HTMLSpanElement>(".sfw-word");
-      for (const w of words) {
-        const rect = w.getBoundingClientRect();
-        const pos = rect.top + rect.height / 2;
+      const scrollY = window.scrollY;
+      for (const { el, docY } of measured) {
+        const pos = docY - scrollY;
         const p = Math.max(0, Math.min(1, (triggerY - pos) / bandPx));
-        w.style.setProperty("--p", p.toFixed(3));
+        el.style.setProperty("--p", p.toFixed(3));
       }
+    };
+
+    const onResize = () => {
+      measure();
+      update();
     };
 
     const onScroll = () => {
@@ -91,13 +109,14 @@ export default function ScrollFillText({
       raf = requestAnimationFrame(update);
     };
 
+    measure();
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, [trigger, band]);
 
