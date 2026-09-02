@@ -69,16 +69,16 @@ export default function TeamPage() {
             <div className="team-card">
               <TeamPortrait
                 src="/team/david-edwards.jpg"
-                name="David Edwards, MBA, CPA"
+                name="David Edwards, MBA"
                 role="Managing Partner"
                 tone="steel"
                 priority
               />
               <div className="team-info">
                 <div className="team-role">Managing Partner &middot; Co-Founder</div>
-                <h3 className="team-name">David Edwards, MBA, CPA</h3>
+                <h3 className="team-name">David Edwards, MBA</h3>
                 <p className="team-bio">
-                  A CPA, MBA, and tax strategist focused on helping business
+                  A tax strategist with an MBA, focused on helping business
                   owners legally reduce taxes, improve financial efficiency,
                   and make better decisions with the capital they keep.
                   Fourteen years in public accounting covering businesses

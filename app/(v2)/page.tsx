@@ -554,13 +554,13 @@ export default function Page() {
             <Link href="/team" className="team-card team-teaser-card">
               <TeamPortrait
                 src="/team/david-edwards.jpg"
-                name="David Edwards, MBA, CPA"
+                name="David Edwards, MBA"
                 role="Managing Partner"
                 tone="steel"
               />
               <div className="team-info">
                 <div className="team-role">Managing Partner · Co-Founder</div>
-                <h3 className="team-name">David Edwards, MBA, CPA</h3>
+                <h3 className="team-name">David Edwards, MBA</h3>
               </div>
             </Link>
             <div className="team-card team-card-cta">
