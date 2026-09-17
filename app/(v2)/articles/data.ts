@@ -18,6 +18,9 @@ export interface Article {
   readTime: string;
   publishedAt: string; // ISO date
   body: Block[];
+  authorName?: string;
+  authorBioHtml?: string;
+  sources?: string[];
 }
 
 export const ARTICLES: Article[] = [
@@ -99,6 +102,14 @@ export const ARTICLES: Article[] = [
         type: "p",
         html: 'If your 2025 return just went out the door, congratulations. Now schedule the 2026 meeting before the relief wears off. Filing is hygiene. Planning needs <em class="serif">runway.</em>',
       },
+    ],
+    authorName: "Dave Young",
+    authorBioHtml:
+      'Dave Young is the founder of Iron Bridge Solutions, where he builds forward-looking tax projections and executive tax plans for business owners, executives, and real estate investors. Reach him at <a href="mailto:dyoung@ironbridgesolution.com">dyoung@ironbridgesolution.com</a> or at <a href="/">ironbridgesolution.com</a>.',
+    sources: [
+      'Internal Revenue Service, “Extension of Time to File Your Tax Return.” <a href="https://www.irs.gov/forms-pubs/extension-of-time-to-file-your-tax-return" target="_blank" rel="noopener">irs.gov/forms-pubs/extension-of-time-to-file-your-tax-return</a>',
+      'Internal Revenue Service, “401(k) limit increases to $24,500 for 2026, IRA limit increases to $7,500” (IR-2025-111, Nov. 13, 2025). <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" target="_blank" rel="noopener">irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500</a>',
+      'Tax Foundation, “FAQ: The One Big Beautiful Bill Act Tax Changes.” <a href="https://taxfoundation.org/research/all/federal/one-big-beautiful-bill-act-tax-changes" target="_blank" rel="noopener">taxfoundation.org/research/all/federal/one-big-beautiful-bill-act-tax-changes</a>',
     ],
   },
   {

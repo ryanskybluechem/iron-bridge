@@ -81,11 +81,16 @@ export default async function ArticlePage({
     headline: article.title,
     description: article.excerpt,
     datePublished: article.publishedAt,
-    author: {
-      "@type": "Organization",
-      name: "Iron Bridge Solutions",
-      url: base,
-    },
+    author: article.authorName
+      ? {
+          "@type": "Person",
+          name: article.authorName,
+        }
+      : {
+          "@type": "Organization",
+          name: "Iron Bridge Solutions",
+          url: base,
+        },
     publisher: {
       "@type": "Organization",
       name: "Iron Bridge Solutions",
@@ -131,13 +136,44 @@ export default async function ArticlePage({
 
             <p className="art-excerpt">{article.excerpt}</p>
 
-            <p className="art-byline">By the Iron Bridge Solutions team</p>
+            <p className="art-byline">
+              By {article.authorName ?? "the Iron Bridge Solutions team"}
+            </p>
           </div>
         </header>
 
         <div className="art-body">
           <div className="container art-body-inner">
             {article.body.map((b, i) => renderBlock(b, i))}
+
+            {article.authorBioHtml && (
+              <aside className="art-author">
+                <div className="art-author-eyebrow">About the author</div>
+                <p
+                  className="art-author-bio"
+                  dangerouslySetInnerHTML={{ __html: article.authorBioHtml }}
+                />
+              </aside>
+            )}
+
+            {article.sources && article.sources.length > 0 && (
+              <section className="art-sources">
+                <div className="art-sources-eyebrow">Sources</div>
+                <ol className="art-sources-list">
+                  {article.sources.map((s, i) => (
+                    <li
+                      key={i}
+                      dangerouslySetInnerHTML={{ __html: s }}
+                    />
+                  ))}
+                </ol>
+                <p className="art-disclaimer">
+                  This article is for general information only and is not
+                  tax, legal, or investment advice. Consult your own advisor
+                  about your specific situation.
+                </p>
+              </section>
+            )}
 
             <div className="art-cta-card">
               <SpCtaCard
