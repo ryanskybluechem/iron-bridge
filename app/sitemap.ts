@@ -4,6 +4,7 @@ const BASE =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com";
 
 const ARTICLE_SLUGS = [
+  "2025-filed-2026-still-draft",
   "june-1st-projection",
   "distributions-vs-reinvest",
   "what-buyers-actually-look-at",

@@ -2714,6 +2714,7 @@ em.serif { font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif
 .art-p:first-child { margin-top: 0; }
 .art-p em.serif { color: var(--copper); }
 .art-p a { color: var(--copper); border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.art-list li a { color: var(--copper); border-bottom: 1px solid currentColor; padding-bottom: 1px; }
 .art-list {
   margin-top: 22px;
   list-style: none;

@@ -45,7 +45,7 @@ function renderBlock(block: Block, i: number) {
       return (
         <ul key={i} className="art-list">
           {block.items.map((item, j) => (
-            <li key={j}>{item}</li>
+            <li key={j} dangerouslySetInnerHTML={{ __html: item }} />
           ))}
         </ul>
       );
