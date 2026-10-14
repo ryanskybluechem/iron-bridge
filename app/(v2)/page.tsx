@@ -151,6 +151,27 @@ const caseMetrics = [
   { v: "Dec 31", l: "Hard planning deadline" },
 ];
 
+const testimonials = [
+  {
+    paras: [
+      "We have been working with Iron Bridge Solutions for almost a year now and I can’t begin to describe the ways our business has expanded and evolved. Not only have they helped us with our tax projections and tax mitigation, we’ve set up trusts, operating agreements, retirement and profit sharing plans.",
+      "They have helped us on so many levels, from the day to day business of marketing and accounting in QuickBooks, to how to know what the best next moves are for the business as a whole and each of us partners individually. They are there to help us daily with quick questions, or more expansive meetings on deeper levels of business, guiding us through vast areas of knowledge their team covers.",
+      "We now have peace of mind knowing what is to come for future tax payments and the best way to stay on top of those while investing in ourselves and our future!",
+    ],
+    name: "Kate Jensen",
+    role: "Owner, Easy Emissions",
+  },
+  {
+    paras: [
+      "I highly recommend Iron Bridge Solutions for anyone looking to maximize tax savings and implement effective tax strategies. Their team (David and David) are extremely knowledgeable, proactive, and take the time to understand your unique financial situation. Rather than offering a one-size-fits-all approach, they develop customized strategies that help reduce tax liability while keeping everything compliant and well-organized.",
+      "What impressed me most was their ability to identify opportunities I would have otherwise overlooked. They explained complex tax concepts in a clear and practical way, making it easy to understand the benefits of each strategy. Their responsiveness, professionalism, and attention to detail gave me confidence throughout the process.",
+      "If you’re looking for a trusted advisor who can help you save money, plan, and make informed financial decisions, Iron Bridge Solutions is an excellent choice. Their expertise has provided significant value, and I look forward to continuing to work with them in the future.",
+    ],
+    name: "Jared Devroom",
+    role: "SBA Loan Officer, Mountain America",
+  },
+];
+
 const heroIndustries = [
   "Real Estate + Cost Segregation",
   "1031 Exchange → DST",
@@ -496,6 +517,41 @@ export default function Page() {
               </div>
             </div>
           </MaskReveal>
+        </div>
+      </section>
+
+      {/* ─── Testimonials ────────────────────────────────────── */}
+      <section className="testimonials" id="testimonials">
+        <div className="container">
+          <MaskReveal>
+            <div className="section-head">
+              <div className="section-eyebrow">What clients say</div>
+              <h2 className="section-title">
+                In their <em className="serif">own words.</em>
+              </h2>
+            </div>
+          </MaskReveal>
+
+          <div className="testimonial-grid">
+            {testimonials.map((t, i) => (
+              <Reveal key={i} delay={i * 70} className="testimonial-card">
+                <figure>
+                  <span className="testimonial-mark" aria-hidden="true">
+                    “
+                  </span>
+                  <blockquote className="testimonial-text">
+                    {t.paras.map((p, j) => (
+                      <p key={j}>{p}</p>
+                    ))}
+                  </blockquote>
+                  <figcaption className="testimonial-attr">
+                    <span className="testimonial-name">{t.name}</span>
+                    <span className="testimonial-role">{t.role}</span>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
