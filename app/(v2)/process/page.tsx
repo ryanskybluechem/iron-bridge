@@ -3,13 +3,45 @@ import Link from "next/link";
 import { Subpage, SpSection, SpCta } from "../components/Subpage";
 import Reveal from "../components/Reveal";
 import MaskReveal from "../components/MaskReveal";
+import { buildPageMetadata, howToJsonLd } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Process | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "4-Step Forward Tax Projection & Execution Process",
   description:
-    "Iron Bridge's four-step process: one forward tax projection, every strategy modeled side by side, the right team chosen, then execution before December 31.",
-  alternates: { canonical: "/process" },
-};
+    "How Iron Bridge Solutions reduces business owner tax bills before December 31: Project liability, Model every strategy side by side, Decide the right CPA team, and Execute.",
+  path: "/process",
+  keywords: [
+    "forward tax projection process",
+    "how tax strategy works",
+    "year end tax planning process",
+    "CPA collaboration tax strategist",
+  ],
+});
+
+const processJsonLd = howToJsonLd({
+  name: "How Iron Bridge Solutions Builds and Executes a Forward Tax Strategy",
+  description:
+    "Four-step proactive tax planning process completed before December 31: Project, Model, Decide, and Execute.",
+  path: "/process",
+  steps: [
+    {
+      name: "Project — Build one forward tax projection",
+      text: "Combine prior returns, year-to-date financials, entity structure, and projected income into a single forward tax projection while the tax year is still open.",
+    },
+    {
+      name: "Model — Quantify every eligible option side by side",
+      text: "Compare eligible strategies—real estate cost segregation, 1031 DSTs, entity and compensation design, retirement plans, energy allocations, and M&A moves—on tax saved, cash required, timing, risk, and long-term economics.",
+    },
+    {
+      name: "Decide — Align the right tax team around the plan",
+      text: "Keep your current CPA if that relationship works (Iron Bridge coordinates directly alongside them), or transition tax preparation and planning into one integrated Iron Bridge team.",
+    },
+    {
+      name: "Execute — Sequence every move before December 31",
+      text: "Track funding, closings, plan adoption, and placed-in-service deadlines through year-end and deliver clean documentation directly to whoever signs the return.",
+    },
+  ],
+});
 
 const steps = [
   {
@@ -123,6 +155,7 @@ export default function ProcessPage() {
   return (
     <Subpage
       eyebrow="The Iron Bridge process"
+      jsonLd={processJsonLd}
       title={
         <>
           Project. Model. Decide. <em className="serif">Execute.</em>
@@ -144,7 +177,7 @@ export default function ProcessPage() {
                   <div className="sp-step-k">{s.k}</div>
                 </div>
                 <div>
-                  <div className="sp-step-t">{s.t}</div>
+                  <h2 className="sp-step-t">{s.t}</h2>
                   <div className="sp-step-d">{s.d}</div>
                 </div>
               </div>
@@ -155,10 +188,10 @@ export default function ProcessPage() {
 
       <SpSection tone="dark">
         <MaskReveal>
-          <div className="sp-band-title">
+          <h2 className="sp-band-title">
             Most of the menu closes on{" "}
             <em className="serif">December 31.</em>
-          </div>
+          </h2>
           <p className="sp-band-note">
             For most strategies, the hard deadline is December 31, and
             several require lead time before that date to fund, close or
@@ -168,6 +201,48 @@ export default function ProcessPage() {
       </SpSection>
 
       <SpSection tone="alt">
+        <div className="section-head">
+          <div className="section-eyebrow">Annual planning calendar</div>
+          <h2 className="section-title">
+            When tax planning options <em className="serif">actually close.</em>
+          </h2>
+        </div>
+        <div className="sp-table-wrap">
+          <table className="sp-table">
+            <caption>
+              Calendar-year business owner tax planning deadlines
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Window</th>
+                <th scope="col">Key Actions</th>
+                <th scope="col">Why Lead Time Matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Q1 (Jan – Mar 15)</th>
+                <td>S-Corp elections (Form 2553), prior-year employer retirement funding, annual strategy reset</td>
+                <td>Standard S-Corp election window closes 2 months and 15 days into the tax year</td>
+              </tr>
+              <tr>
+                <th scope="row">Q2 (Apr – Jun 1)</th>
+                <td>Mid-year forward tax projection, entity &amp; compensation modeling, M&amp;A pre-LOI prep</td>
+                <td>Half the year is visible while 6+ months remain to execute real estate, entity, or plan moves</td>
+              </tr>
+              <tr>
+                <th scope="row">Q3 (Jul – Sep 30)</th>
+                <td>Real estate acquisition underwriting, cost segregation scoping, cash balance plan actuarial design</td>
+                <td>Engineering studies, lender underwriting, and qualified plan census testing take weeks</td>
+              </tr>
+              <tr>
+                <th scope="row">Q4 (Oct – Dec 31)</th>
+                <td>Final Q4 projection, payroll &amp; 401(k) deferrals, placed-in-service closings, PTET payments, energy subscriptions</td>
+                <td>Hard cutoff on December 31 for placed-in-service depreciation, W-2 wages, and cash-basis payments</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <Reveal>
           <div className="sp-callout">
             <strong>

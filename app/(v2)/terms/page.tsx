@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Subpage, SpSection, SpProse } from "../components/Subpage";
+import { buildPageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms of Use | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms of Use",
   description:
-    "The terms that govern use of the Iron Bridge Solutions website, including what our content is and is not.",
-  alternates: { canonical: "/terms" },
-};
+    "The terms that govern use of the Iron Bridge Solutions website, including informational scope and regulatory disclosures.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
@@ -14,6 +15,10 @@ export default function TermsPage() {
       eyebrow="Legal"
       title="Terms of Use"
       lede="This site is informational. Nothing on it is advice, and using it means you agree to these terms."
+      crumbs={[
+        { label: "Home", href: "/" },
+        { label: "Terms of Use", href: "/terms" },
+      ]}
     >
       <SpSection>
         <SpProse>

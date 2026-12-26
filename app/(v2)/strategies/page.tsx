@@ -2,18 +2,50 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Subpage, SpSection, SpCta } from "../components/Subpage";
 import Reveal from "../components/Reveal";
+import { buildPageMetadata, ORG_ID, SITE_URL } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Strategies | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Business Tax Reduction Strategies",
   description:
-    "The six strategy areas Iron Bridge models against a forward tax projection, from real estate and entity design to M&amp;A and capital planning.",
-  alternates: { canonical: "/strategies" },
+    "Explore the six tax and financial strategy pillars Iron Bridge Solutions models against a forward tax projection: cost segregation, 1031 DSTs, entity design, energy, M&A, and CFO planning.",
+  path: "/strategies",
+  keywords: [
+    "business tax reduction strategies",
+    "proactive tax planning strategies",
+    "cost segregation",
+    "1031 exchange DST",
+    "S-Corp entity design",
+    "M&A tax strategy",
+  ],
+});
+
+const strategiesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Business Tax Reduction Strategies — Iron Bridge Solutions",
+  url: `${SITE_URL}/strategies`,
+  description:
+    "Six proactive tax and financial planning pillars modeled against a single forward tax projection before December 31.",
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  about: { "@id": ORG_ID },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Real Estate + Cost Segregation", url: `${SITE_URL}/strategies/real-estate-cost-seg` },
+      { "@type": "ListItem", position: 2, name: "1031 Exchange to DST", url: `${SITE_URL}/strategies/1031-dst` },
+      { "@type": "ListItem", position: 3, name: "Entity + Compensation Design", url: `${SITE_URL}/strategies/entity-compensation` },
+      { "@type": "ListItem", position: 4, name: "Energy Strategies", url: `${SITE_URL}/strategies/energy-strategies` },
+      { "@type": "ListItem", position: 5, name: "M&A + Liquidity Events", url: `${SITE_URL}/strategies/ma-liquidity` },
+      { "@type": "ListItem", position: 6, name: "Capital + CFO Strategy", url: `${SITE_URL}/strategies/capital-cfo-strategy` },
+    ],
+  },
 };
 
 export default function Page() {
   return (
     <Subpage
       eyebrow="Strategy spotlights"
+      jsonLd={strategiesJsonLd}
       crumbs={[
         { label: "Home", href: "/" },
         { label: "Strategies", href: "/strategies" },
@@ -107,10 +139,10 @@ export default function Page() {
       </SpSection>
 
       <SpSection tone="dark">
-        <div className="sp-band-title">
+        <h2 className="sp-band-title">
           Every strategy starts from{" "}
           <em className="serif">one projection.</em>
-        </div>
+        </h2>
         <p className="sp-band-note">
           Each spotlight above is modeled against the same forward{" "}
           <Link href="/process">tax projection</Link>, not priced or pursued

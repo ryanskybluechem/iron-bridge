@@ -2,18 +2,38 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Subpage, SpSection, SpProse, SpCta } from "../../components/Subpage";
 import { RunwayCalc } from "../../components/Calculators";
+import { buildPageMetadata, webAppJsonLd } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Cash Flow Runway | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "24-Month Business Cash Flow Runway Calculator",
   description:
-    "Project cash on hand 24 months forward against monthly revenue, monthly burn and growth rate to see your runway, ending balance and break-even month.",
-  alternates: { canonical: "/tools/cash-flow-runway" },
-};
+    "Model 24 months of business cash balance, cash runway, and break-even month from cash on hand, monthly revenue, burn rate, and growth. Free browser-based CFO tool.",
+  path: "/tools/cash-flow-runway",
+  keywords: [
+    "cash flow runway calculator",
+    "24 month cash forecast tool",
+    "business break-even calculator",
+    "CFO cash runway model",
+  ],
+});
+
+const appJsonLd = webAppJsonLd({
+  name: "24-Month Cash Flow Runway Calculator",
+  description:
+    "Interactive browser-based tool projecting 24-month cash on hand, runway, ending cash balance, and break-even month.",
+  path: "/tools/cash-flow-runway",
+  featureList: [
+    "Projects cash balance 24 months forward with compounding monthly revenue growth",
+    "Calculates exact runway months and operating break-even month",
+    "Runs 100% locally in the browser with no data transmitted",
+  ],
+});
 
 export default function CashFlowRunwayPage() {
   return (
     <Subpage
       eyebrow="Interactive tool"
+      jsonLd={appJsonLd}
       crumbs={[
         { label: "Home", href: "/" },
         { label: "Tools", href: "/tools" },
@@ -36,7 +56,7 @@ export default function CashFlowRunwayPage() {
         <div className="sp-split">
           <div className="sp-split-aside">
             <div className="sp-split-index">01</div>
-            <div className="sp-split-title">What it shows</div>
+            <h2 className="sp-split-title">What it shows</h2>
             <div className="sp-split-note">
               A 24 month balance, a runway figure and a break-even month.
             </div>
@@ -61,7 +81,7 @@ export default function CashFlowRunwayPage() {
         <div className="sp-split">
           <div className="sp-split-aside">
             <div className="sp-split-index">02</div>
-            <div className="sp-split-title">What the real version adds</div>
+            <h2 className="sp-split-title">What the real version adds</h2>
             <div className="sp-split-note">
               Your actual books, timing and cost categories.
             </div>

@@ -118,6 +118,10 @@ export default function NeverhackProcess({ steps }: Props) {
           <span>The Iron Bridge method</span>
         </div>
 
+        <h2 className="sr-only">
+          The Iron Bridge four-step tax planning process: Project, Model, Decide, Execute
+        </h2>
+
         <div className="nh-slides">
           {/* Persistent lead. The word STEP never moves; the numeral and the
               stage name roll to the next value as the slide changes. */}

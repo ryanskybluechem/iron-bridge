@@ -39,16 +39,16 @@ export default function ContactForm() {
                 <span className="cta-form-meta">We reply within two business days</span>
               </div>
               <div className="form-row">
-                <label>Name</label>
-                <input type="text" name="Name" placeholder="Jane Doe" required />
+                <label htmlFor="contact-name">Name</label>
+                <input id="contact-name" type="text" name="Name" placeholder="Jane Doe" autoComplete="name" required />
               </div>
               <div className="form-row">
-                <label>Business email</label>
-                <input type="email" name="Email" placeholder="jane@business.com" required />
+                <label htmlFor="contact-email">Business email</label>
+                <input id="contact-email" type="email" name="Email" placeholder="jane@business.com" autoComplete="email" required />
               </div>
               <div className="form-row">
-                <label>Projected income this year</label>
-                <select name="Projected income" defaultValue="" required>
+                <label htmlFor="contact-income">Projected income this year</label>
+                <select id="contact-income" name="Projected income" defaultValue="" required>
                   <option value="" disabled>
                     Select a range
                   </option>
@@ -59,8 +59,8 @@ export default function ContactForm() {
                 </select>
               </div>
               <div className="form-row">
-                <label>What is driving the tax bill</label>
-                <textarea name="Driving the tax bill" rows={3} placeholder="Entities, property, a sale, or you are not sure yet" />
+                <label htmlFor="contact-driver">What is driving the tax bill</label>
+                <textarea id="contact-driver" name="Driving the tax bill" rows={3} placeholder="Entities, property, a sale, or you are not sure yet" />
               </div>
               <button type="submit" className="btn btn-primary btn-block">
                 Request your free review

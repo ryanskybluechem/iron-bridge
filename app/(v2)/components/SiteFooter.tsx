@@ -7,7 +7,7 @@ interface Props {
 }
 
 export default function SiteFooter({ homeAnchorBase = false }: Props) {
-  const a = (hash: string) => (homeAnchorBase ? `/${hash}` : hash);
+  void homeAnchorBase;
   return (
     <footer className="footer">
       <div className="container">
@@ -65,8 +65,10 @@ export default function SiteFooter({ homeAnchorBase = false }: Props) {
             <Link href="/about">About</Link>
             <Link href="/team">Team</Link>
             <Link href="/process">Process</Link>
-            <Link href="/contact">Contact</Link>
+            <Link href="/utah-tax-strategist">Utah tax strategist</Link>
+            <Link href="/glossary">Tax glossary</Link>
             <Link href="/articles">Articles</Link>
+            <Link href="/contact">Contact</Link>
           </div>
           <div>
             <div className="footer-h">Tools</div>

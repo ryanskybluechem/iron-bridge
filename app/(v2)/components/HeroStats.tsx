@@ -19,6 +19,7 @@ export default function HeroStats() {
           <RollingNumber
             value={mounted ? 15 : 0}
             format={(n) => `$${n}M+`}
+            srLabel="$15M+"
             duration={1400}
           />
         </div>
@@ -30,6 +31,7 @@ export default function HeroStats() {
           <RollingNumber
             value={mounted ? 700 : 0}
             format={(n) => `$${n}M+`}
+            srLabel="$700M+"
             duration={1500}
           />
         </div>
@@ -41,6 +43,7 @@ export default function HeroStats() {
           <RollingNumber
             value={mounted ? 150 : 0}
             format={(n) => `$${n}M+`}
+            srLabel="$150M+"
             duration={1600}
           />
         </div>

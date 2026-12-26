@@ -3,18 +3,64 @@ import Link from "next/link";
 import { Subpage, SpSection, SpProse, SpCta } from "../components/Subpage";
 import TeamPortrait from "../components/TeamPortrait";
 import Reveal from "../components/Reveal";
+import { buildPageMetadata, ORG_ID, PARTNER_SCHEMAS, SITE_URL } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Team | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Tax Strategists & Leadership Team | Ogden, Utah",
   description:
-    "David Young and David Edwards lead Iron Bridge from Ogden, Utah, combining tax, finance, transaction, real estate, and capital experience under one roof.",
-  alternates: { canonical: "/team" },
+    "Meet David Young, MBA and David Edwards, MBA—the managing partners leading Iron Bridge Solutions in Ogden, Utah across tax strategy, real estate, M&A, lending, and CFO advisory.",
+  path: "/team",
+  keywords: [
+    "David Young Iron Bridge Solutions",
+    "David Edwards Iron Bridge Solutions",
+    "Ogden Utah tax strategists",
+    "business tax planning team Utah",
+  ],
+});
+
+const teamJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      name: "Iron Bridge Solutions Leadership & Team",
+      url: `${SITE_URL}/team`,
+      about: { "@id": ORG_ID },
+      mainEntity: [
+        { "@id": PARTNER_SCHEMAS.davidYoung["@id"] },
+        { "@id": PARTNER_SCHEMAS.davidEdwards["@id"] },
+      ],
+    },
+    PARTNER_SCHEMAS.davidYoung,
+    PARTNER_SCHEMAS.davidEdwards,
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/team#jamie-rawley`,
+      name: "Jamie Rawley",
+      jobTitle: "Staff Accountant",
+      image: `${SITE_URL}/team/jamie-rawley.jpg`,
+      worksFor: { "@id": ORG_ID },
+      description:
+        "Staff Accountant at Iron Bridge Solutions with over 27 years of bookkeeping and tax preparation experience for individuals and small businesses.",
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/team#ashlynn-young`,
+      name: "Ashlynn Young",
+      jobTitle: "Executive Assistant",
+      image: `${SITE_URL}/team/ashlynn-young.jpg`,
+      worksFor: { "@id": ORG_ID },
+      description:
+        "Executive Assistant at Iron Bridge Solutions supporting accounting, QuickBooks, real estate, tax reporting, and operations.",
+    },
+  ],
 };
 
 export default function TeamPage() {
   return (
     <Subpage
       eyebrow="The team"
+      jsonLd={teamJsonLd}
       title={
         <>
           Operators first. Strategy built around{" "}
@@ -31,7 +77,7 @@ export default function TeamPage() {
         <h2 className="team-group-title">Managing Partners</h2>
         <div className="sp-cards">
           <Reveal delay={0}>
-            <div className="team-card">
+            <div className="team-card" id="david-young">
               <TeamPortrait
                 src="/team/david-young.jpg"
                 name="David Young, MBA"
@@ -54,9 +100,9 @@ export default function TeamPage() {
                   Bridge to change how owners see the number.
                 </p>
                 <div className="team-meta" style={{ flexDirection: "column", alignItems: "flex-start", gap: "12px" }}>
-                  <a href="/contact" className="btn btn-primary">
+                  <Link href="/contact" className="btn btn-primary">
                     Request a call &rarr;
-                  </a>
+                  </Link>
                   <a href="mailto:dyoung@ironbridgesolution.com">
                     dyoung@ironbridgesolution.com
                   </a>
@@ -66,7 +112,7 @@ export default function TeamPage() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="team-card">
+            <div className="team-card" id="david-edwards">
               <TeamPortrait
                 src="/team/david-edwards.jpg"
                 name="David Edwards, MBA"
@@ -88,9 +134,9 @@ export default function TeamPage() {
                   a private equity group. Series 7 licensed.
                 </p>
                 <div className="team-meta" style={{ flexDirection: "column", alignItems: "flex-start", gap: "12px" }}>
-                  <a href="/contact" className="btn btn-primary">
+                  <Link href="/contact" className="btn btn-primary">
                     Request a call &rarr;
-                  </a>
+                  </Link>
                   <a href="mailto:dedwards@ironbridgesolution.com">
                     dedwards@ironbridgesolution.com
                   </a>
@@ -105,7 +151,7 @@ export default function TeamPage() {
         <h2 className="team-group-title">The team</h2>
         <div className="sp-cards">
           <Reveal delay={0}>
-            <div className="team-card">
+            <div className="team-card" id="david-young">
               <TeamPortrait
                 src="/team/jamie-rawley.jpg"
                 name="Jamie Rawley"
@@ -164,7 +210,7 @@ export default function TeamPage() {
       <SpSection tone="alt">
         <div className="sp-split">
           <div className="sp-split-aside">
-            <div className="sp-split-title">The firm</div>
+            <h2 className="sp-split-title">The firm</h2>
             <p className="sp-split-note">
               Ogden, Utah. Founded by two partners who work across
               professional lines instead of handing clients between them.

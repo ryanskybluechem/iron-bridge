@@ -1,19 +1,60 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Subpage, SpSection, SpProse, SpCta } from "../../components/Subpage";
+import { Subpage, SpSection, SpProse, SpFacts, SpCta } from "../../components/Subpage";
 import Reveal from "../../components/Reveal";
+import FAQ from "../../components/FAQ";
+import { buildPageMetadata, faqJsonLd, serviceJsonLd, type FaqItem } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Real Estate + Cost Segregation | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Real Estate Tax Strategy & Cost Segregation Studies",
   description:
-    "How Iron Bridge models acquisitions, placed-in-service timing and cost segregation before capital is committed, not after the return is already being prepared.",
-  alternates: { canonical: "/strategies/real-estate-cost-seg" },
-};
+    "Model real estate acquisitions, placed-in-service deadlines, engineering cost segregation studies, and 100% bonus depreciation before capital is committed.",
+  path: "/strategies/real-estate-cost-seg",
+  keywords: [
+    "cost segregation study",
+    "real estate tax strategy",
+    "bonus depreciation 2026",
+    "placed in service deadline",
+    "look-back cost segregation Form 3115",
+    "commercial real estate depreciation",
+  ],
+});
+
+const faqs: FaqItem[] = [
+  {
+    q: "What does a cost segregation study actually reclassify?",
+    a: "An engineering-based cost segregation study separates a commercial (39-year) or residential rental (27.5-year) building into personal property (5- and 7-year MACRS) and land improvements (15-year MACRS). Often 20% to 35% of the depreciable basis qualifies for accelerated schedules and bonus depreciation.",
+  },
+  {
+    q: "Can I run a cost segregation study on property I already own?",
+    a: "Yes. A look-back cost segregation study can be performed on property placed in service in prior years using IRS Form 3115 (Application for Change in Accounting Method), allowing you to claim catch-up depreciation in the current tax year without amending prior returns.",
+  },
+  {
+    q: "When is the placed-in-service deadline for year-end depreciation?",
+    a: "A property must be placed in service—ready and available for its intended business or rental use—on or before December 31 of the tax year in which you claim the deduction. Closing date alone does not start depreciation if the property is not yet ready for service.",
+  },
+  {
+    q: "Can cost segregation losses offset my active business or W-2 income?",
+    a: "Rental depreciation is generally passive by default, unless you or your spouse qualify under Real Estate Professional Status (REPS), own a qualifying short-term rental with material participation, or lease the building to your own active operating business under self-rental grouping rules. We model these rules before you commit capital.",
+  },
+];
+
+const jsonLd = [
+  serviceJsonLd({
+    name: "Real Estate & Cost Segregation Tax Strategy",
+    description:
+      "Pre-acquisition and look-back cost segregation modeling, placed-in-service timing, and accelerated depreciation planning integrated into a forward tax projection.",
+    path: "/strategies/real-estate-cost-seg",
+    serviceType: "Real Estate Tax & Cost Segregation Strategy",
+  }),
+  faqJsonLd(faqs),
+];
 
 export default function Page() {
   return (
     <Subpage
       eyebrow="Strategy"
+      jsonLd={jsonLd}
       title={
         <>
           Real Estate + <em className="serif">Cost Segregation</em>
@@ -45,10 +86,26 @@ export default function Page() {
               assigns each the depreciation schedule it actually qualifies
               for. Several of those components depreciate over 5, 7 or 15
               years instead of the default schedule. The building does not
-              change. The timing of the deduction does.
+              change. The timing of the deduction does. For a detailed
+              breakdown of how 100% bonus depreciation applies in 2026, read
+              our{" "}
+              <Link href="/articles/cost-segregation-bonus-depreciation-guide">
+                cost segregation and bonus depreciation guide
+              </Link>
+              .
             </p>
           </SpProse>
         </Reveal>
+        <div style={{ marginTop: 44 }}>
+          <SpFacts
+            items={[
+              { v: "5 / 7 / 15 yr", l: "Reclassified MACRS schedules" },
+              { v: "100%", l: "Bonus depreciation restored (2025 law)" },
+              { v: "Form 3115", l: "Look-back catch-up without amending" },
+              { v: "Dec 31", l: "Placed-in-service cutoff" },
+            ]}
+          />
+        </div>
       </SpSection>
 
       <SpSection tone="alt">
@@ -200,6 +257,67 @@ export default function Page() {
             <span className="sp-card-cta">Read more →</span>
           </Link>
         </div>
+      </SpSection>
+
+      <SpSection>
+        <div className="section-head">
+          <div className="section-eyebrow">Side-by-side comparison</div>
+          <h2 className="section-title">
+            Standard depreciation vs.{" "}
+            <em className="serif">cost segregation.</em>
+          </h2>
+        </div>
+        <div className="sp-table-wrap">
+          <table className="sp-table">
+            <caption>
+              Illustrative comparison · commercial property ($2,000,000 depreciable building basis)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Factor</th>
+                <th scope="col">Standard Straight-Line MACRS</th>
+                <th scope="col">Cost Segregation + 100% Bonus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Recovery schedules</th>
+                <td>100% over 39 years (commercial) or 27.5 years (residential rental)</td>
+                <td>20%–35% reclassified into 5-, 7-, and 15-year schedules; remainder 27.5/39-year</td>
+              </tr>
+              <tr>
+                <th scope="row">Illustrative year-one deduction</th>
+                <td>~$51,280 (commercial straight-line)</td>
+                <td>~$538,000+ (assuming 25% short-life basis with 100% bonus depreciation)</td>
+              </tr>
+              <tr>
+                <th scope="row">Existing property eligibility</th>
+                <td>Locked to original schedule</td>
+                <td>Eligible via look-back study + IRS Form 3115 without amending prior returns</td>
+              </tr>
+              <tr>
+                <th scope="row">Hard tax-year trigger</th>
+                <td>Placed-in-service date on or before December 31</td>
+                <td>Placed-in-service date on or before December 31 (study can finalize before filing)</td>
+              </tr>
+              <tr>
+                <th scope="row">Active-income offset rules</th>
+                <td>Passive by default under IRC §469</td>
+                <td>Offsets active income via self-rental grouping, REPS, or qualifying short-term rentals</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </SpSection>
+
+      <SpSection tone="alt">
+        <div className="section-head">
+          <div className="section-eyebrow">Frequently asked</div>
+          <h2 className="section-title">
+            Cost segregation <em className="serif">questions.</em>
+          </h2>
+        </div>
+        <FAQ items={faqs} />
       </SpSection>
 
       <SpCta />

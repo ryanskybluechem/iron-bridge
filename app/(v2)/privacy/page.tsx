@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Subpage, SpSection, SpProse } from "../components/Subpage";
+import { buildPageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy Policy",
   description:
     "What Iron Bridge Solutions collects through its website forms, how it is used, and how to request changes or removal.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -14,6 +15,10 @@ export default function PrivacyPage() {
       eyebrow="Legal"
       title="Privacy Policy"
       lede="We collect what our forms ask for, use it to respond to you and send the briefings you sign up for, and do not sell it."
+      crumbs={[
+        { label: "Home", href: "/" },
+        { label: "Privacy Policy", href: "/privacy" },
+      ]}
     >
       <SpSection>
         <SpProse>

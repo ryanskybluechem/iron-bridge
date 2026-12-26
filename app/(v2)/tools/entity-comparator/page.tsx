@@ -2,18 +2,38 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Subpage, SpSection, SpProse, SpCta } from "../../components/Subpage";
 import { EntityCalc } from "../../components/Calculators";
+import { buildPageMetadata, webAppJsonLd } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Entity Structure Comparator | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "LLC vs. S-Corp vs. C-Corp Tax Calculator",
   description:
-    "Compare the total tax burden of an LLC, an S-Corp and a C-Corp at the same annual profit and S-Corp salary, and see which structure comes out ahead.",
-  alternates: { canonical: "/tools/entity-comparator" },
-};
+    "Compare total federal, payroll, self-employment, and state tax burden across an LLC, S-Corporation, and C-Corporation at your annual profit and reasonable salary.",
+  path: "/tools/entity-comparator",
+  keywords: [
+    "LLC vs S-Corp vs C-Corp calculator",
+    "S-Corp tax savings calculator",
+    "entity structure tax comparator",
+    "S-Corp reasonable salary calculator",
+  ],
+});
+
+const appJsonLd = webAppJsonLd({
+  name: "Entity Structure Comparator (LLC vs. S-Corp vs. C-Corp)",
+  description:
+    "Interactive browser-based calculator comparing total tax burden and net take-home pay across LLC/sole proprietorship, S-Corp, and C-Corp structures.",
+  path: "/tools/entity-comparator",
+  featureList: [
+    "Models LLC self-employment tax, S-Corp payroll vs. distribution split, and C-Corp double taxation",
+    "Adjusts dynamically for annual net profit, S-Corp reasonable salary, and state tax rate",
+    "Runs 100% locally in the browser with no data transmitted",
+  ],
+});
 
 export default function EntityComparatorPage() {
   return (
     <Subpage
       eyebrow="Interactive tool"
+      jsonLd={appJsonLd}
       crumbs={[
         { label: "Home", href: "/" },
         { label: "Tools", href: "/tools" },
@@ -39,7 +59,7 @@ export default function EntityComparatorPage() {
         <div className="sp-split">
           <div className="sp-split-aside">
             <div className="sp-split-index">01</div>
-            <div className="sp-split-title">What it shows</div>
+            <h2 className="sp-split-title">What it shows</h2>
             <div className="sp-split-note">
               One profit figure taxed three ways, and which one wins.
             </div>
@@ -67,7 +87,7 @@ export default function EntityComparatorPage() {
         <div className="sp-split">
           <div className="sp-split-aside">
             <div className="sp-split-index">02</div>
-            <div className="sp-split-title">What the real version adds</div>
+            <h2 className="sp-split-title">What the real version adds</h2>
             <div className="sp-split-note">
               Your state code, a supportable salary and multi-year view.
             </div>

@@ -50,6 +50,8 @@ function splitToWords(node: ReactNode): ReactNode {
 interface Props {
   children: ReactNode;
   className?: string;
+  /** Semantic tag for the container ("div" by default, or "h2" for section headings). */
+  as?: "div" | "h2";
   /** viewport fraction at which the word reaches full intensity (0 = top, 1 = bottom). */
   trigger?: number;
   /** viewport fraction over which the fade happens. */
@@ -59,10 +61,11 @@ interface Props {
 export default function ScrollFillText({
   children,
   className = "",
+  as = "div",
   trigger = 0.62,
   band = 0.2,
 }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement & HTMLHeadingElement>(null);
 
   useEffect(() => {
     const root = ref.current;
@@ -120,9 +123,10 @@ export default function ScrollFillText({
     };
   }, [trigger, band]);
 
+  const Tag = as;
   return (
-    <div ref={ref} className={`scroll-fill ${className}`.trim()}>
+    <Tag ref={ref} className={`scroll-fill ${className}`.trim()}>
       {splitToWords(children)}
-    </div>
+    </Tag>
   );
 }

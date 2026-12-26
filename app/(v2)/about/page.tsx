@@ -1,18 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Subpage, SpSection, SpProse, SpFacts, SpCta } from "../components/Subpage";
+import { buildPageMetadata, ORG_ID, SITE_URL } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "About | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us | Proactive Tax Strategy Firm in Ogden, Utah",
   description:
-    "Iron Bridge is a tax strategy and financial planning firm in Ogden, Utah, built on a forward tax projection, quantified strategies, and one accountable team.",
-  alternates: { canonical: "/about" },
+    "Iron Bridge Solutions is a proactive tax strategy and financial planning firm in Ogden, Utah helping business owners nationwide build forward tax projections and execute before December 31.",
+  path: "/about",
+  keywords: [
+    "Iron Bridge Solutions Ogden Utah",
+    "Utah tax strategy firm",
+    "proactive business tax advisor",
+    "forward tax projection firm",
+  ],
+});
+
+const aboutJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About Iron Bridge Solutions",
+  url: `${SITE_URL}/about`,
+  description:
+    "How Iron Bridge Solutions in Ogden, Utah approaches proactive tax strategy: Save money, Make money, Diversify risk.",
+  mainEntity: { "@id": ORG_ID },
 };
 
 export default function AboutPage() {
   return (
     <Subpage
       eyebrow="Company"
+      jsonLd={aboutJsonLd}
       title={
         <>
           About <em className="serif">Iron Bridge</em>
@@ -31,7 +49,7 @@ export default function AboutPage() {
         <div className="sp-cards" style={{ marginTop: 40 }}>
           <div className="sp-card">
             <div className="sp-card-num">01</div>
-            <div className="sp-card-t">Save money</div>
+            <h3 className="sp-card-t">Save money</h3>
             <p className="sp-card-d">
               Reducing the bill comes first: it is the most immediate, most
               certain lever available, and every dollar kept out of a tax
@@ -41,7 +59,7 @@ export default function AboutPage() {
           </div>
           <div className="sp-card">
             <div className="sp-card-num">02</div>
-            <div className="sp-card-t">Make money</div>
+            <h3 className="sp-card-t">Make money</h3>
             <p className="sp-card-d">
               Lowering the bill is not the end goal. It is a way to redirect
               capital into productive assets, real estate, an operating
@@ -51,7 +69,7 @@ export default function AboutPage() {
           </div>
           <div className="sp-card">
             <div className="sp-card-num">03</div>
-            <div className="sp-card-t">Diversify risk</div>
+            <h3 className="sp-card-t">Diversify risk</h3>
             <p className="sp-card-d">
               Most owners have nearly all of their net worth tied to one
               company, often the biggest risk in the plan. Where it fits, we
@@ -66,7 +84,7 @@ export default function AboutPage() {
         <div className="sp-split">
           <div className="sp-split-aside">
             <div className="sp-split-index">01</div>
-            <div className="sp-split-title">The forward projection</div>
+            <h2 className="sp-split-title">The forward projection</h2>
             <p className="sp-split-note">
               A decision tool built before year-end, not a history lesson
               after it.
@@ -99,7 +117,7 @@ export default function AboutPage() {
         <div className="sp-split">
           <div className="sp-split-aside">
             <div className="sp-split-index">02</div>
-            <div className="sp-split-title">How an engagement runs</div>
+            <h2 className="sp-split-title">How an engagement runs</h2>
             <p className="sp-split-note">
               The same four steps every time, so nothing gets decided in
               isolation.
@@ -138,10 +156,10 @@ export default function AboutPage() {
       </SpSection>
 
       <SpSection tone="dark">
-        <div className="sp-band-title">
+        <h2 className="sp-band-title">
           Keep the CPA you trust,{" "}
           <em className="serif">or bring it under one roof.</em>
-        </div>
+        </h2>
         <p className="sp-band-note">
           We bring the forward tax projection. If you are happy with your
           CPA, that is fine, we can work right alongside them, coordinating

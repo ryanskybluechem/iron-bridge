@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Subpage, SpSection, SpProse } from "../components/Subpage";
+import { buildPageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Accessibility Statement | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Accessibility Statement",
   description:
-    "Our approach to making the Iron Bridge Solutions website usable for everyone, and how to report a problem.",
-  alternates: { canonical: "/accessibility" },
-};
+    "Our approach to making the Iron Bridge Solutions website conformant with WCAG 2.1 Level AA and how to report any barrier.",
+  path: "/accessibility",
+});
 
 export default function AccessibilityPage() {
   return (
@@ -14,6 +15,10 @@ export default function AccessibilityPage() {
       eyebrow="Accessibility"
       title="Accessibility Statement"
       lede="We are working toward WCAG 2.1 AA across this site, and we want to hear about anything that gets in your way."
+      crumbs={[
+        { label: "Home", href: "/" },
+        { label: "Accessibility", href: "/accessibility" },
+      ]}
     >
       <SpSection>
         <SpProse>

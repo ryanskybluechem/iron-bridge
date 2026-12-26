@@ -1,19 +1,56 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Subpage, SpSection, SpProse, SpCta } from "../../components/Subpage";
+import { Subpage, SpSection, SpProse, SpFacts, SpCta } from "../../components/Subpage";
 import Reveal from "../../components/Reveal";
+import FAQ from "../../components/FAQ";
+import { buildPageMetadata, faqJsonLd, serviceJsonLd, type FaqItem } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Energy Strategies | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Tax-Advantaged Energy Investment Strategies for Accredited Investors",
   description:
-    "How Iron Bridge evaluates regulated securities-based energy strategies, where suitability, licensed placement and eligibility come before tax treatment.",
-  alternates: { canonical: "/strategies/energy-strategies" },
-};
+    "How Iron Bridge evaluates regulated securities-based energy strategies for eligible accredited investors, putting suitability, licensing, and active-income deduction timing first.",
+  path: "/strategies/energy-strategies",
+  keywords: [
+    "energy tax strategies",
+    "oil and gas tax deductions accredited investor",
+    "intangible drilling costs tax strategy",
+    "active income tax offset",
+    "regulated energy securities tax planning",
+  ],
+});
+
+const faqs: FaqItem[] = [
+  {
+    q: "Who is eligible for regulated securities-based energy tax strategies?",
+    a: "These offerings are regulated securities available exclusively to verified accredited investors and placed only through appropriately licensed representatives. Eligibility, liquidity, risk tolerance, and concentration limits are confirmed in writing before any tax modeling is applied.",
+  },
+  {
+    q: "How do energy strategies interact with active business or W-2 income?",
+    a: "Certain qualifying domestic energy structures carry statutory tax treatment that can be modeled against active ordinary income rather than being trapped as passive losses. Actual deduction percentages, AMT implications, and recapture rules depend on the specific offering and individual taxpayer facts.",
+  },
+  {
+    q: "When must an energy allocation be funded to count for the current tax year?",
+    a: "Subscriptions, suitability review, accreditation verification, and funding generally must clear before year-end—and quality programs often close weeks before December 31—so modeling needs to start in Q3 or early Q4.",
+  },
+];
+
+const jsonLd = [
+  serviceJsonLd({
+    name: "Regulated Energy Tax Strategies",
+    description:
+      "Suitability-first evaluation and forward tax projection modeling of regulated securities-based energy strategies for eligible accredited investors.",
+    path: "/strategies/energy-strategies",
+    serviceType: "Accredited Energy Tax Strategy Evaluation",
+    audience: "Eligible accredited investors and high-income business owners",
+  }),
+  faqJsonLd(faqs),
+];
 
 export default function Page() {
   return (
     <Subpage
       eyebrow="Strategy"
+      jsonLd={jsonLd}
       crumbs={[
         { label: "Home", href: "/" },
         { label: "Strategies", href: "/strategies" },
@@ -43,6 +80,16 @@ export default function Page() {
             there regardless of how the tax treatment looks on paper.
           </p>
         </SpProse>
+        <div style={{ marginTop: 44 }}>
+          <SpFacts
+            items={[
+              { v: "Accredited", l: "Written investor eligibility gate" },
+              { v: "Series 7", l: "Licensed securities placement" },
+              { v: "Active", l: "Modeled against active income" },
+              { v: "Pre-Dec 31", l: "Subscription & funding window" },
+            ]}
+          />
+        </div>
       </SpSection>
 
       <SpSection tone="alt">
@@ -189,6 +236,16 @@ export default function Page() {
             responsible for the return.
           </p>
         </SpProse>
+      </SpSection>
+
+      <SpSection tone="alt">
+        <div className="section-head">
+          <div className="section-eyebrow">Frequently asked</div>
+          <h2 className="section-title">
+            Energy strategy <em className="serif">questions.</em>
+          </h2>
+        </div>
+        <FAQ items={faqs} />
       </SpSection>
 
       <SpCta />

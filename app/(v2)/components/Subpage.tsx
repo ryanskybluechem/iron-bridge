@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import SpCtaCard from "./SpCtaCard";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
+import { SITE_URL } from "../lib/seo";
 
 /**
  * Shared shell for every v2 subpage (strategies, tools, company, legal).
@@ -16,7 +17,6 @@ export interface Crumb {
 
 /** Visible breadcrumb trail + matching BreadcrumbList JSON-LD. */
 function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -24,7 +24,7 @@ function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
       "@type": "ListItem",
       position: i + 1,
       name: c.label,
-      item: `${base}${c.href}`,
+      item: c.href === "/" ? `${SITE_URL}/` : `${SITE_URL}${c.href}`,
     })),
   };
   return (
@@ -52,16 +52,26 @@ export function Subpage({
   title,
   lede,
   crumbs,
+  jsonLd,
   children,
 }: {
   eyebrow: string;
   title: ReactNode;
   lede?: ReactNode;
   crumbs?: Crumb[];
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   children: ReactNode;
 }) {
+  const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   return (
     <>
+      {schemas.map((schema, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       <SiteNav homeAnchorBase />
       <main className="sp">
         <header className="sp-head">

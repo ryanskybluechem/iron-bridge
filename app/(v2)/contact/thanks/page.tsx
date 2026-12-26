@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Subpage, SpSection, SpProse } from "../../components/Subpage";
 
 export const metadata: Metadata = {
-  title: "Request received | Iron Bridge",
+  title: "Request Received",
   description:
     "Your free tax review request reached Iron Bridge Solutions. We reply within two business days.",
   alternates: { canonical: "/contact/thanks" },

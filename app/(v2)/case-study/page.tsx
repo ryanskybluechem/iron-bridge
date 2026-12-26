@@ -2,12 +2,45 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Subpage, SpSection, SpProse, SpFacts, SpCta } from "../components/Subpage";
 import Reveal from "../components/Reveal";
+import { buildPageMetadata, OG_IMAGE_URL, ORG_ID, SITE_URL } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Case Study | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "$780K Tax Savings Case Study | Multi-Layer Business Tax Strategy",
   description:
-    "An anonymized Mountain West business owner's $1,208,131 projected tax bill was cut by $780,938 through a stacked entity, real estate and energy strategy.",
-  alternates: { canonical: "/case-study" },
+    "See how an anonymized Mountain West business owner (~$3.7M income, 4 entities) cut a $1,208,131 projected tax bill by $780,938—from a 39.2% to 11.5% effective rate—before December 31.",
+  path: "/case-study",
+  type: "article",
+  publishedTime: "2026-08-28",
+  modifiedTime: "2026-12-25",
+  keywords: [
+    "tax strategy case study",
+    "business owner tax reduction example",
+    "cost segregation tax savings case study",
+    "multi-layer tax strategy",
+    "reduce $1M tax bill legally",
+  ],
+});
+
+const caseStudyJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline:
+    "A $1,208,131 tax bill cut by $780,938 through a stacked entity, real estate, and energy strategy",
+  description:
+    "Anonymized Mountain West business owner (~$3.7M income, four operating entities) lowered projected effective tax rate from 39.2% to 11.5% ($1.81 in deductions per $1 of cash).",
+  url: `${SITE_URL}/case-study`,
+  mainEntityOfPage: `${SITE_URL}/case-study`,
+  image: OG_IMAGE_URL,
+  datePublished: "2026-08-28",
+  dateModified: "2026-12-25",
+  author: { "@id": ORG_ID },
+  publisher: { "@id": ORG_ID },
+  about: [
+    "Forward Tax Projection",
+    "Entity & Compensation Design",
+    "Cost Segregation",
+    "Regulated Energy Tax Strategies",
+  ],
 };
 
 const facts = [
@@ -55,6 +88,7 @@ const fmt = (n: number) => "$" + n.toLocaleString("en-US");
 export default function CaseStudyPage() {
   return (
     <Subpage
+      jsonLd={caseStudyJsonLd}
       crumbs={[
         { label: "Home", href: "/" },
         { label: "Case study", href: "/case-study" },

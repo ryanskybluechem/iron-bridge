@@ -1,19 +1,60 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Subpage, SpSection, SpProse, SpCta } from "../../components/Subpage";
+import { Subpage, SpSection, SpProse, SpFacts, SpCta } from "../../components/Subpage";
 import Reveal from "../../components/Reveal";
+import FAQ from "../../components/FAQ";
+import { buildPageMetadata, faqJsonLd, serviceJsonLd, type FaqItem } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "M&A + Liquidity Events | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "M&A & Business Sale Tax Planning Strategies",
   description:
-    "How Iron Bridge models gain scenarios, entity consequences and reinvestment options before a business sale or liquidity event closes and terms lock in.",
-  alternates: { canonical: "/strategies/ma-liquidity" },
-};
+    "Model asset vs. stock sale tax outcomes, real estate carve-outs, 1031 exchanges, installment structures, and reinvestment options before your Letter of Intent or business sale closes.",
+  path: "/strategies/ma-liquidity",
+  keywords: [
+    "M&A tax planning",
+    "business sale tax strategy",
+    "asset sale vs stock sale tax",
+    "pre-exit tax planning",
+    "liquidity event tax advisor",
+    "selling a business reduce capital gains tax",
+  ],
+});
+
+const faqs: FaqItem[] = [
+  {
+    q: "When should a business owner start M&A tax planning before a sale?",
+    a: "Ideally 12 to 24 months before going to market—and always before signing a Letter of Intent (LOI). Once an LOI locks in asset vs. equity structure, purchase price allocation, and selling entities, most high-impact tax planning levers are foreclosed.",
+  },
+  {
+    q: "What is the tax difference between an asset sale and a stock sale?",
+    a: "Buyers often prefer asset sales for stepped-up depreciation, while sellers often face ordinary-income recapture (and potential double taxation in a C-Corp) on asset sales versus predominantly long-term capital gains in a stock or equity sale. Modeling after-tax net proceeds under both structures helps negotiate price and terms.",
+  },
+  {
+    q: "What if the operating business owns its own real estate?",
+    a: "Real estate held inside or alongside a selling business can often be carved out of the operating sale—either retained for ongoing rental cash flow or sold separately into a 1031 exchange to defer capital gains and recapture.",
+  },
+  {
+    q: "How do earnouts, rollover equity, and installment notes affect taxes?",
+    a: "Installment sales and earnouts can spread gain recognition across multiple tax years, while properly structured rollover equity may allow tax-deferred participation in the buyer's platform. Each structure carries credit, timing, and interest-charge considerations that should be modeled before closing.",
+  },
+];
+
+const jsonLd = [
+  serviceJsonLd({
+    name: "M&A & Liquidity Event Tax Planning",
+    description:
+      "Pre-LOI and pre-closing transaction modeling comparing asset vs. stock sale after-tax proceeds, real estate carve-outs, installment/earnout timing, and post-exit reinvestment.",
+    path: "/strategies/ma-liquidity",
+    serviceType: "Mergers, Acquisitions and Exit Tax Planning",
+  }),
+  faqJsonLd(faqs),
+];
 
 export default function Page() {
   return (
     <Subpage
       eyebrow="Strategy"
+      jsonLd={jsonLd}
       crumbs={[
         { label: "Home", href: "/" },
         { label: "Strategies", href: "/strategies" },
@@ -46,9 +87,24 @@ export default function Page() {
             picks up. Trying to plan around the tax bill after the purchase
             agreement is signed leaves very little room to change the
             outcome. The work has to happen while the deal terms are still
-            open.
+            open. For what buyers examine during quality-of-earnings
+            diligence, see our guide on{" "}
+            <Link href="/articles/what-buyers-actually-look-at">
+              what buyers look at in your last three years of books
+            </Link>
+            .
           </p>
         </SpProse>
+        <div style={{ marginTop: 44 }}>
+          <SpFacts
+            items={[
+              { v: "Pre-LOI", l: "Optimal window for structuring" },
+              { v: "Asset vs Stock", l: "After-tax proceeds modeled" },
+              { v: "$150M+", l: "Partner M&A transaction experience" },
+              { v: "1031 / Carve-out", l: "Real estate exit coordination" },
+            ]}
+          />
+        </div>
       </SpSection>
 
       <SpSection tone="alt">
@@ -194,6 +250,67 @@ export default function Page() {
             professionals responsible for your return.
           </p>
         </SpProse>
+      </SpSection>
+
+      <SpSection>
+        <div className="section-head">
+          <div className="section-eyebrow">Side-by-side comparison</div>
+          <h2 className="section-title">
+            Asset sale vs.{" "}
+            <em className="serif">stock or equity sale.</em>
+          </h2>
+        </div>
+        <div className="sp-table-wrap">
+          <table className="sp-table">
+            <caption>
+              Pre-LOI deal structure tradeoffs modeled before purchase terms lock in
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Factor</th>
+                <th scope="col">Asset Sale</th>
+                <th scope="col">Stock / Equity Sale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Seller tax character</th>
+                <td>Mixed: ordinary income on depreciation recapture, inventory &amp; AR; capital gain on goodwill</td>
+                <td>Predominantly long-term capital gain on equity held &gt;1 year (look-through rules can apply to partnerships)</td>
+              </tr>
+              <tr>
+                <th scope="row">C-Corp double taxation</th>
+                <td>High risk: tax at corporate level + second tax on shareholder distribution</td>
+                <td>Single layer of tax at shareholder level (potential §1202 QSBS exclusion if qualified)</td>
+              </tr>
+              <tr>
+                <th scope="row">Buyer tax preference</th>
+                <td>Strongly preferred: stepped-up tax basis and fresh depreciation/amortization</td>
+                <td>Less preferred (unless §338(h)(10) or §336(e) election is negotiated)</td>
+              </tr>
+              <tr>
+                <th scope="row">Real estate carve-out / 1031</th>
+                <td>Often separated cleanly to retain or 1031 exchange into replacement real estate / DST</td>
+                <td>Requires pre-LOI structuring if real estate sits inside the selling entity</td>
+              </tr>
+              <tr>
+                <th scope="row">IRS reporting</th>
+                <td>IRC §1060 purchase price allocation on Form 8594 (both sides must agree)</td>
+                <td>Schedule D / Form 8949 (and §751 hot-asset statements for partnerships)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </SpSection>
+
+      <SpSection tone="alt">
+        <div className="section-head">
+          <div className="section-eyebrow">Frequently asked</div>
+          <h2 className="section-title">
+            M&amp;A &amp; exit <em className="serif">questions.</em>
+          </h2>
+        </div>
+        <FAQ items={faqs} />
       </SpSection>
 
       <SpCta />

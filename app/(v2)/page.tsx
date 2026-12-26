@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import HeroShaderClient from "./components/HeroShaderClient";
@@ -14,6 +15,25 @@ import NeverhackProcess from "./components/NeverhackProcess";
 import SiteNav from "./components/SiteNav";
 import SiteFooter from "./components/SiteFooter";
 import { ARTICLES } from "./articles/data";
+import { buildPageMetadata, faqJsonLd, HOMEPAGE_FAQ, organizationGraph } from "./lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Iron Bridge Solutions | Proactive Tax Strategy for Business Owners",
+  absoluteTitle: true,
+  description:
+    "Know what you owe while you can still change it. Iron Bridge Solutions in Ogden, Utah builds forward tax projections before December 31 and models real estate, cost segregation, 1031 DST, entity, energy, and M&A strategies nationwide.",
+  path: "/",
+  keywords: [
+    "proactive tax strategy",
+    "forward tax projection",
+    "business owner tax strategy",
+    "tax strategist Ogden Utah",
+    "cost segregation tax strategy",
+    "1031 exchange DST",
+    "S-Corp compensation design",
+    "M&A tax planning",
+  ],
+});
 
 const Arrow = ({ size = 12 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 12 12">
@@ -40,39 +60,36 @@ const ArrowLg = ({ size = 14 }: { size?: number }) => (
 );
 
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com";
+const testimonials = [
+  {
+    paras: [
+      "We have been working with Iron Bridge Solutions for almost a year now and I can’t begin to describe the ways our business has expanded and evolved. Not only have they helped us with our tax projections and tax mitigation, we’ve set up trusts, operating agreements, retirement and profit sharing plans.",
+      "They have helped us on so many levels, from the day to day business of marketing and accounting in QuickBooks, to how to know what the best next moves are for the business as a whole and each of us partners individually. They are there to help us daily with quick questions, or more expansive meetings on deeper levels of business, guiding us through vast areas of knowledge their team covers.",
+      "We now have peace of mind knowing what is to come for future tax payments and the best way to stay on top of those while investing in ourselves and our future!",
+    ],
+    name: "Kate Jensen",
+    role: "Owner, Easy Emissions",
+  },
+  {
+    paras: [
+      "I highly recommend Iron Bridge Solutions for anyone looking to maximize tax savings and implement effective tax strategies. Their team (David and David) are extremely knowledgeable, proactive, and take the time to understand your unique financial situation. Rather than offering a one-size-fits-all approach, they develop customized strategies that help reduce tax liability while keeping everything compliant and well-organized.",
+      "What impressed me most was their ability to identify opportunities I would have otherwise overlooked. They explained complex tax concepts in a clear and practical way, making it easy to understand the benefits of each strategy. Their responsiveness, professionalism, and attention to detail gave me confidence throughout the process.",
+      "If you’re looking for a trusted advisor who can help you save money, plan, and make informed financial decisions, Iron Bridge Solutions is an excellent choice. Their expertise has provided significant value, and I look forward to continuing to work with them in the future.",
+    ],
+    name: "Jared Devroom",
+    role: "SBA Loan Officer, Mountain America",
+  },
+];
 
-const orgJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "FinancialService",
-      "@id": `${SITE_URL}/#org`,
-      name: "Iron Bridge Solutions",
-      url: SITE_URL,
-      logo: `${SITE_URL}/iron-bridge-wordmark.svg`,
-      telephone: "+1-801-389-6558",
-      email: "dyoung@ironbridgesolution.com",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "205 26th Street STE 24",
-        addressLocality: "Ogden",
-        addressRegion: "UT",
-        postalCode: "84401",
-        addressCountry: "US",
-      },
-      founder: [
-        { "@type": "Person", name: "David Young" },
-        { "@type": "Person", name: "David Edwards" },
-      ],
-    },
-    {
-      "@type": "WebSite",
-      name: "Iron Bridge Solutions",
-      url: SITE_URL,
-    },
-  ],
-};
+const orgJsonLd = organizationGraph({
+  reviews: testimonials.map((t) => ({
+    author: t.name,
+    role: t.role,
+    body: t.paras.join(" "),
+  })),
+});
+
+const homepageFaqJsonLd = faqJsonLd(HOMEPAGE_FAQ);
 
 const services = [
   {
@@ -151,27 +168,6 @@ const caseMetrics = [
   { v: "Dec 31", l: "Hard planning deadline" },
 ];
 
-const testimonials = [
-  {
-    paras: [
-      "We have been working with Iron Bridge Solutions for almost a year now and I can’t begin to describe the ways our business has expanded and evolved. Not only have they helped us with our tax projections and tax mitigation, we’ve set up trusts, operating agreements, retirement and profit sharing plans.",
-      "They have helped us on so many levels, from the day to day business of marketing and accounting in QuickBooks, to how to know what the best next moves are for the business as a whole and each of us partners individually. They are there to help us daily with quick questions, or more expansive meetings on deeper levels of business, guiding us through vast areas of knowledge their team covers.",
-      "We now have peace of mind knowing what is to come for future tax payments and the best way to stay on top of those while investing in ourselves and our future!",
-    ],
-    name: "Kate Jensen",
-    role: "Owner, Easy Emissions",
-  },
-  {
-    paras: [
-      "I highly recommend Iron Bridge Solutions for anyone looking to maximize tax savings and implement effective tax strategies. Their team (David and David) are extremely knowledgeable, proactive, and take the time to understand your unique financial situation. Rather than offering a one-size-fits-all approach, they develop customized strategies that help reduce tax liability while keeping everything compliant and well-organized.",
-      "What impressed me most was their ability to identify opportunities I would have otherwise overlooked. They explained complex tax concepts in a clear and practical way, making it easy to understand the benefits of each strategy. Their responsiveness, professionalism, and attention to detail gave me confidence throughout the process.",
-      "If you’re looking for a trusted advisor who can help you save money, plan, and make informed financial decisions, Iron Bridge Solutions is an excellent choice. Their expertise has provided significant value, and I look forward to continuing to work with them in the future.",
-    ],
-    name: "Jared Devroom",
-    role: "SBA Loan Officer, Mountain America",
-  },
-];
-
 const heroIndustries = [
   "Real Estate + Cost Segregation",
   "1031 Exchange → DST",
@@ -188,6 +184,10 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageFaqJsonLd) }}
+      />
       <SiteNav />
 
       {/* ─── Hero ────────────────────────────────────────────── */}
@@ -195,7 +195,7 @@ export default function Page() {
         <div className="hero-photo">
           <Image
             src="/hero-golden-gate.jpg"
-            alt=""
+            alt="Suspension bridge architecture symbolizing Iron Bridge Solutions' proactive tax strategy"
             fill
             priority
             sizes="100vw"
@@ -205,7 +205,7 @@ export default function Page() {
             src="/hero-golden-gate-mobile.jpg"
             alt=""
             fill
-            priority
+            loading="eager"
             sizes="100vw"
             className="hero-photo-img hero-photo-img--tall"
           />
@@ -240,10 +240,10 @@ export default function Page() {
               </p>
 
               <div className="hero-actions">
-                <a href="/contact" className="btn btn-primary">
+                <Link href="/contact" className="btn btn-primary">
                   Get my tax projection
                   <ArrowLg />
-                </a>
+                </Link>
                 <a href="#process" className="btn btn-ghost">
                   See how it works
                 </a>
@@ -276,6 +276,7 @@ export default function Page() {
         </div>
       </header>
 
+      <main>
       {/* ─── The Big Three ───────────────────────────────────── */}
       <section className="numbers" id="projection">
         <div className="container">
@@ -342,7 +343,7 @@ export default function Page() {
                 Tax projection + strategy + execution
               </div>
 
-              <ScrollFillText className="cpa-title">
+              <ScrollFillText as="h2" className="cpa-title">
                 Keep the CPA you trust,{" "}
                 <em className="serif">
                   or move to one integrated Iron Bridge tax team.
@@ -479,10 +480,10 @@ export default function Page() {
             </div>
           </div>
 
-          <a href="/contact" className="btn btn-primary pq-cta">
+          <Link href="/contact" className="btn btn-primary pq-cta">
             Get my tax projection
             <ArrowLg />
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -627,9 +628,9 @@ export default function Page() {
                   Before you write another large tax check, find out what is
                   still on the table.
                 </p>
-                <a href="/contact" className="btn btn-ghost btn-on-dark">
+                <Link href="/contact" className="btn btn-ghost btn-on-dark">
                   Request your free review →
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -729,6 +730,7 @@ export default function Page() {
           </div>
         </div>
       </section>
+      </main>
 
       <SiteFooter />
     </>

@@ -1,19 +1,55 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Subpage, SpSection, SpProse, SpCta } from "../../components/Subpage";
+import { Subpage, SpSection, SpProse, SpFacts, SpCta } from "../../components/Subpage";
 import Reveal from "../../components/Reveal";
+import FAQ from "../../components/FAQ";
+import { buildPageMetadata, faqJsonLd, serviceJsonLd, type FaqItem } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Capital + CFO Strategy | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Fractional CFO, Cash Flow & Capital Tax Strategy",
   description:
-    "How Iron Bridge models tax strategy against cash flow, debt covenants, liquidity and the operating plan, so a lower tax bill never wrecks the cash position.",
-  alternates: { canonical: "/strategies/capital-cfo-strategy" },
-};
+    "Align tax reduction strategies with operating cash flow, lender debt covenants, borrowing capacity, and capital allocation so a lower tax bill strengthens your business.",
+  path: "/strategies/capital-cfo-strategy",
+  keywords: [
+    "fractional CFO tax strategy",
+    "capital allocation business owners",
+    "cash flow tax planning",
+    "debt covenant tax modeling",
+    "distributions vs reinvestment CFO",
+  ],
+});
+
+const faqs: FaqItem[] = [
+  {
+    q: "How can a tax deduction hurt a business if it isn't modeled against cash flow?",
+    a: "Spending cash purely to chase a deduction—or accelerating depreciation right before seeking commercial financing—can tighten working capital, weaken EBITDA or debt-service coverage ratios, and trigger lender covenant issues. We test every tax move against your cash and credit plan first.",
+  },
+  {
+    q: "How do I decide whether to take owner distributions or reinvest in the business?",
+    a: "We compare your business's after-tax return on incremental capital against outside investment returns, enforce a personal liquidity floor, and factor in tax incentives like accelerated depreciation or credits. Read our four-question CFO framework for the full math.",
+  },
+  {
+    q: "Does Iron Bridge bring real commercial lending and CFO experience?",
+    a: "Yes. Co-founder David Young underwrote over $600M in commercial loans and scaled an operating company past $75M in sales; co-founder David Edwards covered $200M in client financing and served as CFO through a private equity exit.",
+  },
+];
+
+const jsonLd = [
+  serviceJsonLd({
+    name: "Capital & Fractional CFO Tax Strategy",
+    description:
+      "Integrated CFO-level cash flow, debt covenant, capital allocation, and financing strategy modeled alongside your forward tax projection.",
+    path: "/strategies/capital-cfo-strategy",
+    serviceType: "Fractional CFO and Capital Strategy",
+  }),
+  faqJsonLd(faqs),
+];
 
 export default function Page() {
   return (
     <Subpage
       eyebrow="Strategy"
+      jsonLd={jsonLd}
       crumbs={[
         { label: "Home", href: "/" },
         { label: "Strategies", href: "/strategies" },
@@ -46,9 +82,23 @@ export default function Page() {
             business&apos;s actual cash position, not just against the
             return. Want to see where your own numbers stand? Use the{" "}
             <Link href="/tools/cash-flow-runway">model your runway</Link>{" "}
-            tool before we do.
+            tool before we do, or read our CFO framework on{" "}
+            <Link href="/articles/distributions-vs-reinvest">
+              when to take distributions vs. reinvest
+            </Link>
+            .
           </p>
         </SpProse>
+        <div style={{ marginTop: 44 }}>
+          <SpFacts
+            items={[
+              { v: "$700M+", l: "Commercial loans underwritten" },
+              { v: "$150M+", l: "Capital sourced for operators" },
+              { v: "24-month", l: "Rolling cash & tax horizon" },
+              { v: "1 model", l: "Tax + debt + liquidity unified" },
+            ]}
+          />
+        </div>
       </SpSection>
 
       <SpSection tone="alt">
@@ -204,6 +254,16 @@ export default function Page() {
             responsible for the return.
           </p>
         </SpProse>
+      </SpSection>
+
+      <SpSection tone="alt">
+        <div className="section-head">
+          <div className="section-eyebrow">Frequently asked</div>
+          <h2 className="section-title">
+            Capital &amp; CFO <em className="serif">questions.</em>
+          </h2>
+        </div>
+        <FAQ items={faqs} />
       </SpSection>
 
       <SpCta />

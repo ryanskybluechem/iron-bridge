@@ -24,7 +24,7 @@ interface SiteNavProps {
 }
 
 export default function SiteNav({ homeAnchorBase = false }: SiteNavProps) {
-  const a = (hash: string) => (homeAnchorBase ? `/${hash}` : hash);
+  void homeAnchorBase;
   const [open, setOpen] = useState(false);
   // The overlay is portaled to <body> because .nav has `backdrop-filter`,
   // which (per spec) makes .nav a containing block for position:fixed
@@ -89,23 +89,23 @@ export default function SiteNav({ homeAnchorBase = false }: SiteNavProps) {
         className="nav-overlay-footer"
         style={{ transitionDelay: open ? `${80 + menuItems.length * 55}ms` : "0ms" }}
       >
-        <a href="/contact" className="btn btn-primary btn-block" onClick={() => setOpen(false)}>
+        <Link href="/contact" className="btn btn-primary btn-block" onClick={() => setOpen(false)}>
           Get my tax projection
           <Arrow />
-        </a>
-        <a
+        </Link>
+        <Link
           href="/contact"
           className="btn btn-ghost btn-on-dark"
           onClick={() => setOpen(false)}
         >
           Request a phone call
-        </a>
+        </Link>
       </div>
     </div>
   );
 
   return (
-    <nav className="nav">
+    <nav className="nav" aria-label="Primary navigation">
       <div className="nav-inner">
         <Link className="brand" href="/" aria-label="Iron Bridge Solutions">
           <Wordmark tagline={false} />
@@ -118,10 +118,10 @@ export default function SiteNav({ homeAnchorBase = false }: SiteNavProps) {
           <Link href="/tools">Tools</Link>
           <Link href="/team">Team</Link>
         </div>
-        <a href="/contact" className="nav-cta">
+        <Link href="/contact" className="nav-cta">
           Get my tax projection
           <Arrow />
-        </a>
+        </Link>
         <button
           type="button"
           className={`nav-burger${open ? " is-open" : ""}`}

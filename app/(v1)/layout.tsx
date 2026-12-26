@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import "./v1/globals.css";
 import SmoothScroll from "./v1/components/SmoothScroll";
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   robots: { index: false, follow: false },
   title: "Iron Bridge Solutions — Elite CFO & Tax Strategy",
   description:

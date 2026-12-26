@@ -1,19 +1,60 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Subpage, SpSection, SpProse, SpCta } from "../../components/Subpage";
+import { Subpage, SpSection, SpProse, SpFacts, SpCta } from "../../components/Subpage";
 import Reveal from "../../components/Reveal";
+import FAQ from "../../components/FAQ";
+import { buildPageMetadata, faqJsonLd, serviceJsonLd, type FaqItem } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "1031 Exchange to DST | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "1031 Exchange to DST Tax Deferral Strategy",
   description:
-    "How Iron Bridge coordinates the qualified intermediary, 45-day identification window and 180-day close on a 1031 exchange, including DST replacement options.",
-  alternates: { canonical: "/strategies/1031-dst" },
-};
+    "Coordinate your qualified intermediary, 45-day identification window, and 180-day close on a 1031 exchange, including passive Delaware Statutory Trust (DST) options for accredited investors.",
+  path: "/strategies/1031-dst",
+  keywords: [
+    "1031 exchange to DST",
+    "Delaware Statutory Trust 1031",
+    "45 day identification rule",
+    "180 day exchange deadline",
+    "qualified intermediary 1031",
+    "passive 1031 replacement property",
+  ],
+});
+
+const faqs: FaqItem[] = [
+  {
+    q: "What are the 45-day and 180-day deadlines in a 1031 exchange?",
+    a: "Under IRC Section 1031, you have 45 calendar days from closing the relinquished property to identify replacement property in writing to your Qualified Intermediary, and 180 calendar days from that same closing date (or your tax return due date, if earlier) to close on the replacement property. Both deadlines are strict and do not extend for weekends, holidays, or financing delays.",
+  },
+  {
+    q: "How does a Delaware Statutory Trust (DST) qualify as 1031 replacement property?",
+    a: "Under IRS Revenue Ruling 2004-86, a properly structured DST is treated as direct ownership of like-kind real estate for 1031 purposes. Eligible accredited investors can exchange into institutional-grade real estate passively without landlord duties, often closing quickly inside the 45-day identification window.",
+  },
+  {
+    q: "When do I need to involve a Qualified Intermediary (QI)?",
+    a: "A Qualified Intermediary must be engaged before the sale of your relinquished property closes. If sale proceeds touch your bank account or come under your constructive receipt, the exchange is disqualified and capital gains plus depreciation recapture become immediately taxable.",
+  },
+  {
+    q: "Who is eligible to invest in a DST?",
+    a: "DST interests are regulated securities available only to eligible accredited investors and placed only through appropriately licensed representatives. Like all real estate securities, DSTs are illiquid and involve risk, including loss of principal.",
+  },
+];
+
+const jsonLd = [
+  serviceJsonLd({
+    name: "1031 Exchange to Delaware Statutory Trust (DST) Strategy",
+    description:
+      "End-to-end 1031 exchange modeling, Qualified Intermediary coordination, 45/180-day clock management, and DST replacement evaluation for eligible accredited investors.",
+    path: "/strategies/1031-dst",
+    serviceType: "1031 Exchange and DST Tax Deferral Strategy",
+  }),
+  faqJsonLd(faqs),
+];
 
 export default function Page() {
   return (
     <Subpage
       eyebrow="Strategy"
+      jsonLd={jsonLd}
       title={
         <>
           1031 <em className="serif">Exchange → DST</em>
@@ -49,10 +90,24 @@ export default function Page() {
               <Link href="/strategies/real-estate-cost-seg">
                 cost segregation study
               </Link>{" "}
-              on the property being sold.
+              on the property being sold. Read our full{" "}
+              <Link href="/articles/1031-exchange-dst-deadlines-guide">
+                1031 exchange and DST deadlines guide
+              </Link>{" "}
+              for the statutory rules and identification traps.
             </p>
           </SpProse>
         </Reveal>
+        <div style={{ marginTop: 44 }}>
+          <SpFacts
+            items={[
+              { v: "45 days", l: "Written identification window" },
+              { v: "180 days", l: "Maximum replacement closing window" },
+              { v: "Rev. Rul. 2004-86", l: "IRS DST like-kind authority" },
+              { v: "Before close", l: "When QI must be engaged" },
+            ]}
+          />
+        </div>
       </SpSection>
 
       <SpSection tone="alt">
@@ -189,6 +244,73 @@ export default function Page() {
             <span className="sp-card-cta">Read more →</span>
           </Link>
         </div>
+      </SpSection>
+
+      <SpSection>
+        <div className="section-head">
+          <div className="section-eyebrow">Side-by-side comparison</div>
+          <h2 className="section-title">
+            Direct 1031 vs. DST vs.{" "}
+            <em className="serif">taxable sale.</em>
+          </h2>
+        </div>
+        <div className="sp-table-wrap">
+          <table className="sp-table">
+            <caption>
+              Exit path comparison for appreciated investment or business-use real estate
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Factor</th>
+                <th scope="col">Direct 1031 Replacement</th>
+                <th scope="col">1031 → DST (Rev. Rul. 2004-86)</th>
+                <th scope="col">Straight Taxable Sale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Capital gains &amp; recapture</th>
+                <td>Deferred if full equity &amp; debt replaced</td>
+                <td>Deferred if full equity &amp; debt replaced</td>
+                <td>Taxed in year of sale (federal + NIIT + recapture + state)</td>
+              </tr>
+              <tr>
+                <th scope="row">45-day / 180-day deadlines</th>
+                <td>Strict; high risk of rushed diligence or loan delays</td>
+                <td>Strict; pre-packaged offerings can close in days</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <th scope="row">Management &amp; debt liability</th>
+                <td>Active landlord duties; typically personal debt guarantees</td>
+                <td>Fully passive; non-recourse institutional debt</td>
+                <td>None after closing</td>
+              </tr>
+              <tr>
+                <th scope="row">Investor eligibility</th>
+                <td>Any real estate owner</td>
+                <td>Eligible accredited investors only (regulated security)</td>
+                <td>Any real estate owner</td>
+              </tr>
+              <tr>
+                <th scope="row">Liquidity &amp; control</th>
+                <td>Full control over sale, refinance, and leases</td>
+                <td>Illiquid (typically 5–10 yr hold); trustee-managed</td>
+                <td>Immediate after-tax cash</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </SpSection>
+
+      <SpSection tone="alt">
+        <div className="section-head">
+          <div className="section-eyebrow">Frequently asked</div>
+          <h2 className="section-title">
+            1031 &amp; DST <em className="serif">questions.</em>
+          </h2>
+        </div>
+        <FAQ items={faqs} />
       </SpSection>
 
       <SpCta />

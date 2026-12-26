@@ -1,18 +1,36 @@
 import type { Metadata } from "next";
 import { Subpage, SpSection, SpProse } from "../components/Subpage";
 import ContactForm from "../components/ContactForm";
+import { buildPageMetadata, ORG_ID, SITE_URL } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Request a Free Tax Strategy Review | Ogden, Utah",
   description:
-    "Reach Iron Bridge Solutions in Ogden, Utah. Call or email either partner directly, or request a free initial tax review and we will reply within two business days.",
-  alternates: { canonical: "/contact" },
+    "Contact Iron Bridge Solutions in Ogden, Utah (205 26th St STE 24). Call David Young (801-389-6558) or David Edwards (801-499-6824), or request a free initial tax projection review.",
+  path: "/contact",
+  keywords: [
+    "free tax review Ogden Utah",
+    "contact Iron Bridge Solutions",
+    "business tax strategist consultation",
+    "tax projection review",
+  ],
+});
+
+const contactJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact Iron Bridge Solutions",
+  url: `${SITE_URL}/contact`,
+  description:
+    "Request a free initial tax strategy review or contact Iron Bridge Solutions in Ogden, Utah.",
+  mainEntity: { "@id": ORG_ID },
 };
 
 export default function ContactPage() {
   return (
     <Subpage
       eyebrow="Contact"
+      jsonLd={contactJsonLd}
       title={
         <>
           Start with a <em className="serif">conversation.</em>

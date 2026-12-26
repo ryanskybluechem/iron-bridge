@@ -2,18 +2,42 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Subpage, SpSection, SpProse, SpCta } from "../components/Subpage";
 import Reveal from "../components/Reveal";
+import { buildPageMetadata, ORG_ID, SITE_URL } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Tools | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Free Business Tax, Entity & Cash Flow Calculators",
   description:
-    "Three interactive calculators for tax projection, cash flow runway and entity structure, simplified versions of the models we run in engagements.",
-  alternates: { canonical: "/tools" },
+    "Run browser-based interactive calculators for forward tax projections, LLC vs. S-Corp vs. C-Corp comparisons, and 24-month cash flow runway. No data is stored or transmitted.",
+  path: "/tools",
+  keywords: [
+    "business tax projection calculator",
+    "LLC vs S-Corp vs C-Corp calculator",
+    "cash flow runway calculator",
+    "free business owner tax tools",
+  ],
+});
+
+const toolsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Free Business Tax & Financial Calculators — Iron Bridge Solutions",
+  url: `${SITE_URL}/tools`,
+  about: { "@id": ORG_ID },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Tax Projection Timeline Calculator", url: `${SITE_URL}/tools/tax-projection` },
+      { "@type": "ListItem", position: 2, name: "Cash Flow Runway Calculator", url: `${SITE_URL}/tools/cash-flow-runway` },
+      { "@type": "ListItem", position: 3, name: "Entity Structure Comparator (LLC vs. S-Corp vs. C-Corp)", url: `${SITE_URL}/tools/entity-comparator` },
+    ],
+  },
 };
 
 export default function ToolsIndexPage() {
   return (
     <Subpage
       eyebrow="Interactive tools"
+      jsonLd={toolsJsonLd}
       crumbs={[
         { label: "Home", href: "/" },
         { label: "Tools", href: "/tools" },

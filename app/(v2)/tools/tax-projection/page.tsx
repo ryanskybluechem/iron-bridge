@@ -2,18 +2,38 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Subpage, SpSection, SpProse, SpCta } from "../../components/Subpage";
 import { TaxProjectionCalc } from "../../components/Calculators";
+import { buildPageMetadata, webAppJsonLd } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Tax Projection Timeline | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Forward Tax Projection Calculator & Planning Timeline",
   description:
-    "See how the savings available from tax planning shrink the later in the year you start, and where your projected liability lands if you wait.",
-  alternates: { canonical: "/tools/tax-projection" },
-};
+    "Estimate your projected business tax liability and see how available tax savings decay each month you wait before December 31. Free, browser-only interactive calculator.",
+  path: "/tools/tax-projection",
+  keywords: [
+    "tax projection calculator",
+    "business tax savings calculator",
+    "year end tax planning timeline",
+    "forward tax projection tool",
+  ],
+});
+
+const appJsonLd = webAppJsonLd({
+  name: "Tax Projection Timeline Calculator",
+  description:
+    "Interactive browser-based calculator showing projected tax liability and how available year-end tax savings shrink the later in the year planning starts.",
+  path: "/tools/tax-projection",
+  featureList: [
+    "Estimates projected annual business tax liability from revenue, margin, and effective tax rate",
+    "Plots 12-month savings decay curve through December 31",
+    "Runs 100% locally in the browser with no data transmitted",
+  ],
+});
 
 export default function TaxProjectionPage() {
   return (
     <Subpage
       eyebrow="Interactive tool"
+      jsonLd={appJsonLd}
       crumbs={[
         { label: "Home", href: "/" },
         { label: "Tools", href: "/tools" },
@@ -36,7 +56,7 @@ export default function TaxProjectionPage() {
         <div className="sp-split">
           <div className="sp-split-aside">
             <div className="sp-split-index">01</div>
-            <div className="sp-split-title">What it shows</div>
+            <h2 className="sp-split-title">What it shows</h2>
             <div className="sp-split-note">
               A projected liability and a savings curve tied to the month
               you start.
@@ -64,7 +84,7 @@ export default function TaxProjectionPage() {
         <div className="sp-split">
           <div className="sp-split-aside">
             <div className="sp-split-index">02</div>
-            <div className="sp-split-title">What the real version adds</div>
+            <h2 className="sp-split-title">What the real version adds</h2>
             <div className="sp-split-note">
               Your actual returns, schedules, entity and state code.
             </div>

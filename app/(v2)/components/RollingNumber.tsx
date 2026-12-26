@@ -13,6 +13,8 @@ interface Props {
   className?: string;
   /** When true, the first mount rolls from 0 to value (entrance animation). */
   rollOnMount?: boolean;
+  /** Accessible & SSR-visible final label so crawlers and screen readers never read "0" or odometer strips. */
+  srLabel?: string;
 }
 
 const defaultFormat = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -28,6 +30,7 @@ export default function RollingNumber({
   duration = 700,
   className = "",
   rollOnMount = false,
+  srLabel,
 }: Props) {
   const [shown, setShown] = useState(rollOnMount ? 0 : value);
   const rafRef = useRef<number>(0);
@@ -64,8 +67,11 @@ export default function RollingNumber({
   let digitIndex = 0;
   const totalDigits = chars.filter((c) => /\d/.test(c)).length;
 
+  const accessibleText = srLabel ?? format(Math.round(value));
+
   return (
     <span className={`rolling-num ${className}`.trim()}>
+      <span className="sr-only">{accessibleText}</span>
       {chars.map((ch, i) => {
         if (/\d/.test(ch)) {
           const d = parseInt(ch, 10);
@@ -73,7 +79,7 @@ export default function RollingNumber({
           const stagger = totalDigits > 1 ? (digitIndex / totalDigits) * 0.08 : 0;
           digitIndex++;
           return (
-            <span key={i} className="rolling-num-digit">
+            <span key={i} className="rolling-num-digit" aria-hidden="true">
               <span
                 className="rolling-num-strip"
                 style={{
@@ -89,8 +95,8 @@ export default function RollingNumber({
           );
         }
         return (
-          <span key={i} className="rolling-num-static">
-            {ch === " " ? " " : ch}
+          <span key={i} className="rolling-num-static" aria-hidden="true">
+            {ch === " " ? "\u00a0" : ch}
           </span>
         );
       })}

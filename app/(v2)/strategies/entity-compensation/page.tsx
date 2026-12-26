@@ -1,19 +1,60 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Subpage, SpSection, SpProse, SpCta } from "../../components/Subpage";
+import { Subpage, SpSection, SpProse, SpFacts, SpCta } from "../../components/Subpage";
 import Reveal from "../../components/Reveal";
+import FAQ from "../../components/FAQ";
+import { buildPageMetadata, faqJsonLd, serviceJsonLd, type FaqItem } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Entity + Compensation Design | Iron Bridge",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Entity Structure, S-Corp Compensation & Retirement Tax Design",
   description:
-    "How Iron Bridge models entity structure, compensation and retirement plan design together, so each decision is set before the deadline that locks it in.",
-  alternates: { canonical: "/strategies/entity-compensation" },
-};
+    "Model LLC, S-Corp, C-Corp, and multi-entity structures alongside reasonable compensation, Section 199A QBI, and cash balance plans before year-end deadlines lock them in.",
+  path: "/strategies/entity-compensation",
+  keywords: [
+    "entity structure tax strategy",
+    "S-Corp reasonable compensation",
+    "QBI deduction Section 199A",
+    "cash balance plan business owner",
+    "multi-entity tax planning",
+    "LLC vs S-Corp vs C-Corp",
+  ],
+});
+
+const faqs: FaqItem[] = [
+  {
+    q: "Why should entity type, owner salary, and retirement plans be modeled together?",
+    a: "Lowering an S-Corporation W-2 salary reduces payroll tax, but it can also shrink your Section 199A Qualified Business Income (QBI) W-2 wage limit and reduce maximum 401(k), profit-sharing, or cash balance plan contributions. Modeling all three variables in one projection finds the true net tax optimum.",
+  },
+  {
+    q: "How do I know if my S-Corp reasonable compensation is defensible?",
+    a: "The IRS evaluates reasonable compensation based on role duties, time spent, training/experience, industry wage data, and company profitability. We build a documented compensation benchmark tied to your actual role rather than an arbitrary percentage rule of thumb.",
+  },
+  {
+    q: "What are the deadlines for entity elections and retirement plans?",
+    a: "Payroll compensation adjustments must run before December 31 of the tax year. S-Corp elections generally require filing Form 2553 within 2 months and 15 days of the start of the tax year (unless late-election relief applies). While some employer-funded plans can be adopted up to the extended filing deadline, employee 401(k) salary deferrals and many plan designs require setup before December 31.",
+  },
+  {
+    q: "Can I compare LLC, S-Corp, and C-Corp taxes before meeting?",
+    a: "Yes. You can run an illustrative first pass using Iron Bridge's free Entity Structure Comparator tool, then have us model your actual multi-entity returns, QBI phaseouts, and state tax rules.",
+  },
+];
+
+const jsonLd = [
+  serviceJsonLd({
+    name: "Entity Structure & Owner Compensation Design",
+    description:
+      "Integrated tax modeling of entity elections (S-Corp, C-Corp, partnership, multi-entity), reasonable officer compensation, Section 199A QBI optimization, and qualified retirement plans.",
+    path: "/strategies/entity-compensation",
+    serviceType: "Entity Structure and Executive Compensation Tax Planning",
+  }),
+  faqJsonLd(faqs),
+];
 
 export default function Page() {
   return (
     <Subpage
       eyebrow="Strategy"
+      jsonLd={jsonLd}
       title={
         <>
           Entity + <em className="serif">Compensation Design</em>
@@ -55,10 +96,28 @@ export default function Page() {
               across multiple entities, changes which of those levers are
               even available. Reviewing these pieces together, instead of one
               at a time, is usually where the largest and most durable
-              planning opportunity sits.
+              planning opportunity sits. Compare baseline scenarios with our{" "}
+              <Link href="/tools/entity-comparator">
+                entity structure comparator
+              </Link>{" "}
+              or read our deep dive on{" "}
+              <Link href="/articles/s-corp-reasonable-compensation-qbi-retirement">
+                S-Corp compensation, QBI, and cash balance plans
+              </Link>
+              .
             </p>
           </SpProse>
         </Reveal>
+        <div style={{ marginTop: 44 }}>
+          <SpFacts
+            items={[
+              { v: "20% QBI", l: "IRC §199A permanent deduction" },
+              { v: "$24,500", l: "2026 401(k) employee deferral limit" },
+              { v: "W-2 vs K-1", l: "Modeled against payroll + QBI" },
+              { v: "Dec 31", l: "Payroll & deferral cutoff" },
+            ]}
+          />
+        </div>
       </SpSection>
 
       <SpSection tone="alt">
@@ -202,6 +261,73 @@ export default function Page() {
             <span className="sp-card-cta">Read more →</span>
           </Link>
         </div>
+      </SpSection>
+
+      <SpSection>
+        <div className="section-head">
+          <div className="section-eyebrow">Side-by-side comparison</div>
+          <h2 className="section-title">
+            LLC vs. S-Corp vs.{" "}
+            <em className="serif">C-Corporation.</em>
+          </h2>
+        </div>
+        <div className="sp-table-wrap">
+          <table className="sp-table">
+            <caption>
+              Federal tax mechanics modeled together with compensation, QBI, and retirement plans
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Factor</th>
+                <th scope="col">LLC / Sole Prop (Default)</th>
+                <th scope="col">S-Corporation</th>
+                <th scope="col">C-Corporation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Payroll / SE tax</th>
+                <td>Self-employment tax on entire net business profit</td>
+                <td>Payroll tax on reasonable W-2 salary only; K-1 distributions exempt</td>
+                <td>Payroll tax on W-2 salary; dividends exempt from payroll tax</td>
+              </tr>
+              <tr>
+                <th scope="row">Section 199A QBI (20%)</th>
+                <td>Eligible (subject to income &amp; wage limits)</td>
+                <td>Eligible; officer W-2 wages count toward 50% W-2 wage limit</td>
+                <td>Not eligible</td>
+              </tr>
+              <tr>
+                <th scope="row">Taxation layers</th>
+                <td>Single pass-through level</td>
+                <td>Single pass-through level</td>
+                <td>21% federal corporate rate + shareholder tax on dividends</td>
+              </tr>
+              <tr>
+                <th scope="row">Retirement plan base</th>
+                <td>Net self-employment earnings</td>
+                <td>W-2 wages only (K-1 distributions excluded)</td>
+                <td>W-2 wages</td>
+              </tr>
+              <tr>
+                <th scope="row">Best fit</th>
+                <td>Early-stage businesses or real estate holding LLCs</td>
+                <td>Profitable operating businesses optimizing FICA + QBI + retirement</td>
+                <td>Reinvesting profits at 21%, institutional raises, or QSBS (§1202) exits</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </SpSection>
+
+      <SpSection tone="alt">
+        <div className="section-head">
+          <div className="section-eyebrow">Frequently asked</div>
+          <h2 className="section-title">
+            Entity &amp; compensation <em className="serif">questions.</em>
+          </h2>
+        </div>
+        <FAQ items={faqs} />
       </SpSection>
 
       <SpCta />
