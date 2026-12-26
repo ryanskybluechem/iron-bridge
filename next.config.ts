@@ -10,10 +10,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
-    // v2 was promoted to the root; keep any shared /v2 links working with permanent 308 redirects.
+    // /v2 now hosts the private, noindexed institutional redesign preview.
+    // Any legacy deep /v2/* subpage links still redirect cleanly to root.
     return [
-      { source: "/v2", destination: "/", permanent: true },
-      { source: "/v2/:path*", destination: "/:path*", permanent: true },
+      { source: "/v2/:path+", destination: "/:path+", permanent: true },
     ];
   },
   async headers() {
@@ -32,6 +32,14 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/v1",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/v2",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/v2/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {

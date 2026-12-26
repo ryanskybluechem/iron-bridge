@@ -4,7 +4,7 @@ const BASE = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com"
 ).replace(/\/$/, "");
 
-const DISALLOW = ["/v1", "/v1/", "/contact/thanks"];
+const DISALLOW = ["/v1", "/v1/", "/v2", "/v2/", "/contact/thanks"];
 
 export default function robots(): MetadataRoute.Robots {
   return {
