@@ -65,6 +65,7 @@ export default function V2Nav() {
           </button>
         </div>
       </div>
+      <div className="v2-nav-progress" aria-hidden="true" />
 
       {open ? (
         <div className="v2-drawer">
