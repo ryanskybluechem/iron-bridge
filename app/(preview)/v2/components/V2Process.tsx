@@ -1,8 +1,11 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ScrollShader from "@/app/(v2)/components/ScrollShader";
-import { DEFAULT_PARAMS, type ShaderParams } from "@/app/(v2)/components/shaderParams";
+import {
+  DEFAULT_PARAMS,
+  type ShaderParams,
+} from "@/app/(v2)/components/shaderParams";
 
 export interface V2ProcessStep {
   n: string;
@@ -13,6 +16,12 @@ export interface V2ProcessStep {
 
 const DOTS_PER_GAP = 14;
 
+/**
+ * Pinned horizontal-push process choreography.
+ * Scrolling forward pushes the active step cleanly to the left while the next
+ * glides in from the right; scrolling backward pushes it back to the right.
+ * Clicking 01–04 scrolls smoothly straight to that step.
+ */
 export default function V2Process({ steps }: { steps: V2ProcessStep[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<number>(0);
@@ -79,6 +88,19 @@ export default function V2Process({ steps }: { steps: V2ProcessStep[] }) {
     };
   }, [enabled, steps.length]);
 
+  const jumpToStep = (idx: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const docTop = rect.top + window.scrollY;
+    const scrollable = Math.max(0, el.offsetHeight - window.innerHeight);
+    const targetP = steps.length > 1 ? idx / (steps.length - 1) : 0;
+    window.scrollTo({
+      top: docTop + scrollable * Math.min(0.99, targetP * 0.92 + 0.01),
+      behavior: "smooth",
+    });
+  };
+
   return (
     <div
       className={`nh-track${enabled ? "" : " nh-track--static"}`}
@@ -117,64 +139,57 @@ export default function V2Process({ steps }: { steps: V2ProcessStep[] }) {
             </div>
           ) : null}
 
-          <div className="nh-slide-stack">
-            {steps.map((s, i) => (
-              <article
-                key={s.n}
-                className={
-                  "nh-slide" + (activeIdx === i ? " nh-slide--active" : "")
-                }
-                aria-hidden={enabled ? activeIdx !== i : undefined}
-              >
-                {!enabled ? (
-                  <div className="nh-lead nh-lead--static">
-                    <div className="nh-step">
-                      <span className="nh-step-word">Step</span>
-                      <span className="nh-step-word nh-step-word--num">
-                        {i + 1}
-                      </span>
-                    </div>
-                    <div className="nh-lead-key">{s.k}</div>
-                  </div>
-                ) : null}
-                <h3 className="nh-slide-title">
-                  {s.t.split(/\s+/).map((w, wi, arr) => (
-                    <Fragment key={wi}>
-                      <span className="nh-title-word">
-                        <span
-                          className="nh-title-word-inner"
-                          style={{
-                            ["--wd" as string]: `${160 + wi * 60}ms`,
-                          }}
-                        >
-                          {w}
+          <div className="nh-push-viewport">
+            <div
+              className="nh-push-rail"
+              style={enabled ? { ["--i" as string]: activeIdx } : undefined}
+            >
+              {steps.map((s, i) => (
+                <article
+                  key={s.n}
+                  className={
+                    "nh-push-slide" +
+                    (activeIdx === i ? " nh-push-slide--active" : "")
+                  }
+                  aria-hidden={enabled ? activeIdx !== i : undefined}
+                >
+                  {!enabled ? (
+                    <div className="nh-lead nh-lead--static">
+                      <div className="nh-step">
+                        <span className="nh-step-word">Step</span>
+                        <span className="nh-step-word nh-step-word--num">
+                          {i + 1}
                         </span>
-                      </span>
-                      {wi < arr.length - 1 ? " " : null}
-                    </Fragment>
-                  ))}
-                </h3>
-                <p className="nh-slide-desc">{s.d}</p>
-              </article>
-            ))}
+                      </div>
+                      <div className="nh-lead-key">{s.k}</div>
+                    </div>
+                  ) : null}
+                  <h3 className="nh-slide-title">{s.t}</h3>
+                  <p className="nh-slide-desc">{s.d}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="nh-progress" aria-hidden="true">
+        <div className="nh-progress">
           {steps.map((s, i) => {
             const segStart = i / steps.length;
             return (
               <div key={s.n} className="nh-progress-group">
-                <span
+                <button
+                  type="button"
+                  onClick={() => jumpToStep(i)}
+                  aria-label={`Jump to step ${i + 1}: ${s.k}`}
                   className={
                     "nh-progress-num" +
                     (activeIdx === i ? " nh-progress-num--on" : "")
                   }
                 >
                   {s.n}
-                </span>
+                </button>
                 {i < steps.length - 1 ? (
-                  <span className="nh-progress-dots">
+                  <span className="nh-progress-dots" aria-hidden="true">
                     {Array.from({ length: DOTS_PER_GAP }).map((_, j) => {
                       const t =
                         segStart +

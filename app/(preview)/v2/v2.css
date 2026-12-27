@@ -1022,17 +1022,37 @@ a.v2-row:hover .v2-row-arrow {
   border: 0;
 }
 
-.nh-slide {
-  grid-area: 1 / 1;
-  max-width: 900px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+.nh-push-viewport {
+  width: 100%;
+  overflow: hidden;
 }
 
-.nh-slide--active {
+.nh-push-rail {
+  display: flex;
+  width: 100%;
+  transform: translate3d(calc(var(--i, 0) * -100%), 0, 0);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.nh-track--static .nh-push-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  transform: none;
+}
+
+.nh-push-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  padding-right: 48px;
+  opacity: 0.25;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nh-push-slide--active,
+.nh-track--static .nh-push-slide {
   opacity: 1;
-  pointer-events: auto;
 }
 
 .nh-slide-title {
@@ -1045,41 +1065,12 @@ a.v2-row:hover .v2-row-arrow {
   color: var(--text);
 }
 
-.nh-title-word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.06em;
-  line-height: 1.02;
-}
-
-.nh-title-word-inner {
-  display: inline-block;
-  transform: translate3d(0, 110%, 0);
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.nh-slide--active .nh-title-word-inner {
-  transform: translate3d(0, 0, 0);
-  transition-delay: var(--wd, 0ms);
-}
-
 .nh-slide-desc {
   margin-top: 28px;
   font-size: clamp(17px, 1.4vw, 20px);
   color: var(--text-2);
   line-height: 1.55;
   max-width: 50ch;
-  opacity: 0;
-  transform: translate3d(0, 16px, 0);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 280ms,
-              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 280ms;
-}
-
-.nh-slide--active .nh-slide-desc {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
 }
 
 .nh-progress {
@@ -1108,9 +1099,18 @@ a.v2-row:hover .v2-row-arrow {
 
 .nh-progress-num {
   position: relative;
-  padding-bottom: 7px;
+  background: transparent;
+  border: none;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  padding: 0 0 7px;
   color: var(--text-3);
-  transition: color 0.45s ease;
+  transition: color 0.35s ease;
+}
+
+.nh-progress-num:hover {
+  color: var(--text);
 }
 
 .nh-progress-num::after {

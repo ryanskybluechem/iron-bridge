@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter_Tight, Instrument_Serif } from "next/font/google";
+import "../components/page-push.css";
 import "./globals.css";
 import SmoothScroll from "./components/SmoothScroll";
 import GridPointer from "./components/GridPointer";
+import PagePushTransition from "../components/PagePushTransition";
 import { OG_IMAGE_URL, SITE_NAME, SITE_URL } from "./lib/seo";
 
 const interTight = Inter_Tight({
@@ -133,6 +135,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         {/* End Google Tag Manager (noscript) */}
+        <PagePushTransition />
         <SmoothScroll />
         <GridPointer />
         {children}

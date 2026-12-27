@@ -1,0 +1,80 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Directional Page-Push Transitions (View Transitions API)
+   Forward navigation pushes the current page left while the next slides in
+   from the right. Backward navigation pushes the current page right while
+   the previous page slides in from the left.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes pt-out-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes pt-in-from-right {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pt-out-right {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes pt-in-from-left {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+::view-transition-group(root) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+/* Default / Forward: push page left */
+html[data-push-dir="forward"]::view-transition-old(root),
+html:not([data-push-dir])::view-transition-old(root) {
+  animation: pt-out-left 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-push-dir="forward"]::view-transition-new(root),
+html:not([data-push-dir])::view-transition-new(root) {
+  animation: pt-in-from-right 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Backward: push page right */
+html[data-push-dir="back"]::view-transition-old(root) {
+  animation: pt-out-right 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-push-dir="back"]::view-transition-new(root) {
+  animation: pt-in-from-left 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

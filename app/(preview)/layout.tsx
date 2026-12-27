@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import "../components/page-push.css";
 import "./v2/v2.css";
+import PagePushTransition from "../components/PagePushTransition";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com";
@@ -39,7 +41,10 @@ export default function PreviewRootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="v2-body">{children}</body>
+      <body className="v2-body">
+        <PagePushTransition />
+        {children}
+      </body>
     </html>
   );
 }
