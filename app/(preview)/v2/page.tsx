@@ -64,6 +64,18 @@ const STEPS = [
   },
 ];
 
+const Arrow = () => (
+  <svg className="v2-btn-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <path
+      d="M2.5 7h9M8 3.5 11.5 7 8 10.5"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 export default function V2Page() {
   return (
     <>
@@ -100,10 +112,12 @@ export default function V2Page() {
           </p>
           <div className="v2-hero-actions">
             <Link href="/contact" className="v2-btn v2-btn--primary">
-              Request a Review →
+              Request a Review
+              <Arrow />
             </Link>
             <a href="#case-study" className="v2-btn v2-btn--ghost">
               See the $780K Case Study
+              <Arrow />
             </a>
           </div>
         </div>
@@ -246,7 +260,8 @@ export default function V2Page() {
                 facts and do not guarantee future outcomes.
               </span>
               <Link href="/case-study" className="v2-inline-link">
-                Read full case study →
+                Read full case study
+                <Arrow />
               </Link>
             </div>
           </div>
@@ -258,7 +273,8 @@ export default function V2Page() {
             <div className="v2-list-head">
               <h2 className="v2-h2">Six ways we move the number.</h2>
               <Link href="/strategies" className="v2-inline-link">
-                Explore all strategies →
+                Explore all strategies
+                <Arrow />
               </Link>
             </div>
 
@@ -306,7 +322,8 @@ export default function V2Page() {
             <div className="v2-list-head">
               <h2 className="v2-h2">Operators first.</h2>
               <Link href="/team" className="v2-inline-link">
-                Meet the full team →
+                Meet the full team
+                <Arrow />
               </Link>
             </div>
 
@@ -404,7 +421,8 @@ export default function V2Page() {
             </div>
             <div className="v2-cta-actions">
               <Link href="/contact" className="v2-btn v2-btn--primary">
-                Request Your Free Review →
+                Request Your Free Review
+                <Arrow />
               </Link>
               <div className="v2-cta-meta">
                 <a href="tel:8013896558">801-389-6558</a> · Ogden, Utah ·

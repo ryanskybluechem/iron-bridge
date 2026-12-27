@@ -69,59 +69,146 @@ html {
   }
 }
 
-/* ─── Buttons (explicit specificity so links never clobber text color) ── */
+/* ─── Machined Tactile Buttons ───────────────────────────────────────── */
 a.v2-btn,
 button.v2-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   padding: 15px 28px;
-  border-radius: 3px;
+  border-radius: 4px;
   font-family: var(--sans);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.005em;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   white-space: nowrap;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease;
 }
 
+.v2-btn-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a.v2-btn:hover .v2-btn-arrow,
+button.v2-btn:hover .v2-btn-arrow {
+  transform: translateX(4px);
+}
+
+a.v2-btn:active,
+button.v2-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Primary: forged iron-bronze echoing the bridge steel, machined top bevel + subtle light sweep */
 a.v2-btn--primary,
 button.v2-btn--primary {
-  background: var(--text);
-  color: #08090b;
-  border: 1px solid var(--text);
+  background: linear-gradient(180deg, #c97654 0%, #a55436 100%);
+  color: #fcfaf7;
+  border: 1px solid rgba(255, 224, 206, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 10px 28px -10px rgba(184, 102, 70, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+a.v2-btn--primary::before,
+button.v2-btn--primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 a.v2-btn--primary:hover,
 button.v2-btn--primary:hover {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #08090b;
+  background: linear-gradient(180deg, #d6825f 0%, #b35e3e 100%);
+  border-color: rgba(255, 232, 218, 0.42);
+  color: #ffffff;
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 16px 36px -10px rgba(201, 118, 84, 0.62),
+    0 4px 12px rgba(0, 0, 0, 0.55);
 }
 
+a.v2-btn--primary:hover::before,
+button.v2-btn--primary:hover::before {
+  transform: translateX(120%);
+}
+
+/* Secondary ghost: smoked obsidian glass with machined specular top rim */
 a.v2-btn--ghost,
 button.v2-btn--ghost {
-  background: rgba(8, 9, 11, 0.45);
+  background: rgba(14, 16, 20, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--text);
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(242, 239, 233, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 8px 24px -12px rgba(0, 0, 0, 0.6);
 }
 
 a.v2-btn--ghost:hover,
 button.v2-btn--ghost:hover {
-  background: rgba(242, 239, 233, 0.08);
-  border-color: rgba(242, 239, 233, 0.5);
+  background: rgba(242, 239, 233, 0.1);
+  border-color: rgba(242, 239, 233, 0.45);
   color: #ffffff;
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 28px -10px rgba(0, 0, 0, 0.7);
 }
 
-a.v2-btn--nav {
+/* Nav CTA: machined warm ivory that lifts cleanly without competing with hero primary */
+a.v2-btn--nav,
+button.v2-btn--nav {
   padding: 10px 20px;
   font-size: 13.5px;
+  background: linear-gradient(180deg, #f6f3ed 0%, #e6e0d5 100%);
+  color: #08090b;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 18px -8px rgba(0, 0, 0, 0.65);
+}
+
+a.v2-btn--nav:hover,
+button.v2-btn--nav:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f1ece3 100%);
+  color: #08090b;
+  border-color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 10px 24px -8px rgba(0, 0, 0, 0.75);
 }
 
 a.v2-inline-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -129,14 +216,34 @@ a.v2-inline-link {
   font-size: 14.5px;
   font-weight: 500;
   text-decoration: none;
-  padding-bottom: 3px;
+  padding-bottom: 4px;
   border-bottom: 1px solid var(--line-strong);
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.22s ease, border-color 0.22s ease;
+}
+
+a.v2-inline-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--iron-hover);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 a.v2-inline-link:hover {
   color: var(--iron-hover);
-  border-color: var(--iron-hover);
+}
+
+a.v2-inline-link:hover::after {
+  transform: scaleX(1);
+}
+
+a.v2-inline-link:hover .v2-btn-arrow {
+  transform: translateX(4px);
 }
 
 /* ─── Minimal Transparent Header ─────────────────────── */
