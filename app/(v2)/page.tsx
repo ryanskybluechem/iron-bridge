@@ -194,15 +194,17 @@ export default function Page() {
         <div className="hero-photo">
           <picture>
             <source
-              media="(max-width: 768px)"
+              media="(max-width: 1040px)"
               srcSet="/hero-golden-gate-mobile.webp"
               type="image/webp"
             />
             <img
               src="/hero-golden-gate.webp"
               alt="Suspension bridge architecture symbolizing Iron Bridge Solutions' proactive tax strategy"
+              width={1800}
+              height={1350}
               fetchPriority="high"
-              decoding="async"
+              decoding="sync"
               className="hero-photo-img"
               style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
             />

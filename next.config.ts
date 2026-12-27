@@ -89,7 +89,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/:file(.*\\.webp|iron-bridge-wordmark\\.svg)",
+        source: "/:file(.*\\.webp|iron-bridge-wordmark(?:-nav)?\\.svg)",
         headers: [
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],

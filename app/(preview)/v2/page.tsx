@@ -93,8 +93,10 @@ export default function V2Page() {
             <img
               src="/hero-golden-gate.webp"
               alt="Bridge rising through coastal fog"
+              width={1800}
+              height={1350}
               fetchPriority="high"
-              decoding="async"
+              decoding="sync"
               className="v2-hero-img"
             />
           </picture>
@@ -102,14 +104,14 @@ export default function V2Page() {
         <div className="v2-hero-scrim" aria-hidden="true" />
 
         <div className="v2-wrap v2-hero-content">
-          <h1 className="v2-hero-h1 v2-hero-seq" style={{ ["--d" as string]: "80ms" }}>
+          <h1 className="v2-hero-h1">
             Know what you owe while you can still change it.
           </h1>
-          <p className="v2-hero-sub v2-hero-seq" style={{ ["--d" as string]: "220ms" }}>
+          <p className="v2-hero-sub">
             Forward tax projections and year-end execution for business owners.
           </p>
-          <div className="v2-hero-actions v2-hero-seq" style={{ ["--d" as string]: "360ms" }}>
-            <Link href="/contact" className="v2-btn v2-btn--primary">
+          <div className="v2-hero-actions">
+            <Link href="/contact" prefetch={false} className="v2-btn v2-btn--primary">
               Request a Review
               <Arrow />
             </Link>
@@ -257,7 +259,7 @@ export default function V2Page() {
                 Actual engagement, anonymized. Results depend on individual
                 facts and do not guarantee future outcomes.
               </span>
-              <Link href="/case-study" className="v2-inline-link">
+              <Link href="/case-study" prefetch={false} className="v2-inline-link">
                 Read full case study
                 <Arrow />
               </Link>
@@ -270,7 +272,7 @@ export default function V2Page() {
           <div className="v2-wrap">
             <div className="v2-list-head" data-v2-reveal="">
               <h2 className="v2-h2">Six ways we move the number.</h2>
-              <Link href="/strategies" className="v2-inline-link">
+              <Link href="/strategies" prefetch={false} className="v2-inline-link">
                 Explore all strategies
                 <Arrow />
               </Link>
@@ -281,9 +283,10 @@ export default function V2Page() {
                 <Link
                   key={s.href}
                   href={s.href}
+                  prefetch={false}
                   className="v2-row"
                   data-v2-reveal=""
-                  style={{ ["--d" as string]: `${idx * 55}ms` }}
+                  style={{ ["--d" as string]: `${idx * 35}ms` }}
                 >
                   <span className="v2-row-title">{s.title}</span>
                   <span className="v2-row-desc">{s.desc}</span>
@@ -306,13 +309,13 @@ export default function V2Page() {
             <div className="v2-tools-strip">
               <span>Want to rough out your own numbers first?</span>
               <div className="v2-tools-strip-links">
-                <Link href="/tools/tax-projection" className="v2-inline-link">
+                <Link href="/tools/tax-projection" prefetch={false} className="v2-inline-link">
                   Tax Projection
                 </Link>
-                <Link href="/tools/entity-comparator" className="v2-inline-link">
+                <Link href="/tools/entity-comparator" prefetch={false} className="v2-inline-link">
                   Entity Comparator
                 </Link>
-                <Link href="/tools/cash-flow-runway" className="v2-inline-link">
+                <Link href="/tools/cash-flow-runway" prefetch={false} className="v2-inline-link">
                   Cash Flow Runway
                 </Link>
               </div>
@@ -325,7 +328,7 @@ export default function V2Page() {
           <div className="v2-wrap">
             <div className="v2-list-head" data-v2-reveal="">
               <h2 className="v2-h2">Operators first.</h2>
-              <Link href="/team" className="v2-inline-link">
+              <Link href="/team" prefetch={false} className="v2-inline-link">
                 Meet the full team
                 <Arrow />
               </Link>
@@ -339,7 +342,6 @@ export default function V2Page() {
                     alt="David Young, MBA"
                     width={560}
                     height={840}
-                    loading="lazy"
                     decoding="async"
                   />
                 </div>
@@ -360,14 +362,13 @@ export default function V2Page() {
                 </div>
               </article>
 
-              <article className="v2-partner" data-v2-reveal="" style={{ ["--d" as string]: "120ms" }}>
+              <article className="v2-partner" data-v2-reveal="" style={{ ["--d" as string]: "45ms" }}>
                 <div className="v2-partner-photo">
                   <img
                     src="/team/david-edwards.webp"
                     alt="David Edwards, MBA"
                     width={560}
                     height={840}
-                    loading="lazy"
                     decoding="async"
                   />
                 </div>
@@ -402,7 +403,7 @@ export default function V2Page() {
                 </figcaption>
               </figure>
 
-              <figure className="v2-quote" data-v2-reveal="" style={{ ["--d" as string]: "120ms" }}>
+              <figure className="v2-quote" data-v2-reveal="" style={{ ["--d" as string]: "45ms" }}>
                 <blockquote>
                   “David and David identified opportunities I would have
                   otherwise overlooked, while keeping everything compliant and
@@ -428,7 +429,7 @@ export default function V2Page() {
               </p>
             </div>
             <div className="v2-cta-actions">
-              <Link href="/contact" className="v2-btn v2-btn--primary">
+              <Link href="/contact" prefetch={false} className="v2-btn v2-btn--primary">
                 Request Your Free Review
                 <Arrow />
               </Link>
@@ -462,34 +463,34 @@ export default function V2Page() {
             </div>
 
             <div className="v2-footer-col">
-              <Link href="/strategies/real-estate-cost-seg">
+              <Link href="/strategies/real-estate-cost-seg" prefetch={false}>
                 Real Estate &amp; Cost Seg
               </Link>
-              <Link href="/strategies/1031-dst">1031 Exchange → DST</Link>
-              <Link href="/strategies/entity-compensation">
+              <Link href="/strategies/1031-dst" prefetch={false}>1031 Exchange → DST</Link>
+              <Link href="/strategies/entity-compensation" prefetch={false}>
                 Entity &amp; Compensation
               </Link>
-              <Link href="/strategies/energy-strategies">Energy Strategies</Link>
-              <Link href="/strategies/ma-liquidity">M&amp;A &amp; Liquidity</Link>
-              <Link href="/strategies/capital-cfo-strategy">
+              <Link href="/strategies/energy-strategies" prefetch={false}>Energy Strategies</Link>
+              <Link href="/strategies/ma-liquidity" prefetch={false}>M&amp;A &amp; Liquidity</Link>
+              <Link href="/strategies/capital-cfo-strategy" prefetch={false}>
                 Capital &amp; CFO
               </Link>
             </div>
 
             <div className="v2-footer-col">
-              <Link href="/about">About</Link>
-              <Link href="/team">Team</Link>
-              <Link href="/process">Process</Link>
-              <Link href="/case-study">Case Study</Link>
-              <Link href="/utah-tax-strategist">Utah Tax Strategist</Link>
-              <Link href="/contact">Contact</Link>
+              <Link href="/about" prefetch={false}>About</Link>
+              <Link href="/team" prefetch={false}>Team</Link>
+              <Link href="/process" prefetch={false}>Process</Link>
+              <Link href="/case-study" prefetch={false}>Case Study</Link>
+              <Link href="/utah-tax-strategist" prefetch={false}>Utah Tax Strategist</Link>
+              <Link href="/contact" prefetch={false}>Contact</Link>
             </div>
 
             <div className="v2-footer-col">
-              <Link href="/articles">Articles</Link>
-              <Link href="/glossary">Tax Glossary</Link>
-              <Link href="/tools">Calculators</Link>
-              <Link href="/">Live Site (/)</Link>
+              <Link href="/articles" prefetch={false}>Articles</Link>
+              <Link href="/glossary" prefetch={false}>Tax Glossary</Link>
+              <Link href="/tools" prefetch={false}>Calculators</Link>
+              <Link href="/" prefetch={false}>Live Site (/)</Link>
             </div>
           </div>
 
@@ -508,9 +509,9 @@ export default function V2Page() {
             <div className="v2-legal-row">
               <span>© 2026 Iron Bridge Solutions</span>
               <span className="v2-legal-links">
-                <Link href="/privacy">Privacy</Link>
-                <Link href="/terms">Terms</Link>
-                <Link href="/accessibility">Accessibility</Link>
+                <Link href="/privacy" prefetch={false}>Privacy</Link>
+                <Link href="/terms" prefetch={false}>Terms</Link>
+                <Link href="/accessibility" prefetch={false}>Accessibility</Link>
               </span>
             </div>
           </div>

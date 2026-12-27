@@ -253,13 +253,16 @@ a.v2-inline-link:hover .v2-btn-arrow {
   left: 0;
   right: 0;
   z-index: 60;
-  background: linear-gradient(180deg, rgba(8, 9, 11, 0.82) 0%, rgba(8, 9, 11, 0.32) 100%);
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.72) 0%, rgba(8, 9, 11, 0.24) 100%);
   border-bottom: 1px solid rgba(242, 239, 233, 0.08);
-  transition: background-color 0.25s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
 .v2-nav.is-solid {
-  background: rgba(8, 9, 11, 0.94);
+  background: rgba(8, 9, 11, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(242, 239, 233, 0.12);
 }
 
 .v2-nav-row {
@@ -278,7 +281,7 @@ a.v2-brand {
 }
 
 .v2-brand img {
-  height: 30px;
+  height: 32px;
   width: auto;
 }
 
@@ -407,66 +410,38 @@ a.v2-brand {
   z-index: 0;
 }
 
-@keyframes v2-hero-settle {
-  from {
-    transform: scale(1.055);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-@keyframes v2-hero-rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 .v2-hero-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 38%;
-  filter: brightness(0.76) contrast(1.08) saturate(0.92);
-  animation: v2-hero-settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: transform;
+  object-position: 58% 48%;
+  filter: saturate(0.98) contrast(1.06) brightness(1.02);
 }
 
 @media (max-width: 768px) {
   .v2-hero-img {
-    object-position: center 30%;
+    object-position: center 22%;
+    filter: saturate(1.04) contrast(1.08) brightness(1.04);
   }
 }
 
-/* Choreographed hero typography entrance (pure CSS — zero JS delay) */
-.v2-hero-seq {
-  animation: v2-hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
-}
-
-/* Progressive scroll-triggered architectural reveals */
+/* Progressive scroll-triggered architectural reveals (below fold only, snappy & non-blocking) */
 .v2-will-reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 12px, 0);
 }
 
 .v2-revealed {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition:
-    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+    opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+    transform 0.46s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .v2-hero-img,
-  .v2-hero-seq,
   .v2-will-reveal,
   .v2-revealed {
     animation: none !important;
@@ -476,28 +451,41 @@ a.v2-brand {
   }
 }
 
-.v2-hero-img--mobile {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .v2-hero-img--desktop {
-    display: none;
-  }
-  .v2-hero-img--mobile {
-    display: block;
-    object-position: center 30%;
-  }
-}
-
-/* Clean cinematic directional scrim: keeps left copy razor-sharp while letting the bridge shine */
+/* Surgical scrim: focused behind bottom-left headline while keeping the fog & bridge luminous */
 .v2-hero-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(8, 9, 11, 0.88) 0%, rgba(8, 9, 11, 0.56) 48%, rgba(8, 9, 11, 0.18) 100%),
-    linear-gradient(180deg, rgba(8, 9, 11, 0.45) 0%, rgba(8, 9, 11, 0.08) 38%, rgba(8, 9, 11, 0.65) 78%, #08090b 100%);
+    radial-gradient(
+      64% 72% at 14% 78%,
+      rgba(8, 9, 11, 0.88) 0%,
+      rgba(8, 9, 11, 0.56) 44%,
+      rgba(8, 9, 11, 0.04) 82%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 9, 11, 0.44) 0%,
+      rgba(8, 9, 11, 0.0) 18%,
+      rgba(8, 9, 11, 0.0) 64%,
+      rgba(8, 9, 11, 0.62) 86%,
+      #08090b 100%
+    );
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .v2-hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 9, 11, 0.44) 0%,
+        rgba(8, 9, 11, 0.04) 22%,
+        rgba(8, 9, 11, 0.34) 48%,
+        rgba(8, 9, 11, 0.76) 66%,
+        #08090b 96%
+      );
+  }
 }
 
 .v2-hero-content {
@@ -515,6 +503,7 @@ a.v2-brand {
   color: var(--text);
   max-width: 15ch;
   text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(8, 9, 11, 0.45);
 }
 
 .v2-hero-sub {

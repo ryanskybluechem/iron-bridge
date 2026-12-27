@@ -3,81 +3,90 @@
 import { useEffect } from "react";
 
 /**
- * Architectural micro-motion controller for /v2.
- * - Single shared IntersectionObserver for all [data-v2-reveal] elements
- * - Progressive enhancement: only elements below the viewport on mount get
- *   armed to animate in; SSR and reduced-motion always stay 100% visible.
+ * Lightweight micro-motion controller for /v2.
+ * - Hero is always 100% visible at frame 0 (zero opacity: 0 delay).
+ * - Single shared IntersectionObserver with generous preload margin so
+ *   below-the-fold sections glide in before reaching eye level and never
+ *   leave cards invisible when jumping to an anchor (#team, #case-study).
  * - Drives the 1.5px top scroll progress hairline via a single CSS var.
  */
 export default function V2Motion() {
   useEffect(() => {
     const root = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
 
-    if (reduced) {
-      root.classList.add("v2-entered");
-      return;
-    }
-
-    // Trigger subtle hero entrance on the next frame
-    const heroRaf = requestAnimationFrame(() => {
-      root.classList.add("v2-entered");
-    });
-
-    // Scroll progress hairline
+    // Scroll progress hairline + safety reveal sync on programmatic jumps
     let scrollRaf = 0;
+    const pending = new Set<HTMLElement>();
+
+    const revealEl = (el: HTMLElement) => {
+      el.classList.remove("v2-will-reveal");
+      el.classList.add("v2-revealed");
+      pending.delete(el);
+    };
+
+    const syncVisible = () => {
+      const limit = window.innerHeight + 120;
+      for (const el of pending) {
+        if (el.getBoundingClientRect().top <= limit) {
+          revealEl(el);
+        }
+      }
+    };
+
     const updateProgress = () => {
       scrollRaf = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
       root.style.setProperty("--v2-scroll", p.toFixed(4));
+      if (pending.size > 0) syncVisible();
     };
+
     const onScroll = () => {
       if (!scrollRaf) scrollRaf = requestAnimationFrame(updateProgress);
     };
-    updateProgress();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
 
-    // Arm below-the-fold reveal targets
     const nodes = Array.from(
       document.querySelectorAll<HTMLElement>("[data-v2-reveal]")
     );
-    const pending: HTMLElement[] = [];
-
+    const foldLimit = window.innerHeight + 80;
     for (const el of nodes) {
-      const rect = el.getBoundingClientRect();
-      if (rect.top > window.innerHeight * 0.94) {
+      if (el.getBoundingClientRect().top > foldLimit) {
         el.classList.add("v2-will-reveal");
-        pending.push(el);
+        pending.add(el);
       } else {
         el.classList.add("v2-revealed");
       }
     }
 
     let io: IntersectionObserver | null = null;
-    if (pending.length > 0 && typeof IntersectionObserver !== "undefined") {
+    if (pending.size > 0 && typeof IntersectionObserver !== "undefined") {
       io = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+            if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
               const target = entry.target as HTMLElement;
-              target.classList.remove("v2-will-reveal");
-              target.classList.add("v2-revealed");
+              revealEl(target);
               io?.unobserve(target);
             }
           }
         },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.04 }
+        { rootMargin: "120px 0px 140px 0px", threshold: 0.01 }
       );
       for (const el of pending) io.observe(el);
     }
 
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("hashchange", onScroll, { passive: true });
+
     return () => {
-      cancelAnimationFrame(heroRaf);
       cancelAnimationFrame(scrollRaf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("hashchange", onScroll);
       io?.disconnect();
     };
   }, []);

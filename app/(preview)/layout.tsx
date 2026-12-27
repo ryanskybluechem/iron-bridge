@@ -37,22 +37,6 @@ export default function PreviewRootLayout({
 }) {
   return (
     <html lang="en" className={interTight.variable}>
-      <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/hero-golden-gate.webp"
-          media="(min-width: 769px)"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/hero-golden-gate-mobile.webp"
-          media="(max-width: 768px)"
-          fetchPriority="high"
-        />
-      </head>
       <body className="v2-body">
         <PagePushTransition />
         {children}

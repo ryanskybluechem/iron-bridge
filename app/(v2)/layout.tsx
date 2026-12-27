@@ -104,20 +104,6 @@ export default function RootLayout({
     >
       <head>
         <link
-          rel="preload"
-          as="image"
-          href="/hero-golden-gate.webp"
-          media="(min-width: 769px)"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/hero-golden-gate-mobile.webp"
-          media="(max-width: 768px)"
-          fetchPriority="high"
-        />
-        <link
           rel="alternate"
           type="text/plain"
           title="LLMs.txt — Iron Bridge Solutions Summary"

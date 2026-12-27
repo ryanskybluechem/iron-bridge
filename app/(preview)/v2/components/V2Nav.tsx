@@ -16,7 +16,7 @@ export default function V2Nav() {
   const [solid, setSolid] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40);
+    const onScroll = () => setSolid(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -28,10 +28,10 @@ export default function V2Nav() {
         <div className="v2-nav-row">
           <Link href="/v2" className="v2-brand" aria-label="Iron Bridge Solutions">
             <img
-              src="/iron-bridge-wordmark.svg"
+              src="/iron-bridge-wordmark-nav.svg"
               alt="Iron Bridge Solutions"
-              width={108}
-              height={40}
+              width={114}
+              height={32}
               decoding="async"
             />
           </Link>
@@ -39,7 +39,7 @@ export default function V2Nav() {
           <nav className="v2-nav-links" aria-label="Primary navigation">
             {LINKS.map((item) =>
               item.href.startsWith("/") ? (
-                <Link key={item.label} href={item.href}>
+                <Link key={item.label} href={item.href} prefetch={false}>
                   {item.label}
                 </Link>
               ) : (
@@ -51,7 +51,7 @@ export default function V2Nav() {
           </nav>
 
           <div className="v2-nav-right">
-            <Link href="/contact" className="v2-btn v2-btn--nav">
+            <Link href="/contact" prefetch={false} className="v2-btn v2-btn--nav">
               Request a Review
               <svg className="v2-btn-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -81,6 +81,7 @@ export default function V2Nav() {
                   <Link
                     key={item.label}
                     href={item.href}
+                    prefetch={false}
                     onClick={() => setOpen(false)}
                   >
                     {item.label}
@@ -99,6 +100,7 @@ export default function V2Nav() {
             <div className="v2-drawer-cta">
               <Link
                 href="/contact"
+                prefetch={false}
                 className="v2-btn v2-btn--primary"
                 onClick={() => setOpen(false)}
               >
