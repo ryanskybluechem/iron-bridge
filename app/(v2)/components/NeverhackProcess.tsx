@@ -1,8 +1,10 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import ScrollShader from "./ScrollShader";
+import dynamic from "next/dynamic";
 import { DEFAULT_PARAMS, type ShaderParams } from "./shaderParams";
+
+const ScrollShader = dynamic(() => import("./ScrollShader"), { ssr: false });
 
 export interface ProcessStep {
   n: string;
@@ -35,6 +37,23 @@ export default function NeverhackProcess({ steps }: Props) {
   const paramsRef = useRef<ShaderParams>({ ...DEFAULT_PARAMS });
   const [enabled, setEnabled] = useState(true);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [shaderReady, setShaderReady] = useState(false);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShaderReady(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "700px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     // Pinned scroll runs at every width now; the static fallback is only
@@ -106,7 +125,9 @@ export default function NeverhackProcess({ steps }: Props) {
     >
       <div className="nh-stage">
         <div className="nh-shader" aria-hidden="true">
-          <ScrollShader progressRef={progressRef} paramsRef={paramsRef} />
+          {shaderReady ? (
+            <ScrollShader progressRef={progressRef} paramsRef={paramsRef} />
+          ) : null}
         </div>
 
         <div className="nh-corner nh-corner--tl" aria-hidden="true">

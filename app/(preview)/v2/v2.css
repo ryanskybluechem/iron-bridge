@@ -16,7 +16,7 @@
   --line-strong: rgba(242, 239, 233, 0.22);
   --iron: #b86646;       /* drawn directly from the bridge steel */
   --iron-hover: #c97554;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --sans: var(--font-v2-sans), "Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
 }
 
 *, *::before, *::after {
@@ -277,8 +277,13 @@ a.v2-brand {
   text-decoration: none;
 }
 
-.v2-brand .wordmark {
-  height: 28px;
+.v2-brand img {
+  height: 30px;
+  width: auto;
+}
+
+.v2-footer-brand img {
+  height: 38px;
   width: auto;
 }
 
@@ -423,11 +428,21 @@ a.v2-brand {
 }
 
 .v2-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 62% 38%;
   filter: brightness(0.76) contrast(1.08) saturate(0.92);
   animation: v2-hero-settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .v2-hero-img {
+    object-position: center 30%;
+  }
 }
 
 /* Choreographed hero typography entrance (pure CSS — zero JS delay) */
@@ -1216,6 +1231,10 @@ a.v2-row:hover .v2-row-arrow {
 }
 
 .v2-partner-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center top;
   filter: contrast(1.04) brightness(0.94);

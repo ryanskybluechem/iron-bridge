@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
+import { Inter_Tight } from "next/font/google";
 import "../components/page-push.css";
 import "./v2/v2.css";
 import PagePushTransition from "../components/PagePushTransition";
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
+  variable: "--font-v2-sans",
+});
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.ironbridgesolution.com";
@@ -28,17 +36,21 @@ export default function PreviewRootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={interTight.variable}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
+          rel="preload"
+          as="image"
+          href="/hero-golden-gate.webp"
+          media="(min-width: 769px)"
+          fetchPriority="high"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
-          rel="stylesheet"
+          rel="preload"
+          as="image"
+          href="/hero-golden-gate-mobile.webp"
+          media="(max-width: 768px)"
+          fetchPriority="high"
         />
       </head>
       <body className="v2-body">

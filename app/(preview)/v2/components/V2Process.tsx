@@ -1,11 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import ScrollShader from "@/app/(v2)/components/ScrollShader";
+import dynamic from "next/dynamic";
 import {
   DEFAULT_PARAMS,
   type ShaderParams,
 } from "@/app/(v2)/components/shaderParams";
+
+const ScrollShader = dynamic(
+  () => import("@/app/(v2)/components/ScrollShader"),
+  { ssr: false }
+);
 
 export interface V2ProcessStep {
   n: string;
@@ -28,6 +33,24 @@ export default function V2Process({ steps }: { steps: V2ProcessStep[] }) {
   const paramsRef = useRef<ShaderParams>({ ...DEFAULT_PARAMS });
   const [enabled, setEnabled] = useState(true);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [shaderReady, setShaderReady] = useState(false);
+
+  // Defer WebGL shader chunk + GLSL compilation until user nears this section
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShaderReady(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "700px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -108,7 +131,9 @@ export default function V2Process({ steps }: { steps: V2ProcessStep[] }) {
     >
       <div className="nh-stage">
         <div className="nh-shader" aria-hidden="true">
-          <ScrollShader progressRef={progressRef} paramsRef={paramsRef} />
+          {shaderReady ? (
+            <ScrollShader progressRef={progressRef} paramsRef={paramsRef} />
+          ) : null}
         </div>
 
         <div className="nh-slides">

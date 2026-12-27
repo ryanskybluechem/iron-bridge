@@ -46,7 +46,7 @@
 }
 
 ::view-transition-group(root) {
-  animation-duration: 520ms;
+  animation-duration: 300ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
 }
@@ -54,21 +54,21 @@
 /* Default / Forward: push page left */
 html[data-push-dir="forward"]::view-transition-old(root),
 html:not([data-push-dir])::view-transition-old(root) {
-  animation: pt-out-left 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pt-out-left 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 html[data-push-dir="forward"]::view-transition-new(root),
 html:not([data-push-dir])::view-transition-new(root) {
-  animation: pt-in-from-right 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pt-in-from-right 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Backward: push page right */
 html[data-push-dir="back"]::view-transition-old(root) {
-  animation: pt-out-right 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pt-out-right 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 html[data-push-dir="back"]::view-transition-new(root) {
-  animation: pt-in-from-left 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pt-in-from-left 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

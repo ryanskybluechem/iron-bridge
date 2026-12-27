@@ -1,6 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
-import Wordmark from "@/app/(v2)/components/Wordmark";
 import V2Nav from "./components/V2Nav";
 import V2Process from "./components/V2Process";
 import V2Motion from "./components/V2Motion";
@@ -86,22 +84,20 @@ export default function V2Page() {
       {/* ─── Full-Bleed Hero Using Founder's Bridge Photo ─────────── */}
       <section className="v2-hero">
         <div className="v2-hero-media">
-          <Image
-            src="/hero-golden-gate.jpg"
-            alt="Bridge rising through coastal fog"
-            fill
-            priority
-            sizes="100vw"
-            className="v2-hero-img v2-hero-img--desktop"
-          />
-          <Image
-            src="/hero-golden-gate-mobile.jpg"
-            alt=""
-            fill
-            loading="eager"
-            sizes="100vw"
-            className="v2-hero-img v2-hero-img--mobile"
-          />
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcSet="/hero-golden-gate-mobile.webp"
+              type="image/webp"
+            />
+            <img
+              src="/hero-golden-gate.webp"
+              alt="Bridge rising through coastal fog"
+              fetchPriority="high"
+              decoding="async"
+              className="v2-hero-img"
+            />
+          </picture>
         </div>
         <div className="v2-hero-scrim" aria-hidden="true" />
 
@@ -338,11 +334,13 @@ export default function V2Page() {
             <div className="v2-partners">
               <article className="v2-partner" data-v2-reveal="" style={{ ["--d" as string]: "0ms" }}>
                 <div className="v2-partner-photo">
-                  <Image
-                    src="/team/david-young.jpg"
+                  <img
+                    src="/team/david-young.webp"
                     alt="David Young, MBA"
-                    fill
-                    sizes="220px"
+                    width={560}
+                    height={840}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div>
@@ -364,11 +362,13 @@ export default function V2Page() {
 
               <article className="v2-partner" data-v2-reveal="" style={{ ["--d" as string]: "120ms" }}>
                 <div className="v2-partner-photo">
-                  <Image
-                    src="/team/david-edwards.jpg"
+                  <img
+                    src="/team/david-edwards.webp"
                     alt="David Edwards, MBA"
-                    fill
-                    sizes="220px"
+                    width={560}
+                    height={840}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div>
@@ -446,7 +446,14 @@ export default function V2Page() {
         <div className="v2-wrap">
           <div className="v2-footer-top">
             <div className="v2-footer-brand">
-              <Wordmark />
+              <img
+                src="/iron-bridge-wordmark.svg"
+                alt="Iron Bridge Solutions"
+                width={140}
+                height={52}
+                loading="lazy"
+                decoding="async"
+              />
               <p className="v2-footer-addr">
                 205 26th Street STE 24
                 <br />

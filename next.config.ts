@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   distDir: process.env.BUILD_DIR || ".next",
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
   },
   async redirects() {
     // /v2 now hosts the private, noindexed institutional redesign preview.
@@ -58,6 +58,18 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "Content-Type", value: "text/plain; charset=utf-8" },
           { key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400" },
+        ],
+      },
+      {
+        source: "/:file(.*\\.webp|iron-bridge-wordmark\\.svg)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/team/:file(.*\\.webp)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
     ];

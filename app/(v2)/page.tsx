@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import HeroShaderClient from "./components/HeroShaderClient";
 import HeroStats from "./components/HeroStats";
 import SavingsCalc from "./components/SavingsCalc";
@@ -193,22 +192,21 @@ export default function Page() {
       {/* ─── Hero ────────────────────────────────────────────── */}
       <header className="hero">
         <div className="hero-photo">
-          <Image
-            src="/hero-golden-gate.jpg"
-            alt="Suspension bridge architecture symbolizing Iron Bridge Solutions' proactive tax strategy"
-            fill
-            priority
-            sizes="100vw"
-            className="hero-photo-img hero-photo-img--wide"
-          />
-          <Image
-            src="/hero-golden-gate-mobile.jpg"
-            alt=""
-            fill
-            loading="eager"
-            sizes="100vw"
-            className="hero-photo-img hero-photo-img--tall"
-          />
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcSet="/hero-golden-gate-mobile.webp"
+              type="image/webp"
+            />
+            <img
+              src="/hero-golden-gate.webp"
+              alt="Suspension bridge architecture symbolizing Iron Bridge Solutions' proactive tax strategy"
+              fetchPriority="high"
+              decoding="async"
+              className="hero-photo-img"
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+            />
+          </picture>
         </div>
         <div className="hero-scrim" />
         <div className="hero-grain" />

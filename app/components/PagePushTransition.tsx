@@ -234,7 +234,7 @@ export default function PagePushTransition() {
             };
             resolveRef.current = finish;
             // Safety fallback so a transition can never stall
-            window.setTimeout(finish, 850);
+            window.setTimeout(finish, 360);
             router.push(dest);
           })
       );

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Wordmark from "@/app/(v2)/components/Wordmark";
 
 const LINKS = [
   { label: "Strategies", href: "#strategies" },
@@ -28,7 +27,13 @@ export default function V2Nav() {
       <div className="v2-wrap">
         <div className="v2-nav-row">
           <Link href="/v2" className="v2-brand" aria-label="Iron Bridge Solutions">
-            <Wordmark tagline={false} />
+            <img
+              src="/iron-bridge-wordmark.svg"
+              alt="Iron Bridge Solutions"
+              width={108}
+              height={40}
+              decoding="async"
+            />
           </Link>
 
           <nav className="v2-nav-links" aria-label="Primary navigation">
