@@ -33,8 +33,11 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
 html, body { background: var(--bg); color: var(--on-bg); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--copper, #c97554);
+  outline-offset: 3px;
+}
 body {
   font-family: var(--font-inter-tight), "Inter Tight", "Söhne", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   font-feature-settings: "ss01", "cv11";

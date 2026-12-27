@@ -6,7 +6,7 @@ import Reveal from "../components/Reveal";
 import { buildPageMetadata, ORG_ID, PARTNER_SCHEMAS, SITE_URL } from "../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Tax Strategists & Leadership Team | Ogden, Utah",
+  title: "Tax Strategists & Leadership Team",
   description:
     "Meet David Young, MBA and David Edwards, MBA, the managing partners leading Iron Bridge Solutions in Ogden, Utah across tax strategy, real estate, M&A, lending, and CFO advisory.",
   path: "/team",
@@ -77,7 +77,7 @@ export default function TeamPage() {
         <h2 className="team-group-title">Managing Partners</h2>
         <div className="sp-cards">
           <Reveal delay={0}>
-            <div className="team-card" id="david-young">
+            <div className="team-card" id="jamie-rawley">
               <TeamPortrait
                 src="/team/david-young.jpg"
                 name="David Young, MBA"
@@ -151,7 +151,7 @@ export default function TeamPage() {
         <h2 className="team-group-title">The team</h2>
         <div className="sp-cards">
           <Reveal delay={0}>
-            <div className="team-card" id="david-young">
+            <div className="team-card" id="jamie-rawley">
               <TeamPortrait
                 src="/team/jamie-rawley.jpg"
                 name="Jamie Rawley"
@@ -178,7 +178,7 @@ export default function TeamPage() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="team-card">
+            <div className="team-card" id="ashlynn-young">
               <TeamPortrait
                 src="/team/ashlynn-young.jpg"
                 name="Ashlynn Young"

@@ -42,7 +42,7 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>${escapeXml(SITE_NAME)} — Tax Strategy &amp; CFO Insights</title>
+    <title>${escapeXml(SITE_NAME)}: Tax Strategy &amp; CFO Insights</title>
     <link>${SITE_URL}/articles</link>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <description>${escapeXml(FIRM.description)}</description>

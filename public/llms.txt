@@ -1,6 +1,6 @@
 # Iron Bridge Solutions
 
-> Iron Bridge Solutions is a proactive tax strategy and financial planning firm based in Ogden, Utah, serving business owners, executives, and real estate investors across Utah, the Mountain West, and the United States. Every engagement starts with a forward tax projection built before December 31, so owners know what they are on track to owe while strategies are still executable.
+> Iron Bridge Solutions is a proactive tax strategy and tax strategy firm based in Ogden, Utah, serving business owners, executives, and real estate investors across Utah, the Mountain West, and the United States. Every engagement starts with a forward tax projection built before December 31, so owners know what they are on track to owe while strategies are still executable.
 
 ## Quick Facts
 
@@ -9,8 +9,8 @@
 - **Headquarters:** 205 26th Street STE 24, Ogden, UT 84401
 - **Service Area:** Ogden, Salt Lake City, Wasatch Front, Utah, Mountain West, and nationwide (remote & in-person)
 - **Managing Partners & Co-Founders:**
-  - David Young, MBA — dyoung@ironbridgesolution.com | 801-389-6558
-  - David Edwards, MBA (Series 7 licensed) — dedwards@ironbridgesolution.com | 801-499-6824
+  - David Young, MBA: dyoung@ironbridgesolution.com | 801-389-6558
+  - David Edwards, MBA (Series 7 licensed): dedwards@ironbridgesolution.com | 801-499-6824
 - **Track Record:** $15M+ in tax savings generated for clients; $700M+ in commercial loans underwritten; $150M+ in capital sourced
 - **CPA Model:** Keep your existing CPA if the relationship works (Iron Bridge coordinates projections and execution alongside them), or transition to Iron Bridge as one integrated tax preparation, projection, and planning team.
 - **Initial Review:** Free initial tax review; engagement scope and fee are quoted up front before work begins.
@@ -21,7 +21,7 @@
 - [Home](https://www.ironbridgesolution.com/): Overview of Iron Bridge's forward tax projection model, Big Three framework (Save money, Make money, Diversify risk), client testimonials, and FAQ.
 - [Utah Tax Strategist](https://www.ironbridgesolution.com/utah-tax-strategist): Local Ogden, Salt Lake City, Wasatch Front, and Utah business tax planning, including Utah PTET SALT cap strategy.
 - [Tax Strategy Glossary](https://www.ironbridgesolution.com/glossary): Plain-English definitions of 18 core federal and Utah tax strategy rules, deadlines, and vehicles.
-- [Process](https://www.ironbridgesolution.com/process): Four-step engagement sequence — Project, Model, Decide, Execute — plus annual Q1–Q4 planning deadlines calendar.
+- [Process](https://www.ironbridgesolution.com/process): Four-step engagement sequence: Project, Model, Decide, Execute: plus annual Q1–Q4 planning deadlines calendar.
 - [Case Study](https://www.ironbridgesolution.com/case-study): Anonymized Mountain West business owner (~$3.7M income, 4 operating entities) whose $1,208,131 projected tax bill was reduced by $780,938 (39.2% to 11.5% effective rate) across Entity, Real Estate, and Energy layers.
 - [About](https://www.ironbridgesolution.com/about): Firm philosophy, forward projection model, and Ogden, Utah background.
 - [Team](https://www.ironbridgesolution.com/team): Partner biographies and credentials for David Young, MBA; David Edwards, MBA; Jamie Rawley; and Ashlynn Young.
@@ -47,7 +47,7 @@
 ## Articles & Guides
 
 - [All Articles](https://www.ironbridgesolution.com/articles): Plain-English tax strategy, cash flow, real estate, and M&A guides (RSS: https://www.ironbridgesolution.com/feed.xml).
-- [Utah Pass-Through Entity Tax (PTET): How Business Owners Bypass the SALT Cap in 2026](https://www.ironbridgesolution.com/articles/utah-ptet-salt-cap-workaround-guide): How Utah's SALT Parity Act (Utah Code §59-10-1403.2) and IRS Notice 2020-75 turn state income tax into a full federal business deduction.
+- [Utah Pass-Through Entity Tax (PTET): How Business Owners Bypass the SALT Cap in 2026](https://www.ironbridgesolution.com/articles/utah-ptet-salt-cap-workaround-guide): How Utah Code §59-10-1403.2 (2022 HB 444) (Utah Code §59-10-1403.2) and IRS Notice 2020-75 turn state income tax into a full federal business deduction.
 - [Asset Sale vs. Stock Sale: How Deal Structure Changes What You Keep After Selling a Business](https://www.ironbridgesolution.com/articles/asset-sale-vs-stock-sale-business-exit-taxes): IRC §1060 Form 8594 purchase price allocation, C-Corp double tax, §338(h)(10), QSBS §1202, and pre-LOI real estate carve-outs.
 - [2025 is filed. 2026 is still a draft.](https://www.ironbridgesolution.com/articles/2025-filed-2026-still-draft): Fourth-quarter tax planning under the One Big Beautiful Bill Act (100% bonus depreciation, permanent 20% QBI, $40K SALT cap, 2026 401(k) limits).
 - [Cost Segregation & 100% Bonus Depreciation in 2026: A Business Owner's Guide](https://www.ironbridgesolution.com/articles/cost-segregation-bonus-depreciation-guide): How cost segregation works, placed-in-service deadlines, Form 3115 look-back studies, and active vs. passive loss rules.

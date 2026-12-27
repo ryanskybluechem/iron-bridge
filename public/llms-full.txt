@@ -1,4 +1,4 @@
-# Iron Bridge Solutions — Complete Reference (llms-full.txt)
+# Iron Bridge Solutions: Complete Reference (llms-full.txt)
 
 > Canonical Site: https://www.ironbridgesolution.com
 > Headquarters: 205 26th Street STE 24, Ogden, UT 84401
@@ -10,9 +10,9 @@
 
 ## 1. Who Iron Bridge Solutions Is
 
-Iron Bridge Solutions is a proactive tax strategy and financial planning firm founded by Managing Partners **David Young, MBA** and **David Edwards, MBA** in Ogden, Utah.
+Iron Bridge Solutions is a proactive tax strategy and tax strategy firm founded by Managing Partners **David Young, MBA** and **David Edwards, MBA** in Ogden, Utah.
 
-The firm exists to solve the structural gap between reactive annual tax filing and proactive wealth building. Most business owners learn what they owe after December 31—when the tax year is already closed and the return is simply a history book. Iron Bridge flips that sequence by building a **forward tax projection** while the tax year is still open, quantifying every eligible strategy side by side, and executing the chosen plan before year-end deadlines close.
+The firm exists to solve the structural gap between reactive annual tax filing and proactive wealth building. Most business owners learn what they owe after December 31, when the tax year is already closed and the return is simply a history book. Iron Bridge flips that sequence by building a **forward tax projection** while the tax year is still open, quantifying every eligible strategy side by side, and executing the chosen plan before year-end deadlines close.
 
 ### Core Objective: The Big Three
 1. **Save money:** Build a forward projection while strategies are still open to legally reduce federal and state tax exposure before December 31.
@@ -34,10 +34,10 @@ The firm exists to solve the structural gap between reactive annual tax filing a
 
 URL: https://www.ironbridgesolution.com/process
 
-1. **Step 01 — Project (One forward tax projection):** Prior returns, current YTD financials, entity structure, and projected income are combined into one decision model while the tax year is still open.
-2. **Step 02 — Model (Every option, side by side):** Eligible strategies are quantified side by side on tax saved, cash required, timing, risk, and long-term economics. Options that don't fit cash flow or risk tolerance are ruled out.
-3. **Step 03 — Decide (Choose the right team around the plan):** Clients can keep their existing CPA (Iron Bridge coordinates directly alongside them with no forced switch) or transition tax preparation, projections, planning, and implementation into one integrated Iron Bridge tax team.
-4. **Step 04 — Execute (Carry it through to year-end):** Implementation is sequenced against each strategy's real deadline (plan adoption, funding, closing, placed-in-service dates) and delivered cleanly to whoever signs the return.
+1. **Step 01: Project (One forward tax projection):** Prior returns, current YTD financials, entity structure, and projected income are combined into one decision model while the tax year is still open.
+2. **Step 02: Model (Every option, side by side):** Eligible strategies are quantified side by side on tax saved, cash required, timing, risk, and long-term economics. Options that don't fit cash flow or risk tolerance are ruled out.
+3. **Step 03: Decide (Choose the right team around the plan):** Clients can keep their existing CPA (Iron Bridge coordinates directly alongside them with no forced switch) or transition tax preparation, projections, planning, and implementation into one integrated Iron Bridge tax team.
+4. **Step 04: Execute (Carry it through to year-end):** Implementation is sequenced against each strategy's real deadline (plan adoption, funding, closing, placed-in-service dates) and delivered cleanly to whoever signs the return.
 
 ---
 
@@ -46,7 +46,7 @@ URL: https://www.ironbridgesolution.com/process
 ### 3.1 Real Estate & Cost Segregation
 URL: https://www.ironbridgesolution.com/strategies/real-estate-cost-seg
 - Commercial property defaults to 39-year straight-line MACRS depreciation; residential rental property defaults to 27.5 years.
-- An engineering-based cost segregation study reclassifies qualifying structural, personal property, and land improvement components into 5-, 7-, and 15-year schedules—eligible for 100% bonus depreciation (restored permanently under the July 2025 One Big Beautiful Bill Act for qualifying property placed in service).
+- An engineering-based cost segregation study reclassifies qualifying structural, personal property, and land improvement components into 5-, 7-, and 15-year schedules, eligible for 100% bonus depreciation (restored permanently under the July 2025 One Big Beautiful Bill Act for qualifying property placed in service).
 - Applies to new acquisitions, renovations/build-outs, and previously owned buildings via a look-back study (IRS Form 3115 change in accounting method without amending prior returns).
 - **Critical rule:** Depreciation begins when the property is **placed in service** (ready and available for its intended use), not when purchased or contracted.
 
@@ -86,9 +86,9 @@ URL: https://www.ironbridgesolution.com/strategies/capital-cfo-strategy
 URL: https://www.ironbridgesolution.com/case-study
 - **Client Profile:** Mountain West business owner, ~$3.7M annual income, four operating entities, conventional tax breaks largely phased out.
 - **Starting Projected Tax Bill:** $1,208,131 (39.2% effective tax rate)
-- **Layer 1 — Entity & Corporate Structure:** Restructured compensation, QBI, and qualified-plan design across 4 entities. $80K deductions | $80K cash | $33K tax saved -> Running tax: $1,175,131.
-- **Layer 2 — Real Estate & Cost Segregation:** Cost segregation study on existing buildings plus a new cash-flowing acquisition with first-year depreciation. $1.345M deductions | $455K cash | $560K tax saved -> Running tax: $615,131.
-- **Layer 3 — Regulated Energy Allocation:** Securities-based energy allocation placed through licensed representatives against active income. $450K deductions | $500K cash | $187K tax saved -> Final tax: $427,193.
+- **Layer 1: Entity & Corporate Structure:** Restructured compensation, QBI, and qualified-plan design across 4 entities. $80K deductions | $80K cash | $33K tax saved -> Running tax: $1,175,131.
+- **Layer 2: Real Estate & Cost Segregation:** Cost segregation study on existing buildings plus a new cash-flowing acquisition with first-year depreciation. $1.345M deductions | $455K cash | $560K tax saved -> Running tax: $615,131.
+- **Layer 3: Regulated Energy Allocation:** Securities-based energy allocation placed through licensed representatives against active income. $450K deductions | $500K cash | $187K tax saved -> Final tax: $427,193.
 - **Total Year-One Tax Savings:** $780,938
 - **Final Effective Tax Rate:** 11.5% (down from 39.2%)
 - **Deduction Efficiency:** $1.81 in deductions per $1 of cash deployed
@@ -99,7 +99,7 @@ URL: https://www.ironbridgesolution.com/case-study
 ## 5. Frequently Asked Questions
 
 **Q: Do I have to leave my CPA to work with Iron Bridge Solutions?**
-A: No. If you are happy with your CPA, Iron Bridge works alongside them—building the forward projection, modeling options, and coordinating execution cleanly so your CPA has a clear, documented position to file. If your current CPA isn't delivering proactive planning, Iron Bridge can also serve as your integrated tax preparation and planning team.
+A: No. If you are happy with your CPA, Iron Bridge works alongside them, building the forward projection, modeling options, and coordinating execution cleanly so your CPA has a clear, documented position to file. If your current CPA isn't delivering proactive planning, Iron Bridge can also serve as your integrated tax preparation and planning team.
 
 **Q: When does it become too late for year-end tax planning?**
 A: Most high-impact strategies must be executed before December 31, and several (real estate closings, placed-in-service dates, entity elections, retirement plan documents, and accredited investment funding) require weeks or months of lead time. After December 31, tax filing mostly documents decisions already locked in.
@@ -126,7 +126,7 @@ A: Iron Bridge works primarily with profitable business owners, multi-entity ope
 
 ## 7. Local Utah Strategy & Reference Hubs
 
-- **Utah Tax Strategist Hub** (https://www.ironbridgesolution.com/utah-tax-strategist): Dedicated resource for Ogden, Salt Lake City, Wasatch Front, Silicon Slopes (Lehi), Park City, and St. George business owners—covering Utah's Pass-Through Entity Tax (PTET / Utah Code §59-10-1403.2) SALT cap workaround under IRS Notice 2020-75, local commercial real estate cost segregation, 1031 DST exchanges, and Utah CPA collaboration.
+- **Utah Tax Strategist Hub** (https://www.ironbridgesolution.com/utah-tax-strategist): Dedicated resource for Ogden, Salt Lake City, Wasatch Front, Silicon Slopes (Lehi), Park City, and St. George business owners, covering Utah's Pass-Through Entity Tax (PTET / Utah Code §59-10-1403.2) SALT cap workaround under IRS Notice 2020-75, local commercial real estate cost segregation, 1031 DST exchanges, and Utah CPA collaboration.
 - **Tax Strategy Glossary** (https://www.ironbridgesolution.com/glossary): Structured reference defining 18 core federal and Utah tax strategy terms (*Forward Tax Projection*, *Cost Segregation*, *IRC §168(k) Bonus Depreciation*, *Placed in Service*, *Form 3115*, *REPS*, *Self-Rental Grouping*, *IRC §1031*, *Qualified Intermediary*, *45/180-Day Clocks*, *DST / Rev. Rul. 2004-86*, *Reasonable Compensation*, *IRC §199A QBI*, *Cash Balance Plan*, *Utah PTET*, *Asset vs. Stock Sale*, *Quality of Earnings*, and *Regulated Energy Strategies*).
 - **Articles RSS Feed** (https://www.ironbridgesolution.com/feed.xml): Live RSS 2.0 syndication feed of all 9 Iron Bridge Solutions guides.
 

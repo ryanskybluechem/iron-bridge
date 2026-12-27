@@ -4,7 +4,7 @@ import ContactForm from "../components/ContactForm";
 import { buildPageMetadata, ORG_ID, SITE_URL } from "../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Request a Free Tax Strategy Review | Ogden, Utah",
+  title: "Request a Free Tax Strategy Review",
   description:
     "Contact Iron Bridge Solutions in Ogden, Utah (205 26th St STE 24). Call David Young (801-389-6558) or David Edwards (801-499-6824), or request a free initial tax projection review.",
   path: "/contact",

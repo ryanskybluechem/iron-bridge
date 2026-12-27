@@ -29,7 +29,7 @@ export const FIRM = {
   longitude: -111.9758,
   tagline: "Know sooner. Pay less. Keep more.",
   description:
-    "Iron Bridge Solutions is a proactive tax strategy and financial planning firm in Ogden, Utah serving business owners, executives, and real estate investors across Utah, the Mountain West, and nationwide. Every engagement starts with a forward tax projection built before December 31.",
+    "Iron Bridge Solutions is a tax strategy firm in Ogden, Utah. It builds forward tax projections for business owners and real estate investors before December 31, then executes entity, real estate, 1031, and M&A strategies to lower the bill.",
 } as const;
 
 export interface FaqItem {
@@ -40,7 +40,7 @@ export interface FaqItem {
 export const HOMEPAGE_FAQ: FaqItem[] = [
   {
     q: "Do I have to leave my CPA?",
-    a: "No. If you are happy with your CPA, great, we can work right alongside them. We start with the forward-looking tax projection, quantify the projected liability, model the options and help coordinate execution. If your current CPA relationship is not giving you the proactive planning you want, Iron Bridge can also become your tax team, combining tax preparation, projections, planning and implementation in one coordinated relationship.",
+    a: "No. We build the forward tax projection and model the options, and your existing CPA files the return. If you want one firm for all of it, Iron Bridge also handles preparation, projections, planning, and execution under one roof.",
   },
   {
     q: "When does it become too late for year-end tax planning?",

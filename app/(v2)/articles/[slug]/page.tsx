@@ -19,6 +19,8 @@ import {
   SITE_URL,
 } from "../../lib/seo";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
 }

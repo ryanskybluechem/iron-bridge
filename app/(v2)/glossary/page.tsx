@@ -4,7 +4,7 @@ import { Subpage, SpSection, SpCta } from "../components/Subpage";
 import { buildPageMetadata, ORG_ID, SITE_URL } from "../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Business Tax Strategy Glossary | Key Terms & IRS Rules",
+  title: "Business Tax Strategy Glossary",
   description:
     "Plain-English definitions of 18 core business tax planning terms, cost segregation, 100% bonus depreciation, 1031 DST, Form 3115, Section 199A QBI, reasonable compensation, Utah PTET, and M&A deal terms.",
   path: "/glossary",
@@ -159,7 +159,7 @@ const TERMS: GlossaryEntry[] = [
     category: "State & Local",
     term: "Pass-Through Entity Tax (PTET)",
     definition:
-      "An optional state-level election (including Utah's SALT Parity Act) allowing an S-Corporation or partnership to pay state income tax directly at the business level, creating a federal business deduction that bypasses the individual SALT cap.",
+      "An optional state-level election (including Utah Code §59-10-1403.2) allowing an S-Corporation or partnership to pay state income tax directly at the business level, creating a federal business deduction that bypasses the individual SALT cap.",
     href: "/articles/utah-ptet-salt-cap-workaround-guide",
     linkLabel: "Read the Utah PTET Guide",
   },

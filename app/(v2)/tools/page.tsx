@@ -5,7 +5,7 @@ import Reveal from "../components/Reveal";
 import { buildPageMetadata, ORG_ID, SITE_URL } from "../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Free Business Tax, Entity & Cash Flow Calculators",
+  title: "Business Tax & Financial Calculators",
   description:
     "Run browser-based interactive calculators for forward tax projections, LLC vs. S-Corp vs. C-Corp comparisons, and 24-month cash flow runway. No data is stored or transmitted.",
   path: "/tools",

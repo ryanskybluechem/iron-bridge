@@ -6,7 +6,7 @@ import FAQ from "../../components/FAQ";
 import { buildPageMetadata, faqJsonLd, serviceJsonLd, type FaqItem } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Real Estate Tax Strategy & Cost Segregation Studies",
+  title: "Real Estate & Cost Segregation Strategy",
   description:
     "Model real estate acquisitions, placed-in-service deadlines, engineering cost segregation studies, and 100% bonus depreciation before capital is committed.",
   path: "/strategies/real-estate-cost-seg",

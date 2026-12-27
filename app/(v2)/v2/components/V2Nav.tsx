@@ -39,7 +39,7 @@ export default function V2Nav() {
           <nav className="v2-nav-links" aria-label="Primary navigation">
             {LINKS.map((item) =>
               item.href.startsWith("/") ? (
-                <Link key={item.label} href={item.href} prefetch={false}>
+                <Link key={item.label} href={item.href}>
                   {item.label}
                 </Link>
               ) : (
@@ -51,8 +51,8 @@ export default function V2Nav() {
           </nav>
 
           <div className="v2-nav-right">
-            <Link href="/contact" prefetch={false} className="v2-btn v2-btn--nav" data-v2-magnet="">
-              Request a Review
+            <Link href="/contact" className="v2-btn v2-btn--nav" data-v2-magnet="">
+              Get a Free Tax Review
               <svg className="v2-btn-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -81,7 +81,6 @@ export default function V2Nav() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    prefetch={false}
                     onClick={() => setOpen(false)}
                   >
                     {item.label}
@@ -100,11 +99,10 @@ export default function V2Nav() {
             <div className="v2-drawer-cta">
               <Link
                 href="/contact"
-                prefetch={false}
                 className="v2-btn v2-btn--primary"
                 onClick={() => setOpen(false)}
               >
-                Request a Review
+                Get a Free Tax Review
                 <svg className="v2-btn-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

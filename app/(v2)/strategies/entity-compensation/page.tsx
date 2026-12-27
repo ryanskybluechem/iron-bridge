@@ -6,7 +6,7 @@ import FAQ from "../../components/FAQ";
 import { buildPageMetadata, faqJsonLd, serviceJsonLd, type FaqItem } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Entity Structure, S-Corp Compensation & Retirement Tax Design",
+  title: "Entity Structure & S-Corp Compensation",
   description:
     "Model LLC, S-Corp, C-Corp, and multi-entity structures alongside reasonable compensation, Section 199A QBI, and cash balance plans before year-end deadlines lock them in.",
   path: "/strategies/entity-compensation",

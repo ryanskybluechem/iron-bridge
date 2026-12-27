@@ -43,15 +43,15 @@ export const ARTICLES: Article[] = [
     title: "Utah Pass-Through Entity Tax (PTET): How Business Owners Bypass the SALT Cap in 2026",
     seoTitle: "Utah PTET Election (2026): Bypass the Federal SALT Cap",
     excerpt:
-      "Even with the federal SALT cap raised to $40,000, the phase-down above $500,000 hits high-earning Utah owners hard. Here is how Utah's SALT Parity Act PTET election turns state income tax into a full federal business deduction.",
+      "Even with the 2026 federal SALT cap at $40,400, the phase-down above $505,000 hits high-earning Utah owners hard. Here is how Utah's Pass-Through Entity Tax (PTET) election turns state income tax into a full federal business deduction.",
     readTime: "7 min read",
     publishedAt: "2026-12-22",
     updatedAt: "2026-12-25",
     keywords: [
       "Utah PTET election 2026",
-      "Utah SALT Parity Act",
+      "Utah Code 59-10-1403.2 PTET",
       "Utah pass-through entity tax workaround",
-      "SALT cap phase-down 500000",
+      "SALT cap phase-down 505000",
       "Utah S-Corp state tax deduction",
     ],
     authorId: "david-young",
@@ -60,11 +60,11 @@ export const ARTICLES: Article[] = [
     body: [
       {
         type: "p",
-        html: 'For profitable <a href="/utah-tax-strategist">Utah business owners</a> operating through an S-Corporation or partnership, one of the cleanest, lowest-risk federal tax reductions available sits right in Utah state law: the <strong>Utah Pass-Through Entity Tax (PTET) election</strong> under Utah&apos;s SALT Parity Act (Utah Code §59-10-1403.2).',
+        html: 'For profitable <a href="/utah-tax-strategist">Utah business owners</a> operating through an S-Corporation or partnership, one of the cleanest, lowest-risk federal tax reductions available sits right in Utah state law: the <strong>Utah Pass-Through Entity Tax (PTET) election</strong> under Utah Code §59-10-1403.2 (enacted via 2022 HB 444).',
       },
       {
         type: "p",
-        html: 'Many owners assumed the 2025 federal tax law, which lifted the individual State and Local Tax (SALT) deduction cap from $10,000 to $40,000, eliminated the need for PTET planning. For households earning above $500,000, that assumption is costly. Above $500,000 of modified adjusted gross income, the $40,000 cap phases down sharply back toward $10,000. A properly timed Utah PTET payment bypasses the personal SALT cap <em class="serif">entirely.</em>',
+        html: 'Many owners assumed the 2025 federal tax law, which lifted the individual State and Local Tax (SALT) deduction cap from $10,000 to $40,000 for 2025 ($40,400 in 2026), eliminated the need for PTET planning. For households earning above $505,000 in 2026 ($500,000 in 2025), that assumption is costly. Above that modified adjusted gross income threshold, the higher cap phases down sharply back toward $10,000. A properly timed Utah PTET payment bypasses the personal SALT cap <em class="serif">entirely.</em>',
       },
       {
         type: "quote",
@@ -104,8 +104,8 @@ export const ARTICLES: Article[] = [
     ],
     sources: [
       'Internal Revenue Service, Notice 2020-75 (Forthcoming Regulations Regarding the Deductibility of Payments by Partnerships and S Corporations for Certain State and Local Income Taxes). <a href="https://www.irs.gov/pub/irs-drop/n-20-75.pdf" target="_blank" rel="noopener">irs.gov/pub/irs-drop/n-20-75.pdf</a>',
-      'Utah State Tax Commission, “Salt and Local Tax (SALT) Parity Act: Pass-Through Entity Tax” (Utah Code §59-10-1403.2). <a href="https://tax.utah.gov" target="_blank" rel="noopener">tax.utah.gov</a>',
-      'Tax Foundation, “FAQ: The One Big Beautiful Bill Act Tax Changes” (SALT cap &amp; $500,000 phase-down). <a href="https://taxfoundation.org/research/all/federal/one-big-beautiful-bill-act-tax-changes" target="_blank" rel="noopener">taxfoundation.org/research/all/federal/one-big-beautiful-bill-act-tax-changes</a>',
+      'Utah State Tax Commission, “SALT Report / Pass-Through Entity Tax FAQ” (Utah Code §59-10-1403.2, enacted via 2022 HB 444). <a href="https://tax.utah.gov/training/salt-faq" target="_blank" rel="noopener">tax.utah.gov/training/salt-faq</a>',
+      'Utah Legislature, Utah Code §59-10-1403.2 (Income Tax Revisions / Pass-Through Entity Tax Election). <a href="https://le.utah.gov/xcode/Title59/Chapter10/59-10-S1403.2.html" target="_blank" rel="noopener">le.utah.gov</a>',
     ],
   },
   {

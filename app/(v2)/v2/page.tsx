@@ -1,13 +1,31 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import "./v2.css";
 import V2Nav from "./components/V2Nav";
 import V2Process from "./components/V2Process";
 import V2Motion from "./components/V2Motion";
+
+export const metadata: Metadata = {
+  title: "Tax Strategy for Business Owners | Iron Bridge Solutions (v2 Preview)",
+  description:
+    "Know your tax bill before December 31, while you can still change it. Forward tax projections and year-end tax strategy for business owners.",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
+};
 
 const STRATEGIES = [
   {
     code: "01",
     title: "Real Estate & Cost Segregation",
-    desc: "Accelerate 27.5- and 39-year schedules before December 31.",
+    desc: "Pull years of building depreciation into this year before December 31.",
     href: "/strategies/real-estate-cost-seg",
   },
   {
@@ -19,19 +37,19 @@ const STRATEGIES = [
   {
     code: "03",
     title: "Entity & Compensation",
-    desc: "Align S-Corp salary, permanent 20% QBI, PTET, and cash balance plans.",
+    desc: "Set salary, entity structure, and retirement plans to work together.",
     href: "/strategies/entity-compensation",
   },
   {
     code: "04",
     title: "Energy Strategies",
-    desc: "Regulated securities-based allocations for eligible accredited investors.",
+    desc: "Energy investments with first-year deductions, for eligible accredited investors.",
     href: "/strategies/energy-strategies",
   },
   {
     code: "05",
     title: "M&A & Liquidity Events",
-    desc: "Model asset vs. stock exits and real estate carve-outs before LOI.",
+    desc: "Structure the sale before the LOI, while the tax outcome is still negotiable.",
     href: "/strategies/ma-liquidity",
   },
   {
@@ -53,13 +71,13 @@ const STEPS = [
     n: "02",
     k: "Model",
     t: "Every option, side by side",
-    d: "Tax saved, cash required, timing, and risk quantified together, never pitched as isolated tactics.",
+    d: "Tax saved, cash required, timing, and risk for each option, in one model.",
   },
   {
     n: "03",
     k: "Decide",
-    t: "The right team around the plan",
-    d: "Keep your existing CPA if that relationship works, or consolidate preparation and planning under Iron Bridge.",
+    t: "Keep your CPA, or hand it all to us",
+    d: "Work alongside your existing CPA if that relationship works, or consolidate preparation and planning under Iron Bridge.",
   },
   {
     n: "04",
@@ -107,7 +125,7 @@ const Arrow = () => (
 
 export default function V2Page() {
   return (
-    <>
+    <div className="v2-root v2-body">
       <V2Motion />
       <V2Nav />
 
@@ -135,19 +153,19 @@ export default function V2Page() {
 
         <div className="v2-wrap v2-hero-content">
           <h1 className="v2-hero-h1">
-            Know what you owe while you can still change it.
+            Know your tax bill while you can still change it.
           </h1>
           <p className="v2-hero-sub">
-            Forward tax projections and year-end execution for business owners.
+            We project your tax bill before December 31, then execute the plan
+            that lowers it.
           </p>
           <div className="v2-hero-actions">
             <Link
               href="/contact"
-              prefetch={false}
               className="v2-btn v2-btn--primary"
               data-v2-magnet=""
             >
-              Request a Review
+              Get a Free Tax Review
               <Arrow />
             </Link>
             <a
@@ -214,8 +232,8 @@ export default function V2Page() {
               Most owners learn their tax bill in April, when nothing can
               change.{" "}
               <span>
-                We model yours before December 31, alongside the CPA you trust
-                or as one integrated team.
+                We model yours before December 31, alongside your CPA or as
+                your whole tax team.
               </span>
             </p>
 
@@ -225,23 +243,22 @@ export default function V2Page() {
               <div className="v2-tri-item" data-v2-anim="wipe" style={{ ["--d" as string]: "0ms" }}>
                 <h3>Reduce</h3>
                 <p>
-                  Capture every statutory deduction across entities, real
-                  estate, and qualified plans while the year is still open.
+                  Cut this year&apos;s bill with entity, real estate, and
+                  retirement moves that must happen before December 31.
                 </p>
               </div>
               <div className="v2-tri-item" data-v2-anim="wipe" style={{ ["--d" as string]: "70ms" }}>
                 <h3>Compound</h3>
                 <p>
-                  Redirect tax dollars into cash-flowing assets that build net
-                  worth instead of exiting to the Treasury.
+                  Put what you save into assets that pay you, not into a check
+                  to the IRS.
                 </p>
               </div>
               <div className="v2-tri-item" data-v2-anim="wipe" style={{ ["--d" as string]: "140ms" }}>
                 <h3>Diversify</h3>
                 <p>
-                  Build durable wealth across real estate, energy, and
-                  securities so your net worth isn&apos;t trapped in one
-                  company.
+                  Most of your net worth sits in one company. Build durable
+                  wealth outside it across real estate, energy, and securities.
                 </p>
               </div>
             </div>
@@ -302,14 +319,21 @@ export default function V2Page() {
             </div>
 
             {/* Precision architectural tax-reduction gauge */}
-            <div className="v2-gauge" data-v2-anim="gauge" aria-label="64.6 percent tax liability reduced">
+            <div
+              className="v2-gauge"
+              role="img"
+              data-v2-anim="gauge"
+              aria-label="64.6 percent year-one tax reduced from $1,208,131 to $427,193"
+            >
               <div className="v2-gauge-track">
                 <div className="v2-gauge-remaining" />
                 <div className="v2-gauge-saved" />
               </div>
               <div className="v2-gauge-legend">
                 <span>Remaining tax · 35.4% ($427,193)</span>
-                <span className="v2-gauge-legend-iron">Tax eliminated · 64.6% ($780,938)</span>
+                <span className="v2-gauge-legend-iron">
+                  Year-one tax reduced · 64.6% ($780,938)
+                </span>
               </div>
             </div>
 
@@ -362,7 +386,7 @@ export default function V2Page() {
                 Actual engagement, anonymized. Results depend on individual
                 facts and do not guarantee future outcomes.
               </span>
-              <Link href="/case-study" prefetch={false} className="v2-inline-link">
+              <Link href="/case-study" className="v2-inline-link">
                 Read full case study
                 <Arrow />
               </Link>
@@ -375,9 +399,9 @@ export default function V2Page() {
           <div className="v2-wrap">
             <div className="v2-list-head">
               <h2 className="v2-h2" data-v2-anim="wipe">
-                Six ways we move the number.
+                Six tax strategies, modeled in one projection.
               </h2>
-              <Link href="/strategies" prefetch={false} className="v2-inline-link">
+              <Link href="/strategies" className="v2-inline-link">
                 Explore all strategies
                 <Arrow />
               </Link>
@@ -388,7 +412,6 @@ export default function V2Page() {
                 <Link
                   key={s.href}
                   href={s.href}
-                  prefetch={false}
                   className="v2-row"
                   data-v2-spot=""
                 >
@@ -409,7 +432,10 @@ export default function V2Page() {
         </section>
 
         {/* ─── Preserved Pinned Horizontal-Step Scroll Process ──────── */}
-        <section className="v2-process-sec" id="process">
+        <section className="v2-process-sec" id="process" aria-labelledby="v2-process-heading">
+          <h2 id="v2-process-heading" className="sr-only">
+            Four-step tax projection and execution process
+          </h2>
           <V2Process steps={STEPS} />
         </section>
 
@@ -418,13 +444,13 @@ export default function V2Page() {
             <div className="v2-tools-strip">
               <span>Want to rough out your own numbers first?</span>
               <div className="v2-tools-strip-links">
-                <Link href="/tools/tax-projection" prefetch={false} className="v2-inline-link">
+                <Link href="/tools/tax-projection" className="v2-inline-link">
                   Tax Projection
                 </Link>
-                <Link href="/tools/entity-comparator" prefetch={false} className="v2-inline-link">
+                <Link href="/tools/entity-comparator" className="v2-inline-link">
                   Entity Comparator
                 </Link>
-                <Link href="/tools/cash-flow-runway" prefetch={false} className="v2-inline-link">
+                <Link href="/tools/cash-flow-runway" className="v2-inline-link">
                   Cash Flow Runway
                 </Link>
               </div>
@@ -439,7 +465,7 @@ export default function V2Page() {
               <h2 className="v2-h2" data-v2-anim="wipe">
                 Operators first.
               </h2>
-              <Link href="/team" prefetch={false} className="v2-inline-link">
+              <Link href="/team" className="v2-inline-link">
                 Meet the full team
                 <Arrow />
               </Link>
@@ -453,6 +479,7 @@ export default function V2Page() {
                     alt="David Young, MBA"
                     width={560}
                     height={840}
+                    fetchPriority="low"
                     decoding="async"
                   />
                 </div>
@@ -460,7 +487,7 @@ export default function V2Page() {
                   <h3 className="v2-partner-name">David Young, MBA</h3>
                   <div className="v2-partner-role">Managing Partner</div>
                   <p className="v2-partner-bio">
-                    Underwrote $600M+ in commercial loans, advised on U.S. Air
+                    Underwrote $600M+ in commercial loans, worked on U.S. Air
                     Force acquisitions, scaled an energy company past $75M in
                     sales, and develops real estate.
                   </p>
@@ -484,6 +511,7 @@ export default function V2Page() {
                     alt="David Edwards, MBA"
                     width={560}
                     height={840}
+                    fetchPriority="low"
                     decoding="async"
                   />
                 </div>
@@ -513,7 +541,8 @@ export default function V2Page() {
               <figure className="v2-quote">
                 <blockquote>
                   “We now have peace of mind knowing what is to come for future
-                  tax payments, and how to invest in ourselves and our future.”
+                  tax payments and the best way to stay on top of those while
+                  investing in ourselves and our future!”
                 </blockquote>
                 <figcaption>
                   <strong>Kate Jensen</strong>, Owner, Easy Emissions
@@ -522,9 +551,10 @@ export default function V2Page() {
 
               <figure className="v2-quote">
                 <blockquote>
-                  “David and David identified opportunities I would have
-                  otherwise overlooked, while keeping everything compliant and
-                  clear.”
+                  “What impressed me most was their ability to identify
+                  opportunities I would have otherwise overlooked. They
+                  explained complex tax concepts in a clear and practical way,
+                  making it easy to understand the benefits of each strategy.”
                 </blockquote>
                 <figcaption>
                   <strong>Jared Devroom</strong>, SBA Loan Officer, Mountain
@@ -550,11 +580,10 @@ export default function V2Page() {
             <div className="v2-cta-actions">
               <Link
                 href="/contact"
-                prefetch={false}
                 className="v2-btn v2-btn--primary"
                 data-v2-magnet=""
               >
-                Request Your Free Review
+                Get a Free Tax Review
                 <Arrow />
               </Link>
               <div className="v2-cta-meta">
@@ -580,41 +609,41 @@ export default function V2Page() {
                 decoding="async"
               />
               <p className="v2-footer-addr">
-                205 26th Street STE 24
+                Iron Bridge Solutions is a tax strategy firm in Ogden, Utah
+                serving business owners nationwide.
                 <br />
-                Ogden, UT 84401
+                205 26th Street STE 24, Ogden, UT 84401
               </p>
             </div>
 
             <div className="v2-footer-col">
-              <Link href="/strategies/real-estate-cost-seg" prefetch={false}>
+              <Link href="/strategies/real-estate-cost-seg">
                 Real Estate &amp; Cost Seg
               </Link>
-              <Link href="/strategies/1031-dst" prefetch={false}>1031 Exchange → DST</Link>
-              <Link href="/strategies/entity-compensation" prefetch={false}>
+              <Link href="/strategies/1031-dst">1031 Exchange → DST</Link>
+              <Link href="/strategies/entity-compensation">
                 Entity &amp; Compensation
               </Link>
-              <Link href="/strategies/energy-strategies" prefetch={false}>Energy Strategies</Link>
-              <Link href="/strategies/ma-liquidity" prefetch={false}>M&amp;A &amp; Liquidity</Link>
-              <Link href="/strategies/capital-cfo-strategy" prefetch={false}>
+              <Link href="/strategies/energy-strategies">Energy Strategies</Link>
+              <Link href="/strategies/ma-liquidity">M&amp;A &amp; Liquidity</Link>
+              <Link href="/strategies/capital-cfo-strategy">
                 Capital &amp; CFO
               </Link>
             </div>
 
             <div className="v2-footer-col">
-              <Link href="/about" prefetch={false}>About</Link>
-              <Link href="/team" prefetch={false}>Team</Link>
-              <Link href="/process" prefetch={false}>Process</Link>
-              <Link href="/case-study" prefetch={false}>Case Study</Link>
-              <Link href="/utah-tax-strategist" prefetch={false}>Utah Tax Strategist</Link>
-              <Link href="/contact" prefetch={false}>Contact</Link>
+              <Link href="/about">About</Link>
+              <Link href="/team">Team</Link>
+              <Link href="/process">Process</Link>
+              <Link href="/case-study">Case Study</Link>
+              <Link href="/utah-tax-strategist">Utah Tax Strategist</Link>
+              <Link href="/contact">Contact</Link>
             </div>
 
             <div className="v2-footer-col">
-              <Link href="/articles" prefetch={false}>Articles</Link>
-              <Link href="/glossary" prefetch={false}>Tax Glossary</Link>
-              <Link href="/tools" prefetch={false}>Calculators</Link>
-              <Link href="/" prefetch={false}>Live Site (/)</Link>
+              <Link href="/articles">Articles</Link>
+              <Link href="/glossary">Tax Glossary</Link>
+              <Link href="/tools">Calculators</Link>
             </div>
           </div>
 
@@ -633,14 +662,14 @@ export default function V2Page() {
             <div className="v2-legal-row">
               <span>© 2026 Iron Bridge Solutions</span>
               <span className="v2-legal-links">
-                <Link href="/privacy" prefetch={false}>Privacy</Link>
-                <Link href="/terms" prefetch={false}>Terms</Link>
-                <Link href="/accessibility" prefetch={false}>Accessibility</Link>
+                <Link href="/privacy">Privacy</Link>
+                <Link href="/terms">Terms</Link>
+                <Link href="/accessibility">Accessibility</Link>
               </span>
             </div>
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

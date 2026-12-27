@@ -5,7 +5,7 @@ import { TaxProjectionCalc } from "../../components/Calculators";
 import { buildPageMetadata, webAppJsonLd } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Forward Tax Projection Calculator & Planning Timeline",
+  title: "Forward Tax Projection Calculator",
   description:
     "Estimate your projected business tax liability and see how available tax savings decay each month you wait before December 31. Free, browser-only interactive calculator.",
   path: "/tools/tax-projection",

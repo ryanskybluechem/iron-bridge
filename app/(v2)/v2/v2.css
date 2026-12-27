@@ -5,29 +5,19 @@
    radically tight copy, and unmistakable executive restraint.
    ─────────────────────────────────────────────────────────────────────────── */
 
-:root {
+.v2-root {
   --bg: #08090b;
   --surface: #0e1014;
   --surface-2: #14171d;
   --text: #f2efe9;
-  --text-2: #a0a5b0;
-  --text-3: #686d78;
+  --text-2: #a8adb8;
+  --text-3: #8d93a0;
   --line: rgba(242, 239, 233, 0.1);
   --line-strong: rgba(242, 239, 233, 0.22);
-  --iron: #b86646;       /* drawn directly from the bridge steel */
+  --iron: #b86646;
   --iron-hover: #c97554;
-  --sans: var(--font-v2-sans), "Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  background: var(--bg);
+  --sans: var(--font-inter-tight), "Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  min-height: 100vh;
 }
 
 .v2-body {
@@ -1072,18 +1062,18 @@ a.v2-row:hover .v2-row-arrow {
   border-bottom: 1px solid var(--line);
 }
 
-.nh-track {
+.v2-root .nh-track {
   position: relative;
   height: 320vh;
   background: var(--bg);
   color: var(--text);
 }
 
-.nh-track--static {
+.v2-root .nh-track--static {
   height: auto;
 }
 
-.nh-stage {
+.v2-root .nh-stage {
   position: sticky;
   top: 0;
   height: 100vh;
@@ -1092,7 +1082,7 @@ a.v2-row:hover .v2-row-arrow {
   align-items: center;
 }
 
-.nh-track--static .nh-stage {
+.v2-root .nh-track--static .nh-stage {
   position: static;
   height: auto;
   display: flex;
@@ -1100,7 +1090,7 @@ a.v2-row:hover .v2-row-arrow {
   padding: 80px 0;
 }
 
-.nh-shader {
+.v2-root .nh-shader {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -1108,13 +1098,13 @@ a.v2-row:hover .v2-row-arrow {
   opacity: 0.72;
 }
 
-.nh-shader canvas {
+.v2-root .nh-shader canvas {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-.nh-slides {
+.v2-root .nh-slides {
   position: relative;
   z-index: 2;
   display: flex;
@@ -1128,17 +1118,17 @@ a.v2-row:hover .v2-row-arrow {
   width: 100%;
 }
 
-.nh-slide-stack {
+.v2-root .nh-slide-stack {
   display: grid;
   width: 100%;
   justify-items: start;
 }
 
-.nh-lead {
+.v2-root .nh-lead {
   margin-bottom: 28px;
 }
 
-.nh-step {
+.v2-root .nh-step {
   display: flex;
   align-items: baseline;
   gap: 0.28em;
@@ -1149,7 +1139,7 @@ a.v2-row:hover .v2-row-arrow {
   color: var(--text);
 }
 
-.nh-roll {
+.v2-root .nh-roll {
   display: inline-block;
   overflow: hidden;
   height: 1em;
@@ -1157,7 +1147,7 @@ a.v2-row:hover .v2-row-arrow {
   vertical-align: baseline;
 }
 
-.nh-roll-track {
+.v2-root .nh-roll-track {
   display: flex;
   flex-direction: column;
   transform: translate3d(0, calc(var(--i, 0) * -1em), 0);
@@ -1165,19 +1155,19 @@ a.v2-row:hover .v2-row-arrow {
   will-change: transform;
 }
 
-.nh-roll-item {
+.v2-root .nh-roll-item {
   height: 1em;
   line-height: 1;
   display: block;
   white-space: nowrap;
 }
 
-.nh-roll--num,
-.nh-step-word--num {
+.v2-root .nh-roll--num,
+.v2-root .nh-step-word--num {
   color: var(--iron-hover);
 }
 
-.nh-roll--key {
+.v2-root .nh-roll--key {
   margin-top: 10px;
   height: 1.35em;
   font-size: 14px;
@@ -1185,17 +1175,17 @@ a.v2-row:hover .v2-row-arrow {
   color: var(--text-2);
 }
 
-.nh-roll--key .nh-roll-item {
+.v2-root .nh-roll--key .nh-roll-item {
   height: 1.35em;
   line-height: 1.35em;
 }
 
-.nh-roll--key .nh-roll-track {
+.v2-root .nh-roll--key .nh-roll-track {
   transform: translate3d(0, calc(var(--i, 0) * -1.35em), 0);
   transition-delay: 80ms;
 }
 
-.sr-only {
+.v2-root .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1207,12 +1197,12 @@ a.v2-row:hover .v2-row-arrow {
   border: 0;
 }
 
-.nh-push-viewport {
+.v2-root .nh-push-viewport {
   width: 100%;
   overflow: hidden;
 }
 
-.nh-push-rail {
+.v2-root .nh-push-rail {
   display: flex;
   width: 100%;
   transform: translate3d(calc(var(--i, 0) * -100%), 0, 0);
@@ -1220,14 +1210,14 @@ a.v2-row:hover .v2-row-arrow {
   will-change: transform;
 }
 
-.nh-track--static .nh-push-rail {
+.v2-root .nh-track--static .nh-push-rail {
   display: flex;
   flex-direction: column;
   gap: 56px;
   transform: none;
 }
 
-.nh-push-slide {
+.v2-root .nh-push-slide {
   flex: 0 0 100%;
   width: 100%;
   padding-right: 48px;
@@ -1235,12 +1225,12 @@ a.v2-row:hover .v2-row-arrow {
   transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nh-push-slide--active,
-.nh-track--static .nh-push-slide {
+.v2-root .nh-push-slide--active,
+.v2-root .nh-track--static .nh-push-slide {
   opacity: 1;
 }
 
-.nh-slide-title {
+.v2-root .nh-slide-title {
   font-size: clamp(40px, 6.4vw, 96px);
   line-height: 0.98;
   letter-spacing: -0.036em;
@@ -1250,7 +1240,7 @@ a.v2-row:hover .v2-row-arrow {
   color: var(--text);
 }
 
-.nh-slide-desc {
+.v2-root .nh-slide-desc {
   margin-top: 28px;
   font-size: clamp(17px, 1.4vw, 20px);
   color: var(--text-2);
@@ -1258,7 +1248,7 @@ a.v2-row:hover .v2-row-arrow {
   max-width: 50ch;
 }
 
-.nh-progress {
+.v2-root .nh-progress {
   position: absolute;
   bottom: 48px;
   left: 50%;
@@ -1272,17 +1262,17 @@ a.v2-row:hover .v2-row-arrow {
   font-variant-numeric: tabular-nums;
 }
 
-.nh-track--static .nh-progress {
+.v2-root .nh-track--static .nh-progress {
   display: none;
 }
 
-.nh-progress-group {
+.v2-root .nh-progress-group {
   display: flex;
   align-items: center;
   gap: 18px;
 }
 
-.nh-progress-num {
+.v2-root .nh-progress-num {
   position: relative;
   background: transparent;
   border: none;
@@ -1294,11 +1284,11 @@ a.v2-row:hover .v2-row-arrow {
   transition: color 0.35s ease;
 }
 
-.nh-progress-num:hover {
+.v2-root .nh-progress-num:hover {
   color: var(--text);
 }
 
-.nh-progress-num::after {
+.v2-root .nh-progress-num::after {
   content: "";
   position: absolute;
   left: 0;
@@ -1311,21 +1301,21 @@ a.v2-row:hover .v2-row-arrow {
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nh-progress-num--on {
+.v2-root .nh-progress-num--on {
   color: var(--iron-hover);
 }
 
-.nh-progress-num--on::after {
+.v2-root .nh-progress-num--on::after {
   transform: scaleX(1);
 }
 
-.nh-progress-dots {
+.v2-root .nh-progress-dots {
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
 
-.nh-progress-dot {
+.v2-root .nh-progress-dot {
   width: 4px;
   height: 4px;
   border-radius: 50%;
@@ -1635,4 +1625,10 @@ a.v2-row:hover .v2-row-arrow {
   .v2-footer-top {
     grid-template-columns: 1fr;
   }
+}
+
+.v2-root a:focus-visible,
+.v2-root button:focus-visible {
+  outline: 2px solid var(--iron-hover);
+  outline-offset: 3px;
 }

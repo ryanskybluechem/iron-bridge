@@ -6,7 +6,9 @@ import "./globals.css";
 import SmoothScroll from "./components/SmoothScroll";
 import GridPointer from "./components/GridPointer";
 import PagePushTransition from "../components/PagePushTransition";
-import { OG_IMAGE_URL, SITE_NAME, SITE_URL } from "./lib/seo";
+import { OG_IMAGE_URL, SITE_NAME, SITE_URL, organizationGraph } from "./lib/seo";
+
+const GLOBAL_ORG_JSONLD = organizationGraph();
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -27,11 +29,11 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Iron Bridge Solutions | Proactive Tax Strategy for Business Owners",
+    default: "Tax Strategy for Business Owners | Iron Bridge Solutions",
     template: "%s | Iron Bridge Solutions",
   },
   description:
-    "Know what you owe while you can still change it. Iron Bridge Solutions in Ogden, Utah builds forward tax projections before December 31 and models real estate, 1031 DST, entity, energy, and M&A strategies for business owners nationwide.",
+    "Know your tax bill before December 31, while you can still change it. Forward tax projections and year-end tax strategy for business owners. Ogden, Utah.",
   keywords: [
     "proactive tax strategy",
     "forward tax projection",
@@ -138,6 +140,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <PagePushTransition />
         <SmoothScroll />
         <GridPointer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(GLOBAL_ORG_JSONLD) }}
+        />
         {children}
       </body>
     </html>

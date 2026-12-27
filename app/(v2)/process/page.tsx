@@ -6,7 +6,7 @@ import MaskReveal from "../components/MaskReveal";
 import { buildPageMetadata, howToJsonLd } from "../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "4-Step Forward Tax Projection & Execution Process",
+  title: "4-Step Tax Projection & Execution Process",
   description:
     "How Iron Bridge Solutions reduces business owner tax bills before December 31: Project liability, Model every strategy side by side, Decide the right CPA team, and Execute.",
   path: "/process",

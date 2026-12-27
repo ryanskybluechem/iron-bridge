@@ -5,7 +5,7 @@ import { RunwayCalc } from "../../components/Calculators";
 import { buildPageMetadata, webAppJsonLd } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "24-Month Business Cash Flow Runway Calculator",
+  title: "Cash Flow Runway Calculator",
   description:
     "Model 24 months of business cash balance, cash runway, and break-even month from cash on hand, monthly revenue, burn rate, and growth. Free browser-based CFO tool.",
   path: "/tools/cash-flow-runway",

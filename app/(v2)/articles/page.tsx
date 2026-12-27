@@ -6,7 +6,7 @@ import { ARTICLES, formatDate } from "./data";
 import { buildPageMetadata, ORG_ID, SITE_URL } from "../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Business Tax Strategy Articles, Guides & CFO Frameworks",
+  title: "Tax Strategy Articles & Guides",
   description:
     "Plain-English guides on forward tax projections, cost segregation, 100% bonus depreciation, 1031 DST exchanges, S-Corp compensation, cash flow, and M&A tax planning from Iron Bridge Solutions.",
   path: "/articles",

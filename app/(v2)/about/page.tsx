@@ -4,7 +4,7 @@ import { Subpage, SpSection, SpProse, SpFacts, SpCta } from "../components/Subpa
 import { buildPageMetadata, ORG_ID, SITE_URL } from "../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Us | Proactive Tax Strategy Firm in Ogden, Utah",
+  title: "About Iron Bridge | Ogden, Utah",
   description:
     "Iron Bridge Solutions is a proactive tax strategy and financial planning firm in Ogden, Utah helping business owners nationwide build forward tax projections and execute before December 31.",
   path: "/about",

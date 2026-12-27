@@ -6,7 +6,7 @@ import FAQ from "../../components/FAQ";
 import { buildPageMetadata, faqJsonLd, serviceJsonLd, type FaqItem } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "M&A & Business Sale Tax Planning Strategies",
+  title: "M&A & Business Exit Tax Planning",
   description:
     "Model asset vs. stock sale tax outcomes, real estate carve-outs, 1031 exchanges, installment structures, and reinvestment options before your Letter of Intent or business sale closes.",
   path: "/strategies/ma-liquidity",

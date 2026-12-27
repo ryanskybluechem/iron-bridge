@@ -19,7 +19,7 @@ import {
 } from "../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Utah Tax Strategist for Business Owners | Ogden & Salt Lake City",
+  title: "Utah Tax Strategist | Ogden & Salt Lake City",
   description:
     "Proactive tax strategy, forward projections, Utah PTET SALT cap planning, cost segregation, and 1031 DST guidance from Iron Bridge Solutions in Ogden, Utah, serving the Wasatch Front, Salt Lake City, and Mountain West.",
   path: "/utah-tax-strategist",
@@ -40,7 +40,7 @@ const utahFaqs: FaqItem[] = [
   },
   {
     q: "How does the Utah Pass-Through Entity Tax (PTET) election help business owners?",
-    a: "Under Utah's Salt and Local Tax (SALT) Parity Act (Utah Code §59-10-1403.2), qualifying Utah S-Corporations and partnerships can elect to pay Utah state income tax at the entity level, creating a federal business deduction that bypasses the individual federal SALT cap, especially valuable for owners above the $500,000 SALT phase-down threshold.",
+    a: "Under Utah Code §59-10-1403.2 (enacted via 2022 HB 444), qualifying Utah S-Corporations and partnerships can elect to pay Utah state income tax at the entity level, creating a federal business deduction that bypasses the individual federal SALT cap, especially valuable for owners above the $505,000 SALT phase-down threshold in 2026.",
   },
   {
     q: "Can Iron Bridge work alongside my existing Utah CPA?",

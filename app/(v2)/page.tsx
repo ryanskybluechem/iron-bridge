@@ -17,10 +17,10 @@ import { ARTICLES } from "./articles/data";
 import { buildPageMetadata, faqJsonLd, HOMEPAGE_FAQ, organizationGraph } from "./lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Iron Bridge Solutions | Proactive Tax Strategy for Business Owners",
+  title: "Tax Strategy for Business Owners | Iron Bridge Solutions",
   absoluteTitle: true,
   description:
-    "Know what you owe while you can still change it. Iron Bridge Solutions in Ogden, Utah builds forward tax projections before December 31 and models real estate, cost segregation, 1031 DST, entity, energy, and M&A strategies nationwide.",
+    "Know your tax bill before December 31, while you can still change it. Forward tax projections and year-end tax strategy for business owners. Ogden, Utah.",
   path: "/",
   keywords: [
     "proactive tax strategy",
@@ -226,9 +226,9 @@ export default function Page() {
               </div>
 
               <h1 className="hero-title">
-                Want to pay less in taxes?
+                Know your tax bill while there&apos;s
                 <br />
-                <em className="serif">Let&apos;s talk.</em>
+                <em className="serif">still time to change it.</em>
               </h1>
 
               <p className="hero-sub">

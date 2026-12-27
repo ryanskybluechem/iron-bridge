@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 const STACK_KEY = "ib_nav_stack_v1";
 const DIR_KEY = "ib_nav_dir_v1";
 
 type PushDir = "forward" | "back";
+
+interface ViewTransitionLike {
+  skipTransition?: () => void;
+}
 
 function readStack(): string[] {
   try {
@@ -46,7 +50,6 @@ function inferDirection(currentPath: string, nextPath: string): PushDir {
     return "back";
   }
 
-  // Navigating up to home or preview root from a deeper subpage reads as back
   if (
     (nextPath === "/" || nextPath === "/v2") &&
     currentPath !== "/" &&
@@ -57,28 +60,67 @@ function inferDirection(currentPath: string, nextPath: string): PushDir {
   }
 
   const nextStack =
-    stack[stack.length - 1] === currentPath ? [...stack, nextPath] : [currentPath, nextPath];
+    stack[stack.length - 1] === currentPath
+      ? [...stack, nextPath]
+      : [currentPath, nextPath];
   writeStack(nextStack);
   return "forward";
 }
 
+function parseInternalHref(anchor: HTMLAnchorElement): URL | null {
+  if (anchor.target && anchor.target !== "_self") return null;
+  if (anchor.hasAttribute("download")) return null;
+  const rawHref = anchor.getAttribute("href") || "";
+  if (
+    !rawHref ||
+    rawHref.startsWith("#") ||
+    rawHref.startsWith("mailto:") ||
+    rawHref.startsWith("tel:")
+  ) {
+    return null;
+  }
+  try {
+    const url = new URL(anchor.href, window.location.href);
+    if (url.origin !== window.location.origin) return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Directional page-push transition controller.
- * - Forward navigation pushes the outgoing page left; incoming enters from right.
- * - Backward navigation pushes the outgoing page right; previous enters from left.
- * Supports both Next.js App Router SPA transitions (document.startViewTransition)
- * and Cross-Document View Transitions between separate root layouts (/v2 <-> /strategies etc.).
+ * Ultra-snappy directional page-push transition controller.
+ * - Prefetches destination routes on pointerenter / touchstart / focusin so
+ *   clicks resolve in a single frame from RAM.
+ * - Commits View Transitions synchronously in useLayoutEffect (zero rAF lag).
+ * - If a cold uncached route exceeds 140ms, skips the transition cleanly via
+ *   skipTransition() so the UI never freezes or plays a fake slide.
+ * - Forward pushes left; backward pushes right.
  */
 export default function PagePushTransition() {
   const pathname = usePathname();
   const router = useRouter();
   const resolveRef = useRef<(() => void) | null>(null);
   const pathnameRef = useRef(pathname);
+  const prefetchedRef = useRef<Set<string>>(new Set());
 
-  useEffect(() => {
+  // Resolve active View Transition synchronously when React commits the new route
+  useLayoutEffect(() => {
+    const prevPath = pathnameRef.current;
     pathnameRef.current = pathname;
 
-    // Seed stack on initial load
+    if (prevPath !== pathname && !window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    }
+
+    if (resolveRef.current) {
+      const done = resolveRef.current;
+      resolveRef.current = null;
+      done();
+    }
+  }, [pathname]);
+
+  useEffect(() => {
     const stack = readStack();
     if (stack.length === 0) {
       writeStack([pathname]);
@@ -90,76 +132,51 @@ export default function PagePushTransition() {
         writeStack([...stack, pathname]);
       }
     }
-
-    // Commit any active SPA View Transition now that React rendered the new pathname
-    if (resolveRef.current) {
-      const done = resolveRef.current;
-      resolveRef.current = null;
-      requestAnimationFrame(() => done());
-    }
   }, [pathname]);
 
   useEffect(() => {
+    const warmLink = (target: EventTarget | null) => {
+      const anchor = (target as Element | null)?.closest?.(
+        "a[href]"
+      ) as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const url = parseInternalHref(anchor);
+      if (!url || url.pathname === pathnameRef.current) return;
+      const dest = `${url.pathname}${url.search}`;
+      if (prefetchedRef.current.has(dest)) return;
+      prefetchedRef.current.add(dest);
+      try {
+        router.prefetch(dest);
+      } catch {
+        // ignore prefetch errors
+      }
+    };
+
+    const onPointerEnter = (e: Event) => warmLink(e.target);
+    const onTouchStart = (e: Event) => warmLink(e.target);
+    const onFocusIn = (e: Event) => warmLink(e.target);
+
+    document.addEventListener("pointerenter", onPointerEnter, {
+      capture: true,
+      passive: true,
+    });
+    document.addEventListener("touchstart", onTouchStart, {
+      capture: true,
+      passive: true,
+    });
+    document.addEventListener("focusin", onFocusIn, {
+      capture: true,
+      passive: true,
+    });
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    const applyActivationDir = (activation?: {
-      navigationType?: string;
-      from?: { index?: number };
-      entry?: { index?: number };
-    }) => {
-      if (activation?.navigationType === "traverse") {
-        const fromIdx = activation.from?.index ?? 0;
-        const toIdx = activation.entry?.index ?? 0;
-        setDirection(toIdx < fromIdx ? "back" : "forward");
-        return true;
-      }
-      return false;
-    };
-
-    // Set direction on outgoing document during cross-document transitions (e.g. browser Back)
-    const onPageSwap = (event: Event) => {
-      try {
-        const swapEvent = event as Event & {
-          activation?: {
-            navigationType?: string;
-            from?: { index?: number };
-            entry?: { index?: number };
-          };
-        };
-        applyActivationDir(swapEvent.activation);
-      } catch {
-        // ignore
-      }
-    };
-
-    // Restore direction on cross-document arrival (e.g. /v2 <-> /strategies)
-    const onPageReveal = () => {
-      try {
-        const nav = (window as unknown as {
-          navigation?: {
-            activation?: {
-              navigationType?: string;
-              from?: { index?: number };
-              entry?: { index?: number };
-            };
-          };
-        }).navigation;
-
-        if (applyActivationDir(nav?.activation)) return;
-
-        const stored = sessionStorage.getItem(DIR_KEY) as PushDir | null;
-        if (stored === "back" || stored === "forward") {
-          document.documentElement.dataset.pushDir = stored;
-        }
-      } catch {
-        // ignore
-      }
-    };
-
-    onPageReveal();
-    window.addEventListener("pageswap", onPageSwap);
-    window.addEventListener("pagereveal", onPageReveal);
+    if (reduced) {
+      return () => {
+        document.removeEventListener("pointerenter", onPointerEnter, true);
+        document.removeEventListener("touchstart", onTouchStart, true);
+        document.removeEventListener("focusin", onFocusIn, true);
+      };
+    }
 
     const onPopState = () => {
       const nextPath = window.location.pathname;
@@ -183,58 +200,53 @@ export default function PagePushTransition() {
       const target = e.target as Element | null;
       const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!anchor) return;
-      if (anchor.target && anchor.target !== "_self") return;
-      if (anchor.hasAttribute("download")) return;
 
-      const rawHref = anchor.getAttribute("href") || "";
-      if (
-        !rawHref ||
-        rawHref.startsWith("#") ||
-        rawHref.startsWith("mailto:") ||
-        rawHref.startsWith("tel:")
-      ) {
-        return;
-      }
-
-      let url: URL;
-      try {
-        url = new URL(anchor.href, window.location.href);
-      } catch {
-        return;
-      }
-      if (url.origin !== window.location.origin) return;
-      if (url.pathname === pathnameRef.current) return;
+      const url = parseInternalHref(anchor);
+      if (!url || url.pathname === pathnameRef.current) return;
 
       const dir = inferDirection(pathnameRef.current, url.pathname);
       setDirection(dir);
 
-      // Crossing between root layouts (/v2 <-> live site) uses native Cross-Document View Transition.
-      const currIsV2 = pathnameRef.current === "/v2";
-      const nextIsV2 = url.pathname === "/v2";
-      if (currIsV2 !== nextIsV2) {
-        return;
-      }
-
       const doc = document as Document & {
-        startViewTransition?: (cb: () => void | Promise<void>) => unknown;
+        startViewTransition?: (cb: () => void | Promise<void>) => ViewTransitionLike;
       };
       if (typeof doc.startViewTransition !== "function") return;
 
       e.preventDefault();
       const dest = `${url.pathname}${url.search}${url.hash}`;
 
-      doc.startViewTransition(
+      let vt: ViewTransitionLike | undefined;
+      let settled = false;
+      let timer = 0;
+
+      const finish = (timedOut: boolean) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        if (resolveRef.current === onCommit) {
+          resolveRef.current = null;
+        }
+        if (timedOut) {
+          try {
+            vt?.skipTransition?.();
+          } catch {
+            // ignore
+          }
+        }
+        resolveFn?.();
+      };
+
+      let resolveFn: (() => void) | null = null;
+      const onCommit = () => finish(false);
+
+      vt = doc.startViewTransition(
         () =>
           new Promise<void>((resolve) => {
-            let settled = false;
-            const finish = () => {
-              if (settled) return;
-              settled = true;
-              resolve();
-            };
-            resolveRef.current = finish;
-            // Safety fallback so a transition can never stall
-            window.setTimeout(finish, 360);
+            resolveFn = resolve;
+            resolveRef.current = onCommit;
+            // If a cold uncached route takes >140ms, skip the animation instead
+            // of freezing the old page or playing a fake slide.
+            timer = window.setTimeout(() => finish(true), 140);
             router.push(dest);
           })
       );
@@ -242,8 +254,9 @@ export default function PagePushTransition() {
 
     document.addEventListener("click", onClick, true);
     return () => {
-      window.removeEventListener("pageswap", onPageSwap);
-      window.removeEventListener("pagereveal", onPageReveal);
+      document.removeEventListener("pointerenter", onPointerEnter, true);
+      document.removeEventListener("touchstart", onTouchStart, true);
+      document.removeEventListener("focusin", onFocusIn, true);
       window.removeEventListener("popstate", onPopState);
       document.removeEventListener("click", onClick, true);
     };

@@ -6,7 +6,7 @@ import FAQ from "../../components/FAQ";
 import { buildPageMetadata, faqJsonLd, serviceJsonLd, type FaqItem } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Tax-Advantaged Energy Investment Strategies for Accredited Investors",
+  title: "Energy Tax Strategies for Accredited Investors",
   description:
     "How Iron Bridge evaluates regulated securities-based energy strategies for eligible accredited investors, putting suitability, licensing, and active-income deduction timing first.",
   path: "/strategies/energy-strategies",

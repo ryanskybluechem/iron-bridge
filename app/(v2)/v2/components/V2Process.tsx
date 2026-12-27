@@ -176,7 +176,6 @@ export default function V2Process({ steps }: { steps: V2ProcessStep[] }) {
                     "nh-push-slide" +
                     (activeIdx === i ? " nh-push-slide--active" : "")
                   }
-                  aria-hidden={enabled ? activeIdx !== i : undefined}
                 >
                   {!enabled ? (
                     <div className="nh-lead nh-lead--static">

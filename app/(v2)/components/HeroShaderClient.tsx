@@ -1,28 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import HeroShader, { type ShaderVariant } from "./HeroShader";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import type { ShaderVariant } from "./HeroShader";
+
+const HeroShader = dynamic(() => import("./HeroShader"), { ssr: false });
 
 const VALID = new Set<ShaderVariant>(["silk", "noir", "velvet", "iron"]);
 
 interface Props {
   intensity?: number;
-  /** Override URL-derived variant. Useful for sections like the CTA where
-   *  we want the chosen hero shader to also drive the dimmer backdrop. */
   fallback?: ShaderVariant;
 }
 
 /**
- * Reads ?shader=<variant> from the URL once on mount and renders that
- * variant. Defaults to "silk" if the param is missing or invalid. Keeps
- * the same variant for the whole page so the hero, pull quote, and CTA
- * stay visually coherent.
+ * Lazily mounts the WebGL HeroShader only when its section nears the viewport,
+ * preventing two off-screen GLSL shader compilations from stalling navigation
+ * back to the homepage.
  */
 export default function HeroShaderClient({
   intensity = 1.0,
   fallback = "silk",
 }: Props) {
   const [variant, setVariant] = useState<ShaderVariant>(fallback);
+  const [ready, setReady] = useState(false);
+  const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -34,5 +36,28 @@ export default function HeroShaderClient({
     }
   }, []);
 
-  return <HeroShader intensity={intensity} variant={variant} />;
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setReady(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setReady(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={hostRef} style={{ position: "absolute", inset: 0 }}>
+      {ready ? <HeroShader intensity={intensity} variant={variant} /> : null}
+    </div>
+  );
 }

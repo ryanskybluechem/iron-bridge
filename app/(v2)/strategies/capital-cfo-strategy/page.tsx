@@ -6,7 +6,7 @@ import FAQ from "../../components/FAQ";
 import { buildPageMetadata, faqJsonLd, serviceJsonLd, type FaqItem } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Fractional CFO, Cash Flow & Capital Tax Strategy",
+  title: "Capital & Fractional CFO Tax Strategy",
   description:
     "Align tax reduction strategies with operating cash flow, lender debt covenants, borrowing capacity, and capital allocation so a lower tax bill strengthens your business.",
   path: "/strategies/capital-cfo-strategy",
