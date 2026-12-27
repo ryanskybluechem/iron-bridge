@@ -1,8 +1,6 @@
-import Image from "next/image";
-
 /**
- * Headshot plate for team cards. The tone sets the surround behind the
- * photo so the card still reads on-brand while the image loads.
+ * Headshot plate for team cards. Uses pre-encoded static WebP assets served
+ * directly from CDN edge (zero serverless /_next/image invocations).
  */
 export default function TeamPortrait({
   src,
@@ -17,15 +15,18 @@ export default function TeamPortrait({
   tone?: "copper" | "steel" | "sand";
   priority?: boolean;
 }) {
+  const webpSrc = src.replace(/\.(jpe?g|png)$/i, ".webp");
   return (
     <div className={`team-portrait team-portrait--${tone}`}>
-      <Image
-        src={src}
+      <img
+        src={webpSrc}
         alt={`${name}, ${role} at Iron Bridge Solutions`}
-        fill
-        sizes="(max-width: 900px) 100vw, 400px"
+        width={560}
+        height={840}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
         className="team-photo"
-        priority={priority}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       />
     </div>
   );
