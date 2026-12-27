@@ -6,9 +6,8 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Iron Bridge Solutions — Institutional Design Preview (v2)",
-  description:
-    "Private unindexed institutional design preview for Iron Bridge Solutions.",
+  title: "Iron Bridge Solutions — v2 Preview",
+  description: "Unindexed design preview for Iron Bridge Solutions.",
   robots: {
     index: false,
     follow: false,
@@ -36,7 +35,7 @@ export default function PreviewRootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
           rel="stylesheet"
         />
       </head>

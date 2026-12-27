@@ -1,54 +1,60 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Wordmark from "@/app/(v2)/components/Wordmark";
 
-const NAV_ITEMS = [
-  { label: "Mandate", href: "#mandate" },
-  { label: "Practices", href: "#practices" },
+const LINKS = [
+  { label: "Strategies", href: "#strategies" },
   { label: "Case Study", href: "#case-study" },
   { label: "Process", href: "#process" },
-  { label: "Leadership", href: "#leadership" },
-  { label: "Insights", href: "#insights" },
+  { label: "Team", href: "#team" },
+  { label: "Tools", href: "/tools" },
 ];
 
 export default function V2Nav() {
   const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="v2-nav">
-      <div className="v2-container">
-        <div className="v2-nav-inner">
-          <Link
-            href="/v2"
-            className="v2-brand"
-            aria-label="Iron Bridge Solutions"
-          >
+    <header className={`v2-nav${solid ? " is-solid" : ""}`}>
+      <div className="v2-wrap">
+        <div className="v2-nav-row">
+          <Link href="/v2" className="v2-brand" aria-label="Iron Bridge Solutions">
             <Wordmark tagline={false} />
           </Link>
 
           <nav className="v2-nav-links" aria-label="Primary navigation">
-            {NAV_ITEMS.map((item) => (
-              <a key={item.href} href={item.href}>
-                {item.label}
-              </a>
-            ))}
+            {LINKS.map((item) =>
+              item.href.startsWith("/") ? (
+                <Link key={item.label} href={item.href}>
+                  {item.label}
+                </Link>
+              ) : (
+                <a key={item.label} href={item.href}>
+                  {item.label}
+                </a>
+              )
+            )}
           </nav>
 
-          <div className="v2-nav-actions">
-            <a href="tel:8013896558" className="v2-nav-phone">
-              801-389-6558
-            </a>
-            <Link href="/contact" className="v2-btn v2-btn--outline-dark">
-              Private Consultation
+          <div className="v2-nav-right">
+            <Link href="/contact" className="v2-btn v2-btn--primary v2-btn--nav">
+              Request a Review
             </Link>
           </div>
 
           <button
             type="button"
-            className="v2-nav-burger"
-            aria-label={open ? "Close navigation" : "Open navigation"}
+            className="v2-burger"
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
@@ -58,30 +64,37 @@ export default function V2Nav() {
       </div>
 
       {open ? (
-        <div className="v2-mobile-drawer">
-          <div className="v2-container">
-            <div className="v2-mobile-links">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
+        <div className="v2-drawer">
+          <div className="v2-wrap">
+            <div className="v2-drawer-links">
+              {LINKS.map((item) =>
+                item.href.startsWith("/") ? (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                )
+              )}
             </div>
-            <div className="v2-mobile-cta">
+            <div className="v2-drawer-cta">
               <Link
                 href="/contact"
-                className="v2-btn v2-btn--ivory"
+                className="v2-btn v2-btn--primary"
                 onClick={() => setOpen(false)}
               >
-                Request Confidential Review →
+                Request a Review →
               </Link>
-              <a href="tel:8013896558" className="v2-nav-phone">
-                Direct: 801-389-6558
-              </a>
             </div>
           </div>
         </div>
