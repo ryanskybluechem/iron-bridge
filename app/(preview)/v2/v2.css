@@ -28,9 +28,9 @@
   --v2-brass: #8b6539;        /* high-contrast burnished brass on light */
   --v2-brass-light: #c5a16f;  /* understated warm brass on obsidian */
 
-  --v2-serif: var(--font-v2-serif), "Newsreader", Georgia, serif;
-  --v2-sans: var(--font-v2-sans), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --v2-mono: var(--font-v2-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --v2-serif: "Newsreader", Georgia, serif;
+  --v2-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --v2-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 *, *::before, *::after {
