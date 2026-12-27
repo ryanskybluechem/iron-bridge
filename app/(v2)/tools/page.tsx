@@ -20,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
 const toolsJsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Free Business Tax & Financial Calculators — Iron Bridge Solutions",
+  name: "Free Business Tax & Financial Calculators: Iron Bridge Solutions",
   url: `${SITE_URL}/tools`,
   about: { "@id": ORG_ID },
   mainEntity: {

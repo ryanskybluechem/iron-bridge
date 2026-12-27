@@ -52,11 +52,11 @@ export const HOMEPAGE_FAQ: FaqItem[] = [
   },
   {
     q: "What kind of business owners and income levels benefit most from Iron Bridge?",
-    a: "Iron Bridge works primarily with profitable business owners, multi-entity operators, high-income executives, and real estate investors—typically at $500K+ in annual income or preparing for a major real estate sale or M&A exit—where conventional deductions are phased out and stacked, multi-layer planning creates substantial savings.",
+    a: "Iron Bridge works primarily with profitable business owners, multi-entity operators, high-income executives, and real estate investors, typically at $500K+ in annual income or preparing for a major real estate sale or M&A exit, where conventional deductions are phased out and stacked, multi-layer planning creates substantial savings.",
   },
   {
     q: "How is Iron Bridge different from a traditional CPA firm?",
-    a: "Most traditional CPA firms focus on compliance—documenting last year's numbers in March or April after the planning window has already closed. Iron Bridge starts with a forward tax projection while the year is still open, then brings tax, real estate, commercial lending, M&A, and licensed securities experience together under one roof so strategies are modeled and executed before year-end.",
+    a: "Most traditional CPA firms focus on compliance, documenting last year's numbers in March or April after the planning window has already closed. Iron Bridge starts with a forward tax projection while the year is still open, then brings tax, real estate, commercial lending, M&A, and licensed securities experience together under one roof so strategies are modeled and executed before year-end.",
   },
   {
     q: "Does Iron Bridge only work with clients in Ogden and Utah?",

@@ -22,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
 const strategiesJsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Business Tax Reduction Strategies — Iron Bridge Solutions",
+  name: "Business Tax Reduction Strategies: Iron Bridge Solutions",
   url: `${SITE_URL}/strategies`,
   description:
     "Six proactive tax and financial planning pillars modeled against a single forward tax projection before December 31.",

@@ -7,7 +7,7 @@ import { buildPageMetadata, OG_IMAGE_URL, ORG_ID, SITE_URL } from "../lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "$780K Tax Savings Case Study | Multi-Layer Business Tax Strategy",
   description:
-    "See how an anonymized Mountain West business owner (~$3.7M income, 4 entities) cut a $1,208,131 projected tax bill by $780,938—from a 39.2% to 11.5% effective rate—before December 31.",
+    "See how an anonymized Mountain West business owner (~$3.7M income, 4 entities) cut a $1,208,131 projected tax bill by $780,938, from a 39.2% to 11.5% effective rate, before December 31.",
   path: "/case-study",
   type: "article",
   publishedTime: "2026-08-28",

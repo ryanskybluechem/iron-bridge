@@ -30,7 +30,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: "When must an energy allocation be funded to count for the current tax year?",
-    a: "Subscriptions, suitability review, accreditation verification, and funding generally must clear before year-end—and quality programs often close weeks before December 31—so modeling needs to start in Q3 or early Q4.",
+    a: "Subscriptions, suitability review, accreditation verification, and funding generally must clear before year-end, and quality programs often close weeks before December 31, so modeling needs to start in Q3 or early Q4.",
   },
 ];
 

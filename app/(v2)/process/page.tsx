@@ -25,19 +25,19 @@ const processJsonLd = howToJsonLd({
   path: "/process",
   steps: [
     {
-      name: "Project — Build one forward tax projection",
+      name: "Project: Build one forward tax projection",
       text: "Combine prior returns, year-to-date financials, entity structure, and projected income into a single forward tax projection while the tax year is still open.",
     },
     {
-      name: "Model — Quantify every eligible option side by side",
-      text: "Compare eligible strategies—real estate cost segregation, 1031 DSTs, entity and compensation design, retirement plans, energy allocations, and M&A moves—on tax saved, cash required, timing, risk, and long-term economics.",
+      name: "Model: Quantify every eligible option side by side",
+      text: "Compare eligible strategies, real estate cost segregation, 1031 DSTs, entity and compensation design, retirement plans, energy allocations, and M&A moves, on tax saved, cash required, timing, risk, and long-term economics.",
     },
     {
-      name: "Decide — Align the right tax team around the plan",
+      name: "Decide: Align the right tax team around the plan",
       text: "Keep your current CPA if that relationship works (Iron Bridge coordinates directly alongside them), or transition tax preparation and planning into one integrated Iron Bridge team.",
     },
     {
-      name: "Execute — Sequence every move before December 31",
+      name: "Execute: Sequence every move before December 31",
       text: "Track funding, closings, plan adoption, and placed-in-service deadlines through year-end and deliver clean documentation directly to whoever signs the return.",
     },
   ],

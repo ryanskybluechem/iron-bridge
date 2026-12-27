@@ -8,7 +8,7 @@ import { buildPageMetadata, ORG_ID, PARTNER_SCHEMAS, SITE_URL } from "../lib/seo
 export const metadata: Metadata = buildPageMetadata({
   title: "Tax Strategists & Leadership Team | Ogden, Utah",
   description:
-    "Meet David Young, MBA and David Edwards, MBA—the managing partners leading Iron Bridge Solutions in Ogden, Utah across tax strategy, real estate, M&A, lending, and CFO advisory.",
+    "Meet David Young, MBA and David Edwards, MBA, the managing partners leading Iron Bridge Solutions in Ogden, Utah across tax strategy, real estate, M&A, lending, and CFO advisory.",
   path: "/team",
   keywords: [
     "David Young Iron Bridge Solutions",

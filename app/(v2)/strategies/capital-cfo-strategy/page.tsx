@@ -22,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
 const faqs: FaqItem[] = [
   {
     q: "How can a tax deduction hurt a business if it isn't modeled against cash flow?",
-    a: "Spending cash purely to chase a deduction—or accelerating depreciation right before seeking commercial financing—can tighten working capital, weaken EBITDA or debt-service coverage ratios, and trigger lender covenant issues. We test every tax move against your cash and credit plan first.",
+    a: "Spending cash purely to chase a deduction, or accelerating depreciation right before seeking commercial financing, can tighten working capital, weaken EBITDA or debt-service coverage ratios, and trigger lender covenant issues. We test every tax move against your cash and credit plan first.",
   },
   {
     q: "How do I decide whether to take owner distributions or reinvest in the business?",

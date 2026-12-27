@@ -16,7 +16,7 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Iron Bridge Solutions — v2 Preview",
+  title: "Iron Bridge Solutions | v2 Preview",
   description: "Unindexed design preview for Iron Bridge Solutions.",
   robots: {
     index: false,

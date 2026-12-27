@@ -6,7 +6,7 @@ import { buildPageMetadata, ORG_ID, SITE_URL } from "../lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Business Tax Strategy Glossary | Key Terms & IRS Rules",
   description:
-    "Plain-English definitions of 18 core business tax planning terms—cost segregation, 100% bonus depreciation, 1031 DST, Form 3115, Section 199A QBI, reasonable compensation, Utah PTET, and M&A deal terms.",
+    "Plain-English definitions of 18 core business tax planning terms, cost segregation, 100% bonus depreciation, 1031 DST, Form 3115, Section 199A QBI, reasonable compensation, Utah PTET, and M&A deal terms.",
   path: "/glossary",
   keywords: [
     "tax strategy glossary",
@@ -33,7 +33,7 @@ const TERMS: GlossaryEntry[] = [
     category: "Core Planning",
     term: "Forward Tax Projection",
     definition:
-      "A decision model built while the tax year is still open—combining prior returns, year-to-date financials, entity structure, and expected income—to quantify what you are on track to owe before December 31 deadlines lock in.",
+      "A decision model built while the tax year is still open, combining prior returns, year-to-date financials, entity structure, and expected income, to quantify what you are on track to owe before December 31 deadlines lock in.",
     href: "/tools/tax-projection",
     linkLabel: "Try the Tax Projection Timeline",
   },
@@ -60,7 +60,7 @@ const TERMS: GlossaryEntry[] = [
     category: "Real Estate",
     term: "Placed in Service",
     definition:
-      "The IRS milestone when property is ready and available for its specifically assigned business or rental function. Depreciation starts on the placed-in-service date—not the closing or contract date—and must occur by December 31 to count for that tax year.",
+      "The IRS milestone when property is ready and available for its specifically assigned business or rental function. Depreciation starts on the placed-in-service date, not the closing or contract date, and must occur by December 31 to count for that tax year.",
     href: "/strategies/real-estate-cost-seg",
     linkLabel: "See Placed-in-Service Rules",
   },
@@ -78,7 +78,7 @@ const TERMS: GlossaryEntry[] = [
     category: "Real Estate",
     term: "Real Estate Professional Status (REPS)",
     definition:
-      "An IRC §469(c)(7) classification for taxpayers who spend more than 750 hours per year—and more than half of their total personal services time—in real property trades or businesses, allowing qualifying rental losses to offset active income.",
+      "An IRC §469(c)(7) classification for taxpayers who spend more than 750 hours per year, and more than half of their total personal services time, in real property trades or businesses, allowing qualifying rental losses to offset active income.",
     href: "/articles/cost-segregation-bonus-depreciation-guide",
     linkLabel: "See Active vs. Passive Loss Pathways",
   },
@@ -132,7 +132,7 @@ const TERMS: GlossaryEntry[] = [
     category: "Entity & Comp",
     term: "S-Corp Reasonable Compensation",
     definition:
-      "The IRS-mandated W-2 salary an S-Corporation shareholder-employee must pay themselves for services performed before taking payroll-tax-free K-1 distributions—benchmarked against role duties, time spent, industry data, and company earnings.",
+      "The IRS-mandated W-2 salary an S-Corporation shareholder-employee must pay themselves for services performed before taking payroll-tax-free K-1 distributions, benchmarked against role duties, time spent, industry data, and company earnings.",
     href: "/articles/s-corp-reasonable-compensation-qbi-retirement",
     linkLabel: "Read S-Corp Comp, QBI & Retirement Guide",
   },
@@ -225,7 +225,7 @@ export default function GlossaryPage() {
           Tax strategy <em className="serif">glossary.</em>
         </>
       }
-      lede="Plain-English definitions of the statutory rules, deadlines, and planning vehicles we model inside forward tax projections—with links to the full strategies and calculators."
+      lede="Plain-English definitions of the statutory rules, deadlines, and planning vehicles we model inside forward tax projections, with links to the full strategies and calculators."
     >
       <SpSection>
         <div className="glossary-grid">

@@ -5,31 +5,37 @@ import V2Motion from "./components/V2Motion";
 
 const STRATEGIES = [
   {
+    code: "01",
     title: "Real Estate & Cost Segregation",
     desc: "Accelerate 27.5- and 39-year schedules before December 31.",
     href: "/strategies/real-estate-cost-seg",
   },
   {
+    code: "02",
     title: "1031 Exchange → DST",
     desc: "Defer gains inside the 45- and 180-day clocks, actively or passively.",
     href: "/strategies/1031-dst",
   },
   {
+    code: "03",
     title: "Entity & Compensation",
     desc: "Align S-Corp salary, permanent 20% QBI, PTET, and cash balance plans.",
     href: "/strategies/entity-compensation",
   },
   {
+    code: "04",
     title: "Energy Strategies",
     desc: "Regulated securities-based allocations for eligible accredited investors.",
     href: "/strategies/energy-strategies",
   },
   {
+    code: "05",
     title: "M&A & Liquidity Events",
     desc: "Model asset vs. stock exits and real estate carve-outs before LOI.",
     href: "/strategies/ma-liquidity",
   },
   {
+    code: "06",
     title: "Capital & CFO Strategy",
     desc: "Test every tax move against cash flow, credit covenants, and runway.",
     href: "/strategies/capital-cfo-strategy",
@@ -47,7 +53,7 @@ const STEPS = [
     n: "02",
     k: "Model",
     t: "Every option, side by side",
-    d: "Tax saved, cash required, timing, and risk quantified together—never pitched as isolated tactics.",
+    d: "Tax saved, cash required, timing, and risk quantified together, never pitched as isolated tactics.",
   },
   {
     n: "03",
@@ -60,6 +66,30 @@ const STEPS = [
     k: "Execute",
     t: "Carried through before Dec 31",
     d: "Implementation sequenced through year-end and delivered cleanly to whoever signs the return.",
+  },
+];
+
+const LEDGER_ROWS = [
+  {
+    layer: "Entity, Compensation & Plan Design",
+    deductions: "$80,000",
+    saved: "−$33,000",
+    remaining: "$1,175,131",
+    share: 4.2,
+  },
+  {
+    layer: "Real Estate & Cost Segregation",
+    deductions: "$1,345,000",
+    saved: "−$560,000",
+    remaining: "$615,131",
+    share: 71.7,
+  },
+  {
+    layer: "Regulated Energy Allocation",
+    deductions: "$450,000",
+    saved: "−$187,938",
+    remaining: "$427,193",
+    share: 24.1,
   },
 ];
 
@@ -81,7 +111,7 @@ export default function V2Page() {
       <V2Motion />
       <V2Nav />
 
-      {/* ─── Full-Bleed Hero Using Founder's Bridge Photo ─────────── */}
+      {/* ─── Full-Bleed Dark Moody Hero (Founder's Bridge Photo) ─── */}
       <section className="v2-hero">
         <div className="v2-hero-media">
           <picture>
@@ -111,11 +141,20 @@ export default function V2Page() {
             Forward tax projections and year-end execution for business owners.
           </p>
           <div className="v2-hero-actions">
-            <Link href="/contact" prefetch={false} className="v2-btn v2-btn--primary">
+            <Link
+              href="/contact"
+              prefetch={false}
+              className="v2-btn v2-btn--primary"
+              data-v2-magnet=""
+            >
               Request a Review
               <Arrow />
             </Link>
-            <a href="#case-study" className="v2-btn v2-btn--ghost">
+            <a
+              href="#case-study"
+              className="v2-btn v2-btn--ghost"
+              data-v2-magnet=""
+            >
               See the $780K Case Study
               <Arrow />
             </a>
@@ -124,20 +163,44 @@ export default function V2Page() {
       </section>
 
       <main>
-        {/* ─── Quiet Institutional Proof Strip ──────────────────────── */}
+        {/* ─── Quiet Institutional Proof Strip (Precision Tick-Up) ─── */}
         <section className="v2-proof" aria-label="Firm track record">
           <div className="v2-wrap">
             <div className="v2-proof-grid">
-              <div className="v2-proof-item" data-v2-reveal="" style={{ ["--d" as string]: "0ms" }}>
-                <div className="v2-proof-val">$15M+</div>
+              <div className="v2-proof-item">
+                <div
+                  className="v2-proof-val"
+                  data-v2-count="15"
+                  data-v2-prefix="$"
+                  data-v2-suffix="M+"
+                  data-v2-duration="760"
+                >
+                  $15M+
+                </div>
                 <div className="v2-proof-label">Client tax savings</div>
               </div>
-              <div className="v2-proof-item" data-v2-reveal="" style={{ ["--d" as string]: "90ms" }}>
-                <div className="v2-proof-val">$700M+</div>
+              <div className="v2-proof-item">
+                <div
+                  className="v2-proof-val"
+                  data-v2-count="700"
+                  data-v2-prefix="$"
+                  data-v2-suffix="M+"
+                  data-v2-duration="920"
+                >
+                  $700M+
+                </div>
                 <div className="v2-proof-label">Commercial loans underwritten</div>
               </div>
-              <div className="v2-proof-item" data-v2-reveal="" style={{ ["--d" as string]: "180ms" }}>
-                <div className="v2-proof-val">$150M+</div>
+              <div className="v2-proof-item">
+                <div
+                  className="v2-proof-val"
+                  data-v2-count="150"
+                  data-v2-prefix="$"
+                  data-v2-suffix="M+"
+                  data-v2-duration="840"
+                >
+                  $150M+
+                </div>
                 <div className="v2-proof-label">Capital &amp; M&amp;A advised</div>
               </div>
             </div>
@@ -147,31 +210,33 @@ export default function V2Page() {
         {/* ─── The Statement + 3 Quiet Outcomes ─────────────────────── */}
         <section className="v2-sec">
           <div className="v2-wrap">
-            <p className="v2-statement" data-v2-reveal="">
+            <p className="v2-statement" data-v2-anim="wipe">
               Most owners learn their tax bill in April, when nothing can
               change.{" "}
               <span>
-                We model yours before December 31—alongside the CPA you trust,
+                We model yours before December 31, alongside the CPA you trust
                 or as one integrated team.
               </span>
             </p>
 
-            <div className="v2-tri" data-v2-reveal="rule">
-              <div data-v2-reveal="" style={{ ["--d" as string]: "60ms" }}>
+            <div className="v2-beam" data-v2-anim="beam" aria-hidden="true" />
+
+            <div className="v2-tri">
+              <div className="v2-tri-item" data-v2-anim="wipe" style={{ ["--d" as string]: "0ms" }}>
                 <h3>Reduce</h3>
                 <p>
                   Capture every statutory deduction across entities, real
                   estate, and qualified plans while the year is still open.
                 </p>
               </div>
-              <div data-v2-reveal="" style={{ ["--d" as string]: "150ms" }}>
+              <div className="v2-tri-item" data-v2-anim="wipe" style={{ ["--d" as string]: "70ms" }}>
                 <h3>Compound</h3>
                 <p>
                   Redirect tax dollars into cash-flowing assets that build net
                   worth instead of exiting to the Treasury.
                 </p>
               </div>
-              <div data-v2-reveal="" style={{ ["--d" as string]: "240ms" }}>
+              <div className="v2-tri-item" data-v2-anim="wipe" style={{ ["--d" as string]: "140ms" }}>
                 <h3>Diversify</h3>
                 <p>
                   Build durable wealth across real estate, energy, and
@@ -183,13 +248,22 @@ export default function V2Page() {
           </div>
         </section>
 
-        {/* ─── Case Study Financial Ledger ──────────────────────────── */}
+        {/* ─── Case Study Financial Ledger + Steel Savings Gauge ────── */}
         <section className="v2-sec v2-sec--elevated" id="case-study">
           <div className="v2-wrap">
-            <div className="v2-case-top" data-v2-reveal="">
+            <div className="v2-case-top">
               <div>
                 <h2 className="v2-case-headline">
-                  $1,208,131<span className="arrow">→</span>$427,193
+                  <span>$1,208,131</span>
+                  <span className="arrow" aria-hidden="true">→</span>
+                  <span
+                    data-v2-count="427193"
+                    data-v2-start="1208131"
+                    data-v2-prefix="$"
+                    data-v2-duration="1100"
+                  >
+                    $427,193
+                  </span>
                 </h2>
                 <p className="v2-case-context">
                   Mountain West business owner · ~$3.7M income · four operating
@@ -199,15 +273,43 @@ export default function V2Page() {
 
               <div className="v2-case-summary">
                 <div>
-                  <div className="v2-case-kpi-v v2-case-kpi-v--iron">
+                  <div
+                    className="v2-case-kpi-v v2-case-kpi-v--iron"
+                    data-v2-count="780938"
+                    data-v2-prefix="$"
+                    data-v2-duration="1050"
+                  >
                     $780,938
                   </div>
                   <div className="v2-case-kpi-l">Year-one savings</div>
                 </div>
                 <div>
-                  <div className="v2-case-kpi-v">39.2% → 11.5%</div>
+                  <div className="v2-case-kpi-v">
+                    39.2% →{" "}
+                    <span
+                      data-v2-count="11.5"
+                      data-v2-start="39.2"
+                      data-v2-decimals="1"
+                      data-v2-suffix="%"
+                      data-v2-duration="1050"
+                    >
+                      11.5%
+                    </span>
+                  </div>
                   <div className="v2-case-kpi-l">Effective rate</div>
                 </div>
+              </div>
+            </div>
+
+            {/* Precision architectural tax-reduction gauge */}
+            <div className="v2-gauge" data-v2-anim="gauge" aria-label="64.6 percent tax liability reduced">
+              <div className="v2-gauge-track">
+                <div className="v2-gauge-remaining" />
+                <div className="v2-gauge-saved" />
+              </div>
+              <div className="v2-gauge-legend">
+                <span>Remaining tax · 35.4% ($427,193)</span>
+                <span className="v2-gauge-legend-iron">Tax eliminated · 64.6% ($780,938)</span>
               </div>
             </div>
 
@@ -227,25 +329,26 @@ export default function V2Page() {
                 </tr>
               </thead>
               <tbody>
-                <tr data-v2-reveal="" style={{ ["--d" as string]: "40ms" }}>
-                  <td>Entity, Compensation &amp; Plan Design</td>
-                  <td className="num muted">$80,000</td>
-                  <td className="num saved">−$33,000</td>
-                  <td className="num">$1,175,131</td>
-                </tr>
-                <tr data-v2-reveal="" style={{ ["--d" as string]: "120ms" }}>
-                  <td>Real Estate &amp; Cost Segregation</td>
-                  <td className="num muted">$1,345,000</td>
-                  <td className="num saved">−$560,000</td>
-                  <td className="num">$615,131</td>
-                </tr>
-                <tr data-v2-reveal="" style={{ ["--d" as string]: "200ms" }}>
-                  <td>Regulated Energy Allocation</td>
-                  <td className="num muted">$450,000</td>
-                  <td className="num saved">−$187,938</td>
-                  <td className="num">$427,193</td>
-                </tr>
-                <tr className="total" data-v2-reveal="" style={{ ["--d" as string]: "280ms" }}>
+                {LEDGER_ROWS.map((row, idx) => (
+                  <tr key={row.layer} className="v2-ledger-row" data-v2-spot="">
+                    <td>
+                      <div className="v2-ledger-name">{row.layer}</div>
+                      <div
+                        className="v2-ledger-bar"
+                        data-v2-anim="bar"
+                        style={{
+                          ["--share" as string]: `${row.share}%`,
+                          ["--d" as string]: `${idx * 90}ms`,
+                        }}
+                        aria-hidden="true"
+                      />
+                    </td>
+                    <td className="num muted">{row.deductions}</td>
+                    <td className="num saved">{row.saved}</td>
+                    <td className="num">{row.remaining}</td>
+                  </tr>
+                ))}
+                <tr className="total">
                   <td>Net Year-One Result</td>
                   <td className="num">$1,875,000</td>
                   <td className="num saved">−$780,938</td>
@@ -267,11 +370,13 @@ export default function V2Page() {
           </div>
         </section>
 
-        {/* ─── Six Strategies ───────────────────────────────────────── */}
+        {/* ─── Six Strategies (Pointer-Tracked Iron Spotlight Rows) ─── */}
         <section className="v2-sec" id="strategies">
           <div className="v2-wrap">
-            <div className="v2-list-head" data-v2-reveal="">
-              <h2 className="v2-h2">Six ways we move the number.</h2>
+            <div className="v2-list-head">
+              <h2 className="v2-h2" data-v2-anim="wipe">
+                Six ways we move the number.
+              </h2>
               <Link href="/strategies" prefetch={false} className="v2-inline-link">
                 Explore all strategies
                 <Arrow />
@@ -279,16 +384,20 @@ export default function V2Page() {
             </div>
 
             <div className="v2-rows">
-              {STRATEGIES.map((s, idx) => (
+              {STRATEGIES.map((s) => (
                 <Link
                   key={s.href}
                   href={s.href}
                   prefetch={false}
                   className="v2-row"
-                  data-v2-reveal=""
-                  style={{ ["--d" as string]: `${idx * 35}ms` }}
+                  data-v2-spot=""
                 >
-                  <span className="v2-row-title">{s.title}</span>
+                  <span className="v2-row-title">
+                    <span className="v2-row-code" aria-hidden="true">
+                      {s.code}
+                    </span>
+                    {s.title}
+                  </span>
                   <span className="v2-row-desc">{s.desc}</span>
                   <span className="v2-row-arrow" aria-hidden="true">
                     <Arrow />
@@ -326,8 +435,10 @@ export default function V2Page() {
         {/* ─── Leadership & Client Perspectives ─────────────────────── */}
         <section className="v2-sec" id="team">
           <div className="v2-wrap">
-            <div className="v2-list-head" data-v2-reveal="">
-              <h2 className="v2-h2">Operators first.</h2>
+            <div className="v2-list-head">
+              <h2 className="v2-h2" data-v2-anim="wipe">
+                Operators first.
+              </h2>
               <Link href="/team" prefetch={false} className="v2-inline-link">
                 Meet the full team
                 <Arrow />
@@ -335,8 +446,8 @@ export default function V2Page() {
             </div>
 
             <div className="v2-partners">
-              <article className="v2-partner" data-v2-reveal="" style={{ ["--d" as string]: "0ms" }}>
-                <div className="v2-partner-photo">
+              <article className="v2-partner">
+                <div className="v2-partner-photo" data-v2-anim="shutter">
                   <img
                     src="/team/david-young.webp"
                     alt="David Young, MBA"
@@ -362,8 +473,12 @@ export default function V2Page() {
                 </div>
               </article>
 
-              <article className="v2-partner" data-v2-reveal="" style={{ ["--d" as string]: "45ms" }}>
-                <div className="v2-partner-photo">
+              <article className="v2-partner">
+                <div
+                  className="v2-partner-photo"
+                  data-v2-anim="shutter"
+                  style={{ ["--d" as string]: "90ms" }}
+                >
                   <img
                     src="/team/david-edwards.webp"
                     alt="David Edwards, MBA"
@@ -392,25 +507,27 @@ export default function V2Page() {
               </article>
             </div>
 
+            <div className="v2-beam v2-beam--quotes" data-v2-anim="beam" aria-hidden="true" />
+
             <div className="v2-quotes">
-              <figure className="v2-quote" data-v2-reveal="" style={{ ["--d" as string]: "0ms" }}>
+              <figure className="v2-quote">
                 <blockquote>
                   “We now have peace of mind knowing what is to come for future
-                  tax payments—and how to invest in ourselves and our future.”
+                  tax payments, and how to invest in ourselves and our future.”
                 </blockquote>
                 <figcaption>
-                  <strong>Kate Jensen</strong> — Owner, Easy Emissions
+                  <strong>Kate Jensen</strong>, Owner, Easy Emissions
                 </figcaption>
               </figure>
 
-              <figure className="v2-quote" data-v2-reveal="" style={{ ["--d" as string]: "45ms" }}>
+              <figure className="v2-quote">
                 <blockquote>
                   “David and David identified opportunities I would have
                   otherwise overlooked, while keeping everything compliant and
                   clear.”
                 </blockquote>
                 <figcaption>
-                  <strong>Jared Devroom</strong> — SBA Loan Officer, Mountain
+                  <strong>Jared Devroom</strong>, SBA Loan Officer, Mountain
                   America
                 </figcaption>
               </figure>
@@ -420,16 +537,23 @@ export default function V2Page() {
 
         {/* ─── Closing Consultation Band ────────────────────────────── */}
         <section className="v2-cta">
-          <div className="v2-wrap v2-cta-inner" data-v2-reveal="">
+          <div className="v2-wrap v2-cta-inner">
             <div>
-              <h2 className="v2-h2">Start with a free tax review.</h2>
+              <h2 className="v2-h2" data-v2-anim="wipe">
+                Start with a free tax review.
+              </h2>
               <p className="v2-cta-sub">
                 We look at your numbers and tell you plainly what is still on
                 the table before December 31.
               </p>
             </div>
             <div className="v2-cta-actions">
-              <Link href="/contact" prefetch={false} className="v2-btn v2-btn--primary">
+              <Link
+                href="/contact"
+                prefetch={false}
+                className="v2-btn v2-btn--primary"
+                data-v2-magnet=""
+              >
                 Request Your Free Review
                 <Arrow />
               </Link>

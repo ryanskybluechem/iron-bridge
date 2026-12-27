@@ -23,7 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
 const faqs: FaqItem[] = [
   {
     q: "When should a business owner start M&A tax planning before a sale?",
-    a: "Ideally 12 to 24 months before going to market—and always before signing a Letter of Intent (LOI). Once an LOI locks in asset vs. equity structure, purchase price allocation, and selling entities, most high-impact tax planning levers are foreclosed.",
+    a: "Ideally 12 to 24 months before going to market, and always before signing a Letter of Intent (LOI). Once an LOI locks in asset vs. equity structure, purchase price allocation, and selling entities, most high-impact tax planning levers are foreclosed.",
   },
   {
     q: "What is the tax difference between an asset sale and a stock sale?",
@@ -31,7 +31,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: "What if the operating business owns its own real estate?",
-    a: "Real estate held inside or alongside a selling business can often be carved out of the operating sale—either retained for ongoing rental cash flow or sold separately into a 1031 exchange to defer capital gains and recapture.",
+    a: "Real estate held inside or alongside a selling business can often be carved out of the operating sale, either retained for ongoing rental cash flow or sold separately into a 1031 exchange to defer capital gains and recapture.",
   },
   {
     q: "How do earnouts, rollover equity, and installment notes affect taxes?",

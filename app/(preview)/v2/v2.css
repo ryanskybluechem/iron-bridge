@@ -1,5 +1,5 @@
 /* ───────────────────────────────────────────────────────────────────────────
-   Iron Bridge Solutions — v2 Dark Institutional Design
+   Iron Bridge Solutions | v2 Dark Institutional Design
    Built around the founder's own bridge photography, obsidian surfaces,
    iron-rust steel accent pulled from the bridge, zero eyebrow clutter,
    radically tight copy, and unmistakable executive restraint.
@@ -69,7 +69,7 @@ html {
   }
 }
 
-/* ─── Machined Tactile Buttons ───────────────────────────────────────── */
+/* ─── Machined Tactile Buttons (Magnetic Pull + Cursor Specular) ───────── */
 a.v2-btn,
 button.v2-btn {
   position: relative;
@@ -87,8 +87,9 @@ button.v2-btn {
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
   transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
     background 0.25s ease,
     border-color 0.25s ease,
     box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -109,10 +110,10 @@ button.v2-btn:hover .v2-btn-arrow {
 
 a.v2-btn:active,
 button.v2-btn:active {
-  transform: translateY(0) scale(0.985);
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(0.98);
 }
 
-/* Primary: forged iron-bronze echoing the bridge steel, machined top bevel + subtle light sweep */
+/* Primary: forged iron-bronze echoing the bridge steel + live pointer specular */
 a.v2-btn--primary,
 button.v2-btn--primary {
   background: linear-gradient(180deg, #c97654 0%, #a55436 100%);
@@ -130,36 +131,34 @@ button.v2-btn--primary::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.22) 50%,
-    transparent 80%
+  background: radial-gradient(
+    110px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 240, 230, 0.34),
+    transparent 65%
   );
-  transform: translateX(-120%);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transition: opacity 0.28s ease;
   pointer-events: none;
 }
 
 a.v2-btn--primary:hover,
 button.v2-btn--primary:hover {
   background: linear-gradient(180deg, #d6825f 0%, #b35e3e 100%);
-  border-color: rgba(255, 232, 218, 0.42);
+  border-color: rgba(255, 232, 218, 0.46);
   color: #ffffff;
-  transform: translateY(-1.5px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
     inset 0 -1px 0 rgba(0, 0, 0, 0.22),
-    0 16px 36px -10px rgba(201, 118, 84, 0.62),
+    0 16px 36px -10px rgba(201, 118, 84, 0.68),
     0 4px 12px rgba(0, 0, 0, 0.55);
 }
 
 a.v2-btn--primary:hover::before,
 button.v2-btn--primary:hover::before {
-  transform: translateX(120%);
+  opacity: 1;
 }
 
-/* Secondary ghost: smoked obsidian glass with machined specular top rim */
+/* Secondary ghost: smoked obsidian glass with pointer-tracked specular rim */
 a.v2-btn--ghost,
 button.v2-btn--ghost {
   background: rgba(14, 16, 20, 0.58);
@@ -172,15 +171,34 @@ button.v2-btn--ghost {
     0 8px 24px -12px rgba(0, 0, 0, 0.6);
 }
 
+a.v2-btn--ghost::before,
+button.v2-btn--ghost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(242, 239, 233, 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
 a.v2-btn--ghost:hover,
 button.v2-btn--ghost:hover {
-  background: rgba(242, 239, 233, 0.1);
-  border-color: rgba(242, 239, 233, 0.45);
+  background: rgba(242, 239, 233, 0.08);
+  border-color: rgba(242, 239, 233, 0.46);
   color: #ffffff;
-  transform: translateY(-1.5px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 12px 28px -10px rgba(0, 0, 0, 0.7);
+}
+
+a.v2-btn--ghost:hover::before,
+button.v2-btn--ghost:hover::before {
+  opacity: 1;
 }
 
 /* Nav CTA: machined warm ivory that lifts cleanly without competing with hero primary */
@@ -406,8 +424,9 @@ a.v2-brand {
 
 .v2-hero-media {
   position: absolute;
-  inset: 0;
+  inset: -4% 0;
   z-index: 0;
+  will-change: transform;
 }
 
 .v2-hero-img {
@@ -416,76 +435,96 @@ a.v2-brand {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 58% 48%;
-  filter: saturate(0.98) contrast(1.06) brightness(1.02);
+  object-position: 62% 38%;
+  filter: brightness(0.76) contrast(1.08) saturate(0.92);
 }
 
 @media (max-width: 768px) {
   .v2-hero-img {
-    object-position: center 22%;
-    filter: saturate(1.04) contrast(1.08) brightness(1.04);
+    object-position: center 30%;
   }
 }
 
-/* Progressive scroll-triggered architectural reveals (below fold only, snappy & non-blocking) */
-.v2-will-reveal {
-  opacity: 0;
-  transform: translate3d(0, 12px, 0);
+/* ─── Bespoke Architectural Motion (Clip Shutters, Steel Beams, Gauge Bars) ── */
+/* 1. Editorial clip-mask wipe (crisp upward curtain, zero mushy fade) */
+[data-v2-anim="wipe"].v2-arm {
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 26px, 0);
 }
 
-.v2-revealed {
-  opacity: 1;
+[data-v2-anim="wipe"].v2-in {
+  clip-path: inset(0 0 0% 0);
   transform: translate3d(0, 0, 0);
   transition:
-    opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
-    transform 0.46s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+    clip-path 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+}
+
+/* 2. Steel-beam architectural divider draw */
+.v2-beam {
+  position: relative;
+  height: 1px;
+  margin-top: 84px;
+  background: linear-gradient(
+    90deg,
+    rgba(201, 118, 84, 0.55) 0%,
+    rgba(242, 239, 233, 0.16) 28%,
+    rgba(242, 239, 233, 0.08) 100%
+  );
+  transform-origin: left center;
+}
+
+.v2-beam--quotes {
+  margin-top: 96px;
+}
+
+[data-v2-anim="beam"].v2-arm {
+  transform: scaleX(0);
+}
+
+[data-v2-anim="beam"].v2-in {
+  transform: scaleX(1);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3. Partner portrait architectural shutter + lens settle */
+[data-v2-anim="shutter"].v2-arm {
+  clip-path: inset(100% 0 0 0);
+}
+
+[data-v2-anim="shutter"].v2-arm img {
+  transform: scale(1.12);
+}
+
+[data-v2-anim="shutter"].v2-in {
+  clip-path: inset(0% 0 0 0);
+  transition: clip-path 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+}
+
+[data-v2-anim="shutter"].v2-in img {
+  transform: scale(1);
+  transition:
+    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+    filter 0.55s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .v2-will-reveal,
-  .v2-revealed {
-    animation: none !important;
-    opacity: 1 !important;
+  [data-v2-anim] {
+    clip-path: none !important;
     transform: none !important;
     transition: none !important;
   }
 }
 
-/* Surgical scrim: focused behind bottom-left headline while keeping the fog & bridge luminous */
+/* Original moody dark directional scrim from v2 first cut */
 .v2-hero-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(
-      64% 72% at 14% 78%,
-      rgba(8, 9, 11, 0.88) 0%,
-      rgba(8, 9, 11, 0.56) 44%,
-      rgba(8, 9, 11, 0.04) 82%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(8, 9, 11, 0.44) 0%,
-      rgba(8, 9, 11, 0.0) 18%,
-      rgba(8, 9, 11, 0.0) 64%,
-      rgba(8, 9, 11, 0.62) 86%,
-      #08090b 100%
-    );
+    linear-gradient(90deg, rgba(8, 9, 11, 0.88) 0%, rgba(8, 9, 11, 0.56) 48%, rgba(8, 9, 11, 0.18) 100%),
+    linear-gradient(180deg, rgba(8, 9, 11, 0.45) 0%, rgba(8, 9, 11, 0.08) 38%, rgba(8, 9, 11, 0.65) 78%, #08090b 100%);
   pointer-events: none;
-}
-
-@media (max-width: 768px) {
-  .v2-hero-scrim {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(8, 9, 11, 0.44) 0%,
-        rgba(8, 9, 11, 0.04) 22%,
-        rgba(8, 9, 11, 0.34) 48%,
-        rgba(8, 9, 11, 0.76) 66%,
-        #08090b 96%
-      );
-  }
 }
 
 .v2-hero-content {
@@ -629,9 +668,7 @@ a.v2-brand {
 }
 
 .v2-tri {
-  margin-top: 84px;
-  padding-top: 48px;
-  border-top: 1px solid var(--line);
+  margin-top: 48px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 56px;
@@ -714,11 +751,113 @@ a.v2-brand {
   color: var(--text-2);
 }
 
+/* Precision architectural tax-reduction gauge */
+.v2-gauge {
+  margin-top: 44px;
+}
+
+.v2-gauge-track {
+  position: relative;
+  height: 4px;
+  width: 100%;
+  background: rgba(242, 239, 233, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+}
+
+.v2-gauge-remaining {
+  width: 35.4%;
+  height: 100%;
+  background: rgba(242, 239, 233, 0.28);
+  transform-origin: left center;
+}
+
+.v2-gauge-saved {
+  width: 64.6%;
+  height: 100%;
+  background: linear-gradient(90deg, #b86646 0%, #e08b66 100%);
+  transform-origin: left center;
+}
+
+.v2-gauge.v2-arm .v2-gauge-remaining,
+.v2-gauge.v2-arm .v2-gauge-saved {
+  transform: scaleX(0);
+}
+
+.v2-gauge.v2-in .v2-gauge-remaining {
+  transform: scaleX(1);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v2-gauge.v2-in .v2-gauge-saved {
+  transform: scaleX(1);
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 180ms;
+}
+
+.v2-gauge-legend {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-gauge-legend-iron {
+  color: var(--iron-hover);
+  font-weight: 500;
+}
+
 .v2-ledger {
-  margin-top: 56px;
+  margin-top: 40px;
   width: 100%;
   border-collapse: collapse;
   border-top: 1px solid var(--line-strong);
+}
+
+.v2-ledger-row {
+  position: relative;
+  transition: background-color 0.22s ease;
+}
+
+.v2-ledger-row:hover {
+  background: radial-gradient(
+    460px circle at var(--mx, 30%) var(--my, 50%),
+    rgba(201, 118, 84, 0.08),
+    rgba(242, 239, 233, 0.02) 70%
+  );
+}
+
+.v2-ledger-name {
+  font-weight: 400;
+}
+
+.v2-ledger-bar {
+  margin-top: 10px;
+  height: 2px;
+  width: var(--share, 20%);
+  max-width: 240px;
+  min-width: 14px;
+  background: linear-gradient(90deg, var(--iron) 0%, var(--iron-hover) 100%);
+  border-radius: 1px;
+  transform-origin: left center;
+  opacity: 0.72;
+  transition: opacity 0.25s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+}
+
+.v2-ledger-bar.v2-arm {
+  transform: scaleX(0);
+}
+
+.v2-ledger-bar.v2-in {
+  transform: scaleX(1);
+}
+
+.v2-ledger-row:hover .v2-ledger-bar {
+  opacity: 1;
 }
 
 .v2-ledger th {
@@ -802,15 +941,31 @@ a.v2-brand {
 
 a.v2-row {
   position: relative;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) 36px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr) 36px;
   gap: 32px;
   align-items: center;
-  padding: 32px 20px;
-  margin: 0 -20px;
+  padding: 32px 24px;
+  margin: 0 -24px;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: border-color 0.25s ease;
+}
+
+a.v2-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    440px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(201, 118, 84, 0.13),
+    rgba(242, 239, 233, 0.03) 45%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
 }
 
 a.v2-row::before {
@@ -826,8 +981,12 @@ a.v2-row::before {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+a.v2-row:hover::after {
+  opacity: 1;
+}
+
 a.v2-row:hover {
-  background: var(--surface-2);
+  border-bottom-color: rgba(201, 118, 84, 0.35);
 }
 
 a.v2-row:hover::before {
@@ -835,11 +994,29 @@ a.v2-row:hover::before {
 }
 
 .v2-row-title {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 16px;
   font-size: clamp(20px, 1.9vw, 24px);
   font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--text);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease;
+}
+
+.v2-row-code {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+  transition: color 0.25s ease;
+}
+
+a.v2-row:hover .v2-row-code {
+  color: var(--iron-hover);
 }
 
 a.v2-row:hover .v2-row-title {
@@ -848,16 +1025,20 @@ a.v2-row:hover .v2-row-title {
 }
 
 .v2-row-desc {
+  position: relative;
+  z-index: 1;
   font-size: 15.5px;
   color: var(--text-2);
   transition: color 0.22s ease;
 }
 
 a.v2-row:hover .v2-row-desc {
-  color: rgba(242, 239, 233, 0.85);
+  color: rgba(242, 239, 233, 0.88);
 }
 
 .v2-row-arrow {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   justify-content: flex-end;
   color: var(--text-3);
@@ -1283,9 +1464,7 @@ a.v2-row:hover .v2-row-arrow {
 }
 
 .v2-quotes {
-  margin-top: 96px;
-  padding-top: 64px;
-  border-top: 1px solid var(--line);
+  margin-top: 56px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 64px;

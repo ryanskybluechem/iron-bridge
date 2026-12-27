@@ -31,7 +31,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: "When is the placed-in-service deadline for year-end depreciation?",
-    a: "A property must be placed in service—ready and available for its intended business or rental use—on or before December 31 of the tax year in which you claim the deduction. Closing date alone does not start depreciation if the property is not yet ready for service.",
+    a: "A property must be placed in service, ready and available for its intended business or rental use, on or before December 31 of the tax year in which you claim the deduction. Closing date alone does not start depreciation if the property is not yet ready for service.",
   },
   {
     q: "Can cost segregation losses offset my active business or W-2 income?",

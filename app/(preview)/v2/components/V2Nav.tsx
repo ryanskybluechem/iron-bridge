@@ -51,7 +51,7 @@ export default function V2Nav() {
           </nav>
 
           <div className="v2-nav-right">
-            <Link href="/contact" prefetch={false} className="v2-btn v2-btn--nav">
+            <Link href="/contact" prefetch={false} className="v2-btn v2-btn--nav" data-v2-magnet="">
               Request a Review
               <svg className="v2-btn-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

@@ -21,7 +21,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Utah Tax Strategist for Business Owners | Ogden & Salt Lake City",
   description:
-    "Proactive tax strategy, forward projections, Utah PTET SALT cap planning, cost segregation, and 1031 DST guidance from Iron Bridge Solutions in Ogden, Utah—serving the Wasatch Front, Salt Lake City, and Mountain West.",
+    "Proactive tax strategy, forward projections, Utah PTET SALT cap planning, cost segregation, and 1031 DST guidance from Iron Bridge Solutions in Ogden, Utah, serving the Wasatch Front, Salt Lake City, and Mountain West.",
   path: "/utah-tax-strategist",
   keywords: [
     "Utah tax strategist",
@@ -40,7 +40,7 @@ const utahFaqs: FaqItem[] = [
   },
   {
     q: "How does the Utah Pass-Through Entity Tax (PTET) election help business owners?",
-    a: "Under Utah's Salt and Local Tax (SALT) Parity Act (Utah Code §59-10-1403.2), qualifying Utah S-Corporations and partnerships can elect to pay Utah state income tax at the entity level, creating a federal business deduction that bypasses the individual federal SALT cap—especially valuable for owners above the $500,000 SALT phase-down threshold.",
+    a: "Under Utah's Salt and Local Tax (SALT) Parity Act (Utah Code §59-10-1403.2), qualifying Utah S-Corporations and partnerships can elect to pay Utah state income tax at the entity level, creating a federal business deduction that bypasses the individual federal SALT cap, especially valuable for owners above the $500,000 SALT phase-down threshold.",
   },
   {
     q: "Can Iron Bridge work alongside my existing Utah CPA?",
@@ -92,7 +92,7 @@ export default function UtahTaxStrategistPage() {
           <em className="serif">Utah business owners.</em>
         </>
       }
-      lede="Headquartered in Ogden and serving owner-operators across Salt Lake City, the Wasatch Front, Silicon Slopes, Park City, and St. George. Know what you owe before December 31—while Utah and federal strategies are still open."
+      lede="Headquartered in Ogden and serving owner-operators across Salt Lake City, the Wasatch Front, Silicon Slopes, Park City, and St. George. Know what you owe before December 31, while Utah and federal strategies are still open."
     >
       <SpSection>
         <SpFacts
@@ -119,8 +119,8 @@ export default function UtahTaxStrategistPage() {
             <p>
               High-earning Utah business owners face both top federal marginal
               brackets and Utah&apos;s flat state income tax. When annual
-              income crosses $500,000, federal deductions tighten—including
-              the SALT cap phase-down—making state-and-federal coordination
+              income crosses $500,000, federal deductions tighten, including
+              the SALT cap phase-down, making state-and-federal coordination
               essential before year-end.
             </p>
             <ul>
@@ -189,14 +189,14 @@ export default function UtahTaxStrategistPage() {
               <Link href="/team#david-edwards">David Edwards, MBA</Link> built
               Iron Bridge Solutions in Ogden after seeing how many profitable
               Mountain West owners only discovered their tax bill in March or
-              April—long after year-end planning windows had closed.
+              April, long after year-end planning windows had closed.
             </p>
             <p>
               Between commercial loan underwriting ($700M+ across the partners&apos;
               experience), 14 years in public accounting, CFO leadership
               through a private equity exit, real estate development, and
-              Series 7 licensing, we model the whole picture—tax, cash flow,
-              debt covenants, and exit goals—under one roof. See the math on a
+              Series 7 licensing, we model the whole picture, tax, cash flow,
+              debt covenants, and exit goals, under one roof. See the math on a
               real Mountain West engagement in our{" "}
               <Link href="/case-study">$780,938 tax savings case study</Link>.
             </p>
@@ -214,7 +214,7 @@ export default function UtahTaxStrategistPage() {
         </div>
         <div className="sp-table-wrap">
           <table className="sp-table">
-            <caption>Iron Bridge Solutions — Utah Office &amp; Coverage</caption>
+            <caption>Iron Bridge Solutions: Utah Office &amp; Coverage</caption>
             <tbody>
               <tr>
                 <th scope="row">Headquarters</th>

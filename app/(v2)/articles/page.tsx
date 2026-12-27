@@ -28,7 +28,7 @@ export default function ArticlesIndex() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Business Tax Strategy Articles & Guides — Iron Bridge Solutions",
+    name: "Business Tax Strategy Articles & Guides: Iron Bridge Solutions",
     url: `${SITE_URL}/articles`,
     description:
       "Authoritative guides on proactive tax strategy, real estate depreciation, 1031 DSTs, entity design, cash flow, and M&A.",

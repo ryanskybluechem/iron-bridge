@@ -74,7 +74,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: "Iron Bridge Solutions — Proactive Tax Strategy & Forward Projections for Business Owners",
+        alt: "Iron Bridge Solutions: Proactive Tax Strategy & Forward Projections for Business Owners",
       },
     ],
   },
@@ -106,18 +106,18 @@ export default function RootLayout({
         <link
           rel="alternate"
           type="text/plain"
-          title="LLMs.txt — Iron Bridge Solutions Summary"
+          title="LLMs.txt: Iron Bridge Solutions Summary"
           href="/llms.txt"
         />
         <link
           rel="alternate"
           type="application/rss+xml"
-          title="Iron Bridge Solutions — Tax Strategy & CFO Insights"
+          title="Iron Bridge Solutions: Tax Strategy & CFO Insights"
           href="/feed.xml"
         />
       </head>
       <body>
-        {/* Google Tag Manager (afterInteractive — non-blocking for LCP/FCP) */}
+        {/* Google Tag Manager (afterInteractive: non-blocking for LCP/FCP) */}
         <Script id="gtm-script" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
